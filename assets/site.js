@@ -132,4 +132,44 @@
   var os = /mac/i.test(ua) ? 0 : /win/i.test(ua) ? 1 : -1;
   var cards = document.querySelectorAll('.dl-card');
   if (os >= 0 && cards[os]) cards[os].classList.add('recommended');
+
+  // 8. Point download buttons straight at the latest release's installers.
+  //    Falls back to the releases/latest page (the static href) if the API is unavailable.
+  function applyRelease(rel) {
+    if (!rel || !rel.assets) return;
+    var want = { mac: /\.dmg$/i, win: /\.exe$/i };
+    Object.keys(want).forEach(function (k) {
+      var asset = rel.assets.filter(function (a) { return want[k].test(a.name); })[0];
+      var btn = document.querySelector('[data-dl="' + k + '"]');
+      if (asset && btn) btn.href = asset.browser_download_url;
+    });
+    // Header / hero buttons: installer for the visitor's system, else the download section.
+    var mine = os === 0 ? 'mac' : os === 1 ? 'win' : null;
+    var mineBtn = mine && document.querySelector('[data-dl="' + mine + '"]');
+    document.querySelectorAll('[data-dl-auto]').forEach(function (a) {
+      a.href = mineBtn ? mineBtn.href : '#download';
+    });
+    var ver = (rel.tag_name || '').replace(/^v?/, 'v');
+    if (/^v\d/.test(ver)) {
+      document.querySelectorAll('.eyebrow-ver').forEach(function (el) { el.textContent = ver; });
+      var sub = document.querySelector('.finale-sub');
+      if (sub) sub.textContent = sub.textContent.replace(/v\d+\.\d+\.\d+/, ver);
+    }
+  }
+  try {
+    var cached = JSON.parse(sessionStorage.getItem('folith-latest') || 'null');
+    if (cached && Date.now() - cached.t < 3600000) {
+      applyRelease(cached.rel);
+    } else if (window.fetch) {
+      fetch('https://api.github.com/repos/xueyang-dev/Folith/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (rel) {
+          if (!rel) return;
+          var slim = { tag_name: rel.tag_name, assets: (rel.assets || []).map(function (a) { return { name: a.name, browser_download_url: a.browser_download_url }; }) };
+          try { sessionStorage.setItem('folith-latest', JSON.stringify({ t: Date.now(), rel: slim })); } catch (_) {}
+          applyRelease(slim);
+        })
+        .catch(function () {});
+    }
+  } catch (_) {}
 })();
