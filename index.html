@@ -1,83 +1,2253 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Folith · 译页 — Open-source AI-native translation workspace for long documents</title>
-<meta name="description" content="Folith is a free, open-source, local-first desktop translation workbench for books, white papers and academic monographs. Understand the whole document, translate with context, review with control, deliver with confidence.">
+<title>Folith · 译页 — Agentic Translation Workspace for Long Documents</title>
+<meta name="description" content="Folith is a free, open-source, local-first desktop translation workspace for books, white papers, and academic monographs. Understand the whole document, translate with context, review with control, and deliver with confidence.">
+<meta name="theme-color" content="#f4f6fa">
+<link rel="canonical" href="https://xueyang-dev.github.io/folith-site/">
+<link rel="icon" type="image/svg+xml" href="assets/folith-mark.svg">
+<link rel="icon" type="image/png" href="assets/folith-mark.png">
+<link rel="apple-touch-icon" href="assets/folith-mark.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Folith · 译页">
+<meta property="og:title" content="Folith · 译页 — Make every creation global.">
+<meta property="og:description" content="Open-source, local-first desktop translation workspace for books, white papers, and academic monographs. Windows &amp; macOS, MIT license.">
+<meta property="og:url" content="https://xueyang-dev.github.io/folith-site/">
+<meta property="og:image" content="https://xueyang-dev.github.io/folith-site/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Folith · 译页 — Agentic Translation Workspace">
+<meta name="twitter:description" content="Free, open-source, local-first desktop translation workspace for long documents. Windows &amp; macOS.">
+<meta name="twitter:image" content="https://xueyang-dev.github.io/folith-site/assets/og-card.png">
+
 <style>
-  :root{--ink:#1a1a2e;--muted:#5b5b6b;--accent:#0052fe;--bg:#f7f7fa;--card:#fff}
-  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
-  header{max-width:880px;margin:0 auto;padding:64px 20px 32px;text-align:center}
-  h1{font-size:2.4rem;line-height:1.2;margin:.4em 0}
-  .tag{font-size:1.15rem;color:var(--muted);max-width:640px;margin:0 auto}
-  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:28px 0 8px}
-  .cta a{padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:600}
-  .primary{background:var(--accent);color:#fff}
-  .secondary{border:1.5px solid var(--accent);color:var(--accent);background:#fff}
-  .note{font-size:.9rem;color:var(--muted)}
-  section{max-width:880px;margin:0 auto;padding:24px 20px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-  .card{background:var(--card);border-radius:12px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
-  .card h3{margin-top:0}
-  h2{margin-top:8px}
-  .steps{counter-reset:step}
-  .steps li{margin-bottom:10px}
-  footer{max-width:880px;margin:0 auto;padding:32px 20px 48px;text-align:center;color:var(--muted);font-size:.9rem}
-  footer a{color:var(--accent)}
-  .langs{margin-top:16px}
-  .langs a{color:var(--accent);margin:0 6px}
+/* ==========================================================================
+   Folith Design System Tokens
+   Aligned with folith/ui/theme_tokens.py (Daylight UI Blue + Night Graphite)
+   and Folith social promo visual language (Navy hero cover + Warm highlighter)
+   ========================================================================== */
+:root {
+  --bg-page: #f4f6fa;
+  --bg-sidebar: #f9fafb;
+  --bg-surface: #ffffff;
+  --bg-surface-subtle: #f7f9fc;
+  --bg-surface-sunken: #eef1f6;
+  --bg-surface-raised: #ffffff;
+  --bg-hover: #f2f5fb;
+  --bg-selected: #eef4fd;
+  --bg-glass: rgba(244, 246, 250, 0.82);
+
+  --text-primary: #131c2e;
+  --text-secondary: #4f5b70;
+  --text-muted: #59647a;
+  --text-on-accent: #ffffff;
+
+  --border-hairline: #ebeef3;
+  --border-subtle: #dde2ec;
+  --border-strong: #c9d2df;
+
+  /* UI Blue (brand cobalt #004CFD belongs exclusively to the icon mark) */
+  --accent: #2b5fd1;
+  --accent-hover: #2352b8;
+  --accent-active: #1d469d;
+  --accent-fill: #2b5fd1;
+  --accent-fill-hover: #2352b8;
+  --accent-soft: #eef4fd;
+  --accent-soft-hover: #e2ecfb;
+  --accent-border: #c0d2f3;
+  --focus-ring: rgba(43, 95, 209, 0.24);
+
+  /* Semantic palette (OKLCH L ≈ 0.55) */
+  --success: #25855b;
+  --success-soft: #eefaf3;
+  --warning: #9d621e;
+  --warning-soft: #fff7e8;
+  --danger: #bd423a;
+  --danger-soft: #fff2f1;
+  --info: #7761b0;
+  --info-soft: #f6f4ff;
+
+  /* Signature warm highlighter from Folith source-locator & promo covers */
+  --highlight-bg: #ffe08a;
+  --highlight-ring: #f2c94c;
+  --highlight-ink: #1b1b1f;
+
+  /* Atmospheric accents */
+  --glow-blue: rgba(191, 208, 255, 0.52);
+  --glow-warm: rgba(255, 230, 166, 0.34);
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(19, 28, 46, 0.04);
+  --shadow-sm: 0 2px 10px rgba(19, 28, 46, 0.05), 0 1px 2px rgba(19, 28, 46, 0.04);
+  --shadow-md: 0 12px 34px -8px rgba(19, 28, 46, 0.09), 0 2px 6px rgba(19, 28, 46, 0.04);
+  --shadow-window: 0 34px 80px -20px rgba(19, 28, 46, 0.16), 0 10px 26px -10px rgba(19, 28, 46, 0.08);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-2xl: 28px;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  --max-w: 1120px;
+  color-scheme: light;
+}
+
+/* Authentic Night mode: macOS neutral graphite (#1C1C1E), not blue-black */
+[data-theme="dark"] {
+  --bg-page: #1c1c1e;
+  --bg-sidebar: #202022;
+  --bg-surface: #242426;
+  --bg-surface-subtle: #212123;
+  --bg-surface-sunken: #1a1a1c;
+  --bg-surface-raised: #2a2a2d;
+  --bg-hover: rgba(255, 255, 255, 0.05);
+  --bg-selected: rgba(130, 172, 255, 0.16);
+  --bg-glass: rgba(28, 28, 30, 0.82);
+
+  --text-primary: rgba(255, 255, 255, 0.93);
+  --text-secondary: rgba(235, 235, 245, 0.68);
+  --text-muted: rgba(235, 235, 245, 0.56);
+
+  --border-hairline: rgba(255, 255, 255, 0.06);
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  --accent: #82acff;
+  --accent-hover: #a1c0ff;
+  --accent-active: #b6ceff;
+  --accent-fill: #3a6fe0;
+  --accent-fill-hover: #477bec;
+  --accent-soft: rgba(130, 172, 255, 0.15);
+  --accent-soft-hover: rgba(130, 172, 255, 0.22);
+  --accent-border: rgba(130, 172, 255, 0.32);
+  --focus-ring: rgba(130, 172, 255, 0.30);
+
+  --success: #80d9af;
+  --success-soft: rgba(128, 217, 175, 0.14);
+  --warning: #f2c97c;
+  --warning-soft: rgba(242, 201, 124, 0.14);
+  --danger: #ffaaa4;
+  --danger-soft: rgba(255, 170, 164, 0.14);
+  --info: #c0a8ff;
+  --info-soft: rgba(192, 168, 255, 0.16);
+
+  --highlight-bg: rgba(255, 214, 102, 0.82);
+  --highlight-ring: #f2c94c;
+  --highlight-ink: #1b1b1f;
+
+  --glow-blue: rgba(58, 111, 224, 0.20);
+  --glow-warm: rgba(255, 214, 107, 0.08);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.32);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.34);
+  --shadow-md: 0 14px 36px -8px rgba(0, 0, 0, 0.45);
+  --shadow-window: 0 36px 90px -18px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   Reset & Base
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--bg-surface-sunken);
+  color: var(--text-primary);
+}
+.navy-band code {
+  background: rgba(255, 255, 255, 0.11);
+  color: #f0f4ff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Sticky Top Navigation
+   ========================================================================== */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--bg-glass);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.nav-inner {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.brand img {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.brand-sep {
+  opacity: 0.45;
+  font-weight: 500;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav-links a:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.icon-btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.icon-btn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.lang-wrap {
+  position: relative;
+}
+
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 168px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 6px;
+  box-shadow: var(--shadow-md);
+  display: none;
+  z-index: 60;
+}
+
+.lang-menu.open { display: block; }
+
+.lang-menu-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 6px 10px 4px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.lang-menu a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: background 0.12s ease;
+}
+
+.lang-menu a:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.lang-menu a span {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.14s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+}
+
+.btn:active { transform: translateY(1px); }
+
+.btn-sm {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 13.5px;
+  border-radius: 10px;
+}
+
+.btn-lg {
+  height: 48px;
+  padding: 0 22px;
+  font-size: 15px;
+  border-radius: 12px;
+}
+
+.btn-primary {
+  background: var(--accent-fill);
+  color: var(--text-on-accent);
+  box-shadow: 0 1px 2px rgba(19, 28, 46, 0.10), 0 8px 20px -6px rgba(43, 95, 209, 0.42);
+}
+
+.btn-primary:hover {
+  background: var(--accent-fill-hover);
+  box-shadow: 0 2px 4px rgba(19, 28, 46, 0.12), 0 12px 26px -6px rgba(43, 95, 209, 0.50);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+  box-shadow: var(--shadow-xs);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 0 12px;
+}
+
+.btn-ghost:hover {
+  color: var(--accent);
+}
+
+.btn svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Hero Section
+   ========================================================================== */
+.hero {
+  position: relative;
+  isolation: isolate;
+  padding: 64px 0 40px;
+  overflow: hidden;
+}
+
+/* Soft radial atmosphere inspired by Folith's promo cards */
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-glow::before {
+  content: "";
+  position: absolute;
+  width: 820px;
+  height: 520px;
+  top: -140px;
+  left: 50%;
+  transform: translateX(-28%);
+  background: radial-gradient(ellipse at center, var(--glow-blue) 0%, transparent 70%);
+  filter: blur(48px);
+}
+
+.hero-glow::after {
+  content: "";
+  position: absolute;
+  width: 560px;
+  height: 360px;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-82%);
+  background: radial-gradient(ellipse at center, var(--glow-warm) 0%, transparent 70%);
+  filter: blur(54px);
+}
+
+.hero-head {
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.release-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  max-width: 100%;
+  padding: 5px 12px 5px 6px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-xs);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.release-pill:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+  color: var(--text-primary);
+}
+
+.release-pill .ver-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.release-pill .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.release-pill .arrow {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.hero h1 {
+  margin: 22px 0 0;
+  font-size: clamp(2.35rem, 5.4vw, 4.1rem);
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -0.038em;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.hero-lead {
+  margin: 20px auto 0;
+  max-width: 650px;
+  font-size: clamp(1rem, 1.55vw, 1.15rem);
+  line-height: 1.65;
+  color: var(--text-secondary);
+  text-wrap: balance;
+}
+
+.hero-cta {
+  margin-top: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.trust-row {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.trust-item svg {
+  width: 14px;
+  height: 14px;
+  color: var(--success);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Hero Interactive Desktop Showcase (Folith Stage Bar + Real Screenshots)
+   ========================================================================== */
+.showcase {
+  margin-top: 46px;
+}
+
+.app-window {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  box-shadow: var(--shadow-window);
+  overflow: hidden;
+}
+
+.app-titlebar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  background: var(--bg-sidebar);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.win-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.win-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.win-dots span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--border-strong);
+  opacity: 0.72;
+}
+
+.win-doc {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Folith's signature centered Stage Pill Bar */
+.stage-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-xs);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.stage-tabs::-webkit-scrollbar { display: none; }
+
+.stage-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.stage-tab:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+
+.stage-tab[aria-selected="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.stage-tab .chk {
+  font-size: 11px;
+  color: var(--success);
+  font-weight: 700;
+}
+
+.stage-tab[aria-selected="true"] .chk {
+  color: var(--accent);
+}
+
+.win-right {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+
+.win-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--success);
+  background: var(--success-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.win-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.app-viewport {
+  position: relative;
+  aspect-ratio: 1840 / 993;
+  background: #f4f6f8;
+  overflow: hidden;
+}
+
+.app-shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.app-shot.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.showcase-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  background: var(--bg-surface-subtle);
+  border-top: 1px solid var(--border-hairline);
+  font-size: 13.5px;
+}
+
+.showcase-caption {
+  color: var(--text-secondary);
+}
+
+.showcase-caption strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.showcase-footnote {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Shared Section Framing
+   ========================================================================== */
+.section {
+  padding: 84px 0 0;
+}
+
+.section-head {
+  max-width: 680px;
+}
+
+.section-head.center {
+  margin: 0 auto;
+  text-align: center;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.section h2 {
+  margin: 14px 0 0;
+  font-size: clamp(1.8rem, 3.2vw, 2.55rem);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.section h2 em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.section-lead {
+  margin: 14px 0 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Interactive Source-Locator Micro-Demo (Alice in Wonderland, public domain)
+   ========================================================================== */
+.demo-shell {
+  margin-top: 36px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.demo-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 20px;
+  background: var(--bg-sidebar);
+  border-bottom: 1px solid var(--border-hairline);
+  font-size: 12.5px;
+}
+
+.demo-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.demo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.demo-chip.blue { background: var(--accent-soft); color: var(--accent); }
+.demo-chip.green { background: var(--success-soft); color: var(--success); }
+.demo-chip.warm { background: var(--highlight-bg); color: var(--highlight-ink); }
+
+.demo-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+}
+
+.demo-page-pane {
+  padding: 26px 28px;
+  background: var(--bg-surface-subtle);
+  border-right: 1px solid var(--border-hairline);
+}
+
+.demo-paper {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow-xs);
+}
+
+.demo-paper-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.demo-paper h3 {
+  margin: 0 0 12px;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.demo-paper p {
+  margin: 0 0 11px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.demo-paper p:last-child { margin-bottom: 0; }
+
+.src-span {
+  border-radius: 5px;
+  padding: 1px 3px;
+  margin: 0 -3px;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+  cursor: pointer;
+}
+
+.src-span.active {
+  background: var(--highlight-bg);
+  color: var(--highlight-ink);
+  box-shadow: 0 0 0 1.5px var(--highlight-ring);
+}
+
+.demo-seg-pane {
+  display: flex;
+  flex-direction: column;
+}
+
+.seg-list {
+  flex: 1;
+}
+
+.seg-row {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--border-hairline);
+  background: transparent;
+  padding: 16px 20px;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.14s ease;
+}
+
+.seg-row:hover {
+  background: var(--bg-hover);
+}
+
+.seg-row.active {
+  background: var(--bg-selected);
+  box-shadow: inset 3.5px 0 0 var(--accent);
+}
+
+.seg-no {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.seg-row.active .seg-no { color: var(--accent); }
+
+.seg-src {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.seg-tgt {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--text-primary);
+}
+
+.term-mark {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-bottom: 1.5px solid var(--accent-border);
+  border-radius: 4px;
+  padding: 0 3px;
+  font-weight: 600;
+}
+
+.demo-inspector {
+  padding: 14px 20px;
+  background: var(--bg-sidebar);
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12.5px;
+}
+
+.demo-inspector-note {
+  color: var(--text-secondary);
+}
+
+.demo-inspector-note strong {
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Pillar Cards (3 columns)
+   ========================================================================== */
+.pillars {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.card-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.card-icon.green { background: var(--success-soft); color: var(--success); }
+.card-icon.info { background: var(--info-soft); color: var(--info); }
+
+.card-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.card h3 {
+  margin: 0 0 8px;
+  font-size: 17.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.card p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   4-Stage Workflow Section
+   ========================================================================== */
+.workflow-grid {
+  margin-top: 34px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.step-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 24px 22px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.step-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-tag {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-hairline);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.step-card h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.step-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--text-secondary);
+}
+
+/* Model & Thinking Spotlight Strip */
+.spotlight {
+  margin-top: 20px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 28px;
+  align-items: center;
+}
+
+.spotlight h3 {
+  margin: 12px 0 10px;
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.spotlight p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.mini-checks {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.mini-checks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.mini-checks .ck {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 6px;
+  background: var(--success-soft);
+  color: var(--success);
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spotlight-media {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-md);
+  background: #f4f6f8;
+}
+
+.spotlight-media img {
+  width: 100%;
+  height: auto;
+}
+
+/* ==========================================================================
+   Signature Deep Navy Band (Directly echoing Folith 0.8.1–0.8.4 Promo Covers)
+   ========================================================================== */
+.navy-band {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-2xl);
+  padding: 56px 48px;
+  background: radial-gradient(1100px 760px at 88% 8%, #2b4bc8 0%, #14213d 55%, #0d1730 100%);
+  color: #ffffff;
+  box-shadow: 0 32px 70px -22px rgba(13, 23, 48, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.navy-band::after {
+  content: "";
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  right: -120px;
+  bottom: -220px;
+  background: radial-gradient(circle, rgba(0, 232, 254, 0.14) 0%, transparent 68%);
+  pointer-events: none;
+}
+
+.navy-header {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+}
+
+.navy-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #ffd66b;
+  color: #14213d;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.navy-band h2 {
+  margin: 18px 0 0;
+  color: #ffffff;
+  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+  line-height: 1.13;
+  letter-spacing: -0.03em;
+}
+
+.navy-band h2 em {
+  font-style: normal;
+  color: #ffd66b;
+}
+
+.navy-lead {
+  margin: 14px 0 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #c9d4f5;
+}
+
+.navy-grid {
+  position: relative;
+  z-index: 1;
+  margin-top: 34px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.navy-card {
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: var(--radius-lg);
+  padding: 24px 26px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.navy-card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.navy-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(130, 172, 255, 0.18);
+  color: #9ec0ff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.navy-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.navy-card h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.015em;
+}
+
+.navy-card p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #c9d4f5;
+}
+
+.format-pills {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.format-pills span {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e8eeff;
+}
+
+/* ==========================================================================
+   Download Section
+   ========================================================================== */
+.download-grid {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.platform-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.platform-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.platform-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.platform-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.platform-icon svg { width: 22px; height: 22px; }
+
+.platform-title h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.platform-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.arch-tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.platform-card p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.platform-note {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-hairline);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.platform-note strong { color: var(--text-primary); }
+
+.platform-actions {
+  margin-top: auto;
+  padding-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.download-meta {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+.download-meta a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.download-meta a:hover { text-decoration: underline; }
+
+/* ==========================================================================
+   Multilingual README Strip & Footer
+   ========================================================================== */
+.lang-strip {
+  margin-top: 64px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 22px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  box-shadow: var(--shadow-xs);
+}
+
+.lang-strip-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.lang-strip-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.lang-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lang-pills a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface-subtle);
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.lang-pills a:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.footer {
+  margin-top: 56px;
+  padding: 32px 0 48px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-brand img {
+  width: 26px;
+  height: 26px;
+}
+
+.footer-brand-name {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.footer-brand-sub {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
+.footer-links a {
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.14s ease;
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+@media (max-width: 980px) {
+  .workflow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .spotlight { grid-template-columns: minmax(0, 1fr); }
+  .demo-grid { grid-template-columns: minmax(0, 1fr); }
+  .demo-page-pane { border-right: 0; border-bottom: 1px solid var(--border-hairline); }
+  .app-titlebar { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 10px; padding: 10px 12px; }
+  .win-left, .win-right { display: none; }
+}
+
+@media (max-width: 780px) {
+  .nav-links { display: none; }
+  .hero { padding: 40px 0 28px; }
+  .pillars { grid-template-columns: minmax(0, 1fr); }
+  .navy-band { padding: 36px 24px; border-radius: 22px; }
+  .navy-grid { grid-template-columns: minmax(0, 1fr); }
+  .download-grid { grid-template-columns: minmax(0, 1fr); }
+  .showcase-bar { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .showcase-footnote { white-space: normal; }
+  .section { padding-top: 64px; }
+}
+
+@media (max-width: 560px) {
+  .wrap { padding: 0 16px; }
+  .nav-inner { gap: 8px; }
+  .nav-actions { gap: 6px; }
+  #langBtn span { display: none; }
+  .btn-sm { padding: 0 11px; font-size: 13px; }
+  .release-pill { font-size: 12px; padding: 5px 10px 5px 5px; }
+  .stage-tab { padding: 6px 10px; font-size: 12px; }
+  .workflow-grid { grid-template-columns: minmax(0, 1fr); }
+  .seg-row { grid-template-columns: 24px minmax(0, 1fr); gap: 8px 10px; padding: 14px 16px; }
+  .seg-tgt { grid-column: 2; padding-top: 6px; border-top: 1px dashed var(--border-hairline); }
+  .hero-cta .btn-lg { width: 100%; font-size: 14.5px; padding: 0 16px; }
+  .platform-card { padding: 22px; }
+  .platform-actions .btn-lg { width: 100%; }
+  .spotlight { padding: 20px; }
+  .demo-page-pane { padding: 16px; }
+  .demo-paper { padding: 18px; }
+  .lang-strip { padding: 18px 20px; }
+  .navy-band { padding: 28px 18px; }
+  .navy-card { padding: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
 </style>
 </head>
 <body>
-<header>
-  <div>📖 Folith · 译页</div>
-  <h1>Make every creation global.</h1>
-  <p class="tag">Open-source, AI-native translation workspace for long documents. Understand the whole document. Translate with context. Review with control. Deliver with confidence.</p>
-  <div class="cta">
-    <a class="primary" href="https://github.com/xueyang-dev/Folith/releases/latest">Download Folith — Windows &amp; macOS</a>
-    <a class="secondary" href="https://github.com/xueyang-dev/Folith">View on GitHub</a>
+
+<!-- Navigation -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#" aria-label="Folith home">
+      <img src="assets/folith-mark.svg" alt="" width="28" height="28">
+      <span>Folith<span class="brand-sep">&#8201;·&#8201;</span>译页</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#why">Why Folith</a>
+      <a href="#workflow">Workflow</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#download">Download</a>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="lang-wrap">
+        <button class="icon-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="README languages">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 0 0 18M12 3a14.5 14.5 0 0 1 0 18"/></svg>
+          <span>README</span>
+        </button>
+        <div class="lang-menu" id="langMenu" role="menu">
+          <div class="lang-menu-label">Documentation</div>
+          <a role="menuitem" href="https://github.com/xueyang-dev/Folith/blob/main/README.md">English <span>EN</span></a>
+          <a role="menuitem" href="https://github.com/xueyang-dev/Folith/blob/main/README.zh-CN.md">简体中文 <span>ZH</span></a>
+          <a role="menuitem" href="https://github.com/xueyang-dev/Folith/blob/main/README.ru.md">Русский <span>RU</span></a>
+          <a role="menuitem" href="https://github.com/xueyang-dev/Folith/blob/main/README.es.md">Español <span>ES</span></a>
+        </div>
+      </div>
+
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle night appearance" title="Switch Day / Night appearance">
+        <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+
+      <a class="btn btn-primary btn-sm" href="https://github.com/xueyang-dev/Folith/releases/latest">Download</a>
+    </div>
   </div>
-  <p class="note">Free &amp; open source (MIT). Local-first desktop app — your documents stay on your machine.</p>
-  <p class="langs"><a href="https://github.com/xueyang-dev/Folith/blob/main/README.md">English</a> · <a href="https://github.com/xueyang-dev/Folith/blob/main/README.zh-CN.md">简体中文</a> · <a href="https://github.com/xueyang-dev/Folith/blob/main/README.ru.md">Русский</a> · <a href="https://github.com/xueyang-dev/Folith/blob/main/README.es.md">Español</a></p>
 </header>
 
-<section>
-  <h2>Why Folith?</h2>
-  <p>Long documents need more than sentence-by-sentence translation. A name introduced in chapter two should still be translated consistently in chapter nine — and your edits should stay yours.</p>
-  <div class="grid">
-    <div class="card"><h3>📚 Understand the whole</h3><p>Build document-wide context before translation: a document profile and glossary, so terms and pronouns line up across pages.</p></div>
-    <div class="card"><h3>💎 Stay consistent</h3><p>Project termbase and translation memory reuse confirmed terms and reviewed sentence pairs — per project, never leaking into unrelated work.</p></div>
-    <div class="card"><h3>🛡️ Stay in control</h3><p>An independent reviewer model checks every segment; re-translations arrive as candidates you accept or discard. Nothing changes without you.</p></div>
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-head">
+        <a class="release-pill" href="https://github.com/xueyang-dev/Folith/releases/latest">
+          <span class="ver-badge"><span class="dot"></span>v0.8.4</span>
+          <span>Windows &amp; macOS desktop release</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+
+        <h1>Make every creation <em>global</em>.</h1>
+
+        <p class="hero-lead">
+          Folith is a free, open-source, local-first desktop translation workspace for books, white papers, and academic monographs. Understand the whole document, translate with context, review with control, and deliver with confidence.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="https://github.com/xueyang-dev/Folith/releases/latest">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download Folith — Windows &amp; macOS
+          </a>
+          <a class="btn btn-secondary btn-lg" href="https://github.com/xueyang-dev/Folith">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            View on GitHub
+          </a>
+          <a class="btn btn-ghost btn-lg" href="https://github.com/xueyang-dev/Folith#-folith-in-one-minute">
+            Watch 1-min demo ↗
+          </a>
+        </div>
+
+        <div class="trust-row">
+          <span class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            Free &amp; MIT open source
+          </span>
+          <span class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            Local-first — files stay on your machine
+          </span>
+          <span class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            Bring your own API key
+          </span>
+        </div>
+      </div>
+
+      <!-- Interactive App Window Showcase -->
+      <div class="showcase">
+        <div class="app-window">
+          <div class="app-titlebar">
+            <div class="win-left">
+              <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="win-doc" id="winDocTitle">Translation workbench</div>
+            </div>
+
+            <div class="stage-tabs" role="tablist" aria-label="Folith desktop screens">
+              <button class="stage-tab" role="tab" type="button" aria-selected="true" data-shot="workbench" data-doc="Translation workbench" data-status="Reviewed" data-caption="<strong>Translation workbench</strong> — Source and translation side by side with segment actions, termbase controls, and AI review.">
+                <span class="chk">✓</span>Workbench
+              </button>
+              <button class="stage-tab" role="tab" type="button" aria-selected="false" data-shot="prepare" data-doc="Prepare translation" data-status="Estimated" data-caption="<strong>Prepare</strong> — Choose Fast, Standard, or Thorough and preview estimated calls, tokens, and time before starting.">
+                <span class="chk">✓</span>Prepare
+              </button>
+              <button class="stage-tab" role="tab" type="button" aria-selected="false" data-shot="tasks" data-doc="Task library" data-status="3 tasks" data-caption="<strong>Task library</strong> — Documents grouped by project with first-page thumbnails, stage progress, and one-click resume.">
+                Task library
+              </button>
+              <button class="stage-tab" role="tab" type="button" aria-selected="false" data-shot="projects" data-doc="Projects &amp; termbase" data-status="Scoped" data-caption="<strong>Projects &amp; termbase</strong> — Confirmed terminology and translation memory stay scoped per project with XLSX / TBX / TMX export.">
+                Projects
+              </button>
+              <button class="stage-tab" role="tab" type="button" aria-selected="false" data-shot="delivery" data-doc="Frozen delivery" data-status="Ready" data-caption="<strong>Delivery gate</strong> — Freeze an immutable version once review passes, and generate PDF, EPUB, TMX, TBX, or JSONL without re-translating.">
+                <span class="chk">✓</span>Delivery
+              </button>
+            </div>
+
+            <div class="win-right">
+              <span class="win-status" id="winStatus">Reviewed</span>
+            </div>
+          </div>
+
+          <div class="app-viewport">
+            <img class="app-shot active" data-shot="workbench" src="assets/workbench.webp" alt="Folith translation workbench showing side-by-side segments and right-hand review controls" width="1840" height="993">
+            <img class="app-shot" data-shot="prepare" src="assets/prepare.webp" alt="Folith prepare view with Fast, Standard, and Thorough translation mode estimates" width="1840" height="993" loading="lazy">
+            <img class="app-shot" data-shot="tasks" src="assets/tasks.webp" alt="Folith task library showing document cards grouped by project" width="1840" height="993" loading="lazy">
+            <img class="app-shot" data-shot="projects" src="assets/projects.webp" alt="Folith project termbase and translation memory manager" width="1840" height="993" loading="lazy">
+            <img class="app-shot" data-shot="delivery" src="assets/delivery.webp" alt="Folith frozen delivery panel with additional format export options" width="1840" height="993" loading="lazy">
+          </div>
+
+          <div class="showcase-bar">
+            <div class="showcase-caption" id="showcaseCaption">
+              <strong>Translation workbench</strong> — Source and translation side by side with segment actions, termbase controls, and AI review.
+            </div>
+            <div class="showcase-footnote">Real desktop UI · synthetic demo documents</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Folith + Interactive Source-Locate Preview -->
+  <section class="section" id="why">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Why Folith</span>
+        <h2>Built for whole books, not <em>isolated sentences</em>.</h2>
+        <p class="section-lead">
+          A name introduced in chapter two should still read the same in chapter nine — and when you check a paragraph, you should see where it lives on the original page and decide every edit yourself.
+        </p>
+      </div>
+
+      <!-- Interactive Source-Highlighting Preview -->
+      <div class="demo-shell" aria-label="Interactive source highlighting preview">
+        <div class="demo-topbar">
+          <div class="demo-topbar-left">
+            <span>Alice in Wonderland.docx</span>
+            <span class="demo-chip blue">EN → 简体中文</span>
+            <span class="demo-chip warm">Source highlight synced</span>
+          </div>
+          <span class="demo-hint">Click any segment to locate it on the original page</span>
+        </div>
+
+        <div class="demo-grid">
+          <div class="demo-page-pane">
+            <div class="demo-paper">
+              <div class="demo-paper-meta">
+                <span>Original page</span>
+                <span>Public domain · 1865</span>
+              </div>
+              <h3>Chapter I. Down the Rabbit-Hole</h3>
+              <p>
+                <span class="src-span" data-seg="1">Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do.</span>
+              </p>
+              <p>
+                <span class="src-span active" data-seg="2">Once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it.</span>
+              </p>
+              <p>
+                <span class="src-span" data-seg="3">Suddenly a White Rabbit with pink eyes ran close by her.</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="demo-seg-pane">
+            <div class="seg-list">
+              <button class="seg-row" type="button" data-seg="1">
+                <span class="seg-no">01</span>
+                <span class="seg-src">Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do.</span>
+                <span class="seg-tgt"><span class="term-mark">爱丽丝</span>陪姐姐坐在河岸上，无事可做，开始觉得很不耐烦。</span>
+              </button>
+              <button class="seg-row active" type="button" data-seg="2">
+                <span class="seg-no">02</span>
+                <span class="seg-src">Once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it.</span>
+                <span class="seg-tgt">她朝姐姐在读的书瞄过一两眼，可书里既没有图画，也没有对话。</span>
+              </button>
+              <button class="seg-row" type="button" data-seg="3">
+                <span class="seg-no">03</span>
+                <span class="seg-src">Suddenly a White Rabbit with pink eyes ran close by her.</span>
+                <span class="seg-tgt">忽然，一只粉红眼睛的<span class="term-mark">白兔</span>从她身边跑了过去。</span>
+              </button>
+            </div>
+
+            <div class="demo-inspector">
+              <div class="demo-inspector-note" id="demoNote">
+                <strong>Seg. 02</strong> — Located in source; reviewer verified tone.
+              </div>
+              <span class="demo-chip green" id="demoBadge">Reviewed · Clear</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Core Pillars -->
+      <div class="pillars">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8M8 11h6"/></svg>
+          </div>
+          <h3>Understand the whole</h3>
+          <p>Read the complete manuscript first to build a document profile and candidate glossary, so register, pronouns, and domain terms stay coherent across chapters.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon green" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+          </div>
+          <h3>Stay consistent per project</h3>
+          <p>Project termbases and translation memory reuse confirmed terms and reviewed sentence pairs within the same project — never leaking into unrelated work.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon info" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h3>Stay in control</h3>
+          <p>An independent reviewer checks every segment against the source. Re-translations arrive as candidates you accept or discard, and Smart QA tucks deterministic findings into a reversible audit group.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-Stage Workflow -->
+  <section class="section" id="workflow">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Continuous workflow</span>
+        <h2>From raw manuscript to <em>traceable delivery</em>.</h2>
+        <p class="section-lead">
+          Four clear stages in one desktop window — pause mid-book, switch models cleanly, and pick up right where you left off.
+        </p>
+      </div>
+
+      <div class="workflow-grid">
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-num">01</span>
+            <span class="step-tag">Import &amp; scope</span>
+          </div>
+          <h3>Prepare</h3>
+          <p>Import PDF, DOCX, EPUB (no DRM), TXT, Markdown, or XLIFF 1.2 — scans included. Pick Fast, Standard, or Thorough and see estimated calls, input tokens, and time upfront.</p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-num">02</span>
+            <span class="step-tag">Context batches</span>
+          </div>
+          <h3>Translate</h3>
+          <p>Batches carry neighboring context and locked project terms. Progress saves continuously — pause any time, change provider or model, and resume from the latest checkpoint.</p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-num">03</span>
+            <span class="step-tag">Human decisions</span>
+          </div>
+          <h3>Review</h3>
+          <p>Inspect segments side by side with source-page highlighting. Batch-unify character names with per-segment preview, ask questions, re-translate on instruction, and resolve blocking issues.</p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-num">04</span>
+            <span class="step-tag">Immutable v1</span>
+          </div>
+          <h3>Deliver</h3>
+          <p>Once the delivery gate clears, freeze an immutable package with translation, bilingual copy, glossary, translation memory, and manifest — and export extra formats later without re-translating.</p>
+        </article>
+      </div>
+
+      <!-- Model & Thinking Spotlight -->
+      <div class="spotlight">
+        <div>
+          <span class="kicker">Flexible model routing</span>
+          <h3>Bring your own API key — pick a role and thinking level per task.</h3>
+          <p>
+            Connect any supported or OpenAI-compatible provider in Settings. Assign separate models for translation, independent review, and scanned-page vision — with verified thinking levels listed per model.
+          </p>
+          <ul class="mini-checks">
+            <li><span class="ck">✓</span>Separate connections for Translation, Review, and Vision</li>
+            <li><span class="ck">✓</span>Switch models or API keys while paused and resume immediately</li>
+            <li><span class="ck">✓</span>Track call counts and token usage per task — including scanned reads</li>
+          </ul>
+        </div>
+        <div class="spotlight-media">
+          <img src="assets/settings.webp" alt="Folith Settings showing separate model connections and thinking levels for Translation, Review, and Vision" width="1520" height="878" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signature Deep Navy Band (Privacy, Formats & Craft) -->
+  <section class="section" id="privacy">
+    <div class="wrap">
+      <div class="navy-band">
+        <div class="navy-header">
+          <span class="navy-pill">Local-first · MIT Open Source</span>
+          <h2>Your manuscripts stay on <em>your machine</em>.</h2>
+          <p class="navy-lead">
+            No cloud account, no document hosting, and no subscription lock-in. Only the segments you choose to translate are sent to the model provider you configure.
+          </p>
+        </div>
+
+        <div class="navy-grid">
+          <article class="navy-card">
+            <div class="navy-card-top">
+              <div class="navy-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </div>
+              <h3>Formats &amp; book illustrations</h3>
+            </div>
+            <p>
+              EPUB and DOCX deliveries place original book illustrations back where they belong; PDF export preserves page count, bookmarks, and figures. Scanned pages are read by your vision model with bundled local Tesseract supplying line positions.
+            </p>
+            <div class="format-pills" aria-label="Supported formats">
+              <span>PDF</span><span>DOCX</span><span>EPUB</span><span>TXT</span><span>Markdown</span><span>XLIFF 1.2</span><span>TMX / TBX</span>
+            </div>
+          </article>
+
+          <article class="navy-card">
+            <div class="navy-card-top">
+              <div class="navy-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+              <h3>Local-first privacy</h3>
+            </div>
+            <p>
+              Tasks, termbases, translation memory, and settings live locally on your computer. Full-data backups exclude connection credential files by default, and diagnostic exports summarize only categories and counts.
+            </p>
+          </article>
+
+          <article class="navy-card">
+            <div class="navy-card-top">
+              <div class="navy-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              </div>
+              <h3>Smart QA &amp; reversible audit</h3>
+            </div>
+            <p>
+              Enable Smart QA per task to move findings with deterministic evidence into a folded audit group — keeping real judgment calls in your review queue. It never edits translations, never calls a model, and every item can be undone.
+            </p>
+          </article>
+
+          <article class="navy-card">
+            <div class="navy-card-top">
+              <div class="navy-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <h3>Transparent open releases</h3>
+            </div>
+            <p>
+              Published under the MIT License with public release notes, openly documented known issues, and <code>SHA256SUMS.txt</code> integrity hashes on every GitHub Release.
+            </p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Download Section -->
+  <section class="section" id="download">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="kicker">Desktop downloads</span>
+        <h2>Start translating in minutes.</h2>
+        <p class="section-lead">
+          Standalone desktop builds for Windows and macOS — no Python or developer tools needed.
+        </p>
+      </div>
+
+      <div class="download-grid">
+        <article class="platform-card">
+          <div class="platform-head">
+            <div class="platform-title">
+              <div class="platform-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/></svg>
+              </div>
+              <div>
+                <h3>macOS</h3>
+                <div class="platform-sub">macOS 15.8.1 or later · M-series</div>
+              </div>
+            </div>
+            <span class="arch-tag">Apple Silicon</span>
+          </div>
+
+          <p>
+            Download the <code>.dmg</code> disk image and drag Folith into Applications. Local Tesseract (English, Simplified Chinese, Arabic) is bundled inside.
+          </p>
+
+          <div class="platform-note">
+            <strong>First launch:</strong> The open-source build is unsigned. Right-click Folith in Applications → <strong>Open</strong> once to allow it — no need to disable Gatekeeper globally.
+          </div>
+
+          <div class="platform-actions">
+            <a class="btn btn-primary btn-lg" href="https://github.com/xueyang-dev/Folith/releases/latest">
+              Download for macOS (.dmg)
+            </a>
+          </div>
+        </article>
+
+        <article class="platform-card">
+          <div class="platform-head">
+            <div class="platform-title">
+              <div class="platform-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.55 10.35 4.5v7.1H3V5.55zm0 12.9 7.35 1.05v-7.1H3v6.05zm8.25 1.18L21 21v-8.6h-9.75v7.23zm0-15.26v7.23H21V3l-9.75 1.37z"/></svg>
+              </div>
+              <div>
+                <h3>Windows</h3>
+                <div class="platform-sub">Windows 11 · 64-bit</div>
+              </div>
+            </div>
+            <span class="arch-tag">Windows x64</span>
+          </div>
+
+          <p>
+            Choose the recommended per-user <code>.exe</code> installer (no administrator rights needed) or the standalone <code>.zip</code> portable folder.
+          </p>
+
+          <div class="platform-note">
+            <strong>Local data stays safe:</strong> Uninstalling removes the app only — your tasks, termbases, translation memory, and settings remain in <code>%LOCALAPPDATA%\Folith</code>.
+          </div>
+
+          <div class="platform-actions">
+            <a class="btn btn-primary btn-lg" href="https://github.com/xueyang-dev/Folith/releases/latest">
+              Download for Windows (.exe / .zip)
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <div class="download-meta">
+        All desktop packages and <code>SHA256SUMS.txt</code> checksums are published on
+        <a href="https://github.com/xueyang-dev/Folith/releases/latest">GitHub Releases (v0.8.4)</a>.<br>
+        Note: the legacy Streamlit web UI on PyPI (0.6.0) is not updated alongside GitHub releases — the desktop client above is the current Folith.
+      </div>
+
+      <!-- Multilingual README Strip -->
+      <div class="lang-strip">
+        <div>
+          <div class="lang-strip-title">Read the README in your language</div>
+          <div class="lang-strip-sub">Full quick start, screenshots, and release notes on GitHub</div>
+        </div>
+        <div class="lang-pills">
+          <a href="https://github.com/xueyang-dev/Folith/blob/main/README.md">English</a>
+          <a href="https://github.com/xueyang-dev/Folith/blob/main/README.zh-CN.md">简体中文</a>
+          <a href="https://github.com/xueyang-dev/Folith/blob/main/README.ru.md">Русский</a>
+          <a href="https://github.com/xueyang-dev/Folith/blob/main/README.es.md">Español</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <img src="assets/folith-mark.svg" alt="" width="26" height="26">
+      <div>
+        <div class="footer-brand-name">Folith&#8201;·&#8201;译页</div>
+        <div class="footer-brand-sub">Agentic Translation Workspace · by <a href="https://github.com/xueyang-dev" style="text-decoration:underline;text-underline-offset:2px">xueyang-dev</a> · MIT License</div>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <a href="https://github.com/xueyang-dev/Folith">GitHub</a>
+      <a href="https://github.com/xueyang-dev/Folith/releases/latest">Latest release</a>
+      <a href="https://github.com/xueyang-dev/Folith/blob/main/docs">Documentation</a>
+    </div>
   </div>
-</section>
-
-<section>
-  <h2>How it works</h2>
-  <ol class="steps">
-    <li><strong>Import</strong> a PDF, DOCX, EPUB, TXT or Markdown file — scans included.</li>
-    <li><strong>Prepare</strong> — pick Fast, Standard or Thorough; see estimated calls, tokens and time before you start.</li>
-    <li><strong>Translate &amp; review</strong> segment by segment, side by side with the source.</li>
-    <li><strong>Deliver</strong> — once the delivery gate passes, freeze an immutable version with translation, bilingual copy, glossary, translation memory and manifest.</li>
-  </ol>
-</section>
-
-<section>
-  <h2>At a glance</h2>
-  <div class="grid">
-    <div class="card"><h3>Formats</h3><p>PDF / DOCX / EPUB (no DRM) / TXT / Markdown. Scanned pages are read by the vision model, with local Tesseract supplying line positions.</p></div>
-    <div class="card"><h3>Models</h3><p>Bring your own API key — connect any provider in Settings, pick separate models for translation, review and vision.</p></div>
-    <div class="card"><h3>Privacy</h3><p>Local-first. Tasks, terms, memory and settings live on your computer; only the text you choose to translate goes to your model provider.</p></div>
-    <div class="card"><h3>Platforms</h3><p>Windows 11 x64 and macOS 15.8.1+ (Apple Silicon). No Python or developer tools needed.</p></div>
-  </div>
-  <p class="note">Note: the legacy Streamlit web UI on PyPI (0.6.0) is not updated alongside GitHub releases — the desktop client above is the current Folith.</p>
-</section>
-
-<footer>
-  Folith · 译页 — by <a href="https://github.com/xueyang-dev">xueyang-dev</a> · MIT License ·
-  <a href="https://github.com/xueyang-dev/Folith">GitHub</a> ·
-  <a href="https://github.com/xueyang-dev/Folith/releases/latest">Latest release</a> ·
-  <a href="https://github.com/xueyang-dev/Folith/blob/main/docs">Documentation</a>
 </footer>
+
+<script>
+(function () {
+  // 1. Day / Night appearance toggle (matching Folith's Daylight & Night Graphite tokens)
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('themeBtn');
+  const sunIcon = document.getElementById('themeIconSun');
+  const moonIcon = document.getElementById('themeIconMoon');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  function applyTheme(mode) {
+    root.setAttribute('data-theme', mode);
+    const isDark = mode === 'dark';
+    sunIcon.style.display = isDark ? 'block' : 'none';
+    moonIcon.style.display = isDark ? 'none' : 'block';
+    themeBtn.setAttribute('aria-label', isDark ? 'Switch to Day appearance' : 'Switch to Night appearance');
+    if (themeMeta) themeMeta.setAttribute('content', isDark ? '#1c1c1e' : '#f4f6fa');
+  }
+
+  try {
+    const saved = localStorage.getItem('folith-site-theme');
+    if (saved === 'dark' || saved === 'light') applyTheme(saved);
+  } catch (_) {}
+
+  themeBtn.addEventListener('click', function () {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem('folith-site-theme', next); } catch (_) {}
+  });
+
+  // 2. README language menu
+  const langBtn = document.getElementById('langBtn');
+  const langMenu = document.getElementById('langMenu');
+  langBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    const open = langMenu.classList.toggle('open');
+    langBtn.setAttribute('aria-expanded', String(open));
+  });
+  document.addEventListener('click', function () {
+    if (langMenu.classList.contains('open')) {
+      langMenu.classList.remove('open');
+      langBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && langMenu.classList.contains('open')) {
+      langMenu.classList.remove('open');
+      langBtn.setAttribute('aria-expanded', 'false');
+      langBtn.focus();
+    }
+  });
+
+  // 3. Hero desktop showcase stage tabs
+  const tabs = Array.from(document.querySelectorAll('.stage-tab'));
+  const shots = Array.from(document.querySelectorAll('.app-shot'));
+  const winDoc = document.getElementById('winDocTitle');
+  const winStatus = document.getElementById('winStatus');
+  const caption = document.getElementById('showcaseCaption');
+
+  function activateShot(tab) {
+    const target = tab.dataset.shot;
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', String(t === tab)); });
+    shots.forEach(function (img) { img.classList.toggle('active', img.dataset.shot === target); });
+    winDoc.textContent = tab.dataset.doc;
+    winStatus.textContent = tab.dataset.status;
+    caption.innerHTML = tab.dataset.caption;
+  }
+
+  tabs.forEach(function (tab, idx) {
+    tab.addEventListener('click', function () { activateShot(tab); });
+    tab.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const nextIdx = (idx + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        tabs[nextIdx].focus();
+        activateShot(tabs[nextIdx]);
+      }
+    });
+  });
+
+  // 4. Interactive source-highlighting micro-demo
+  const segNotes = {
+    '1': {
+      note: '<strong>Seg. 01</strong> — Locked term <strong>Alice → 爱丽丝</strong> applied.',
+      badge: 'Term locked'
+    },
+    '2': {
+      note: '<strong>Seg. 02</strong> — Located in source; reviewer verified tone.',
+      badge: 'Reviewed · Clear'
+    },
+    '3': {
+      note: '<strong>Seg. 03</strong> — Locked term <strong>White Rabbit → 白兔</strong> kept.',
+      badge: 'Term locked'
+    }
+  };
+
+  const segRows = Array.from(document.querySelectorAll('.seg-row'));
+  const srcSpans = Array.from(document.querySelectorAll('.src-span'));
+  const demoNote = document.getElementById('demoNote');
+  const demoBadge = document.getElementById('demoBadge');
+
+  function selectSeg(id) {
+    segRows.forEach(function (r) { r.classList.toggle('active', r.dataset.seg === id); });
+    srcSpans.forEach(function (s) { s.classList.toggle('active', s.dataset.seg === id); });
+    if (segNotes[id]) {
+      demoNote.innerHTML = segNotes[id].note;
+      demoBadge.textContent = segNotes[id].badge;
+    }
+  }
+
+  segRows.forEach(function (r) { r.addEventListener('click', function () { selectSeg(r.dataset.seg); }); });
+  srcSpans.forEach(function (s) { s.addEventListener('click', function () { selectSeg(s.dataset.seg); }); });
+})();
+</script>
 </body>
 </html>
