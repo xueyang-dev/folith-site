@@ -1200,8 +1200,6 @@ code {
 
 .nav-menu-btn { display: none; width: 36px; padding: 0; justify-content: center; }
 .nav-inner { position: relative; }
-.dl-alt { display: block; margin-top: 12px; text-align: center; font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: none; padding: 6px 0; }
-.dl-alt:hover { text-decoration: underline; }
 .dl-card.recommended { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow-card); }
 
 /* ==========================================================================
