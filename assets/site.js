@@ -104,4 +104,32 @@
 
   segRows.forEach(function (r) { r.addEventListener('click', function () { selectSeg(r.dataset.seg); }); });
   srcSpans.forEach(function (s) { s.addEventListener('click', function () { selectSeg(s.dataset.seg); }); });
+
+  // 5. Mobile navigation menu
+  var menuBtn = document.getElementById('menuBtn');
+  var primaryNav = document.getElementById('primaryNav');
+  function setMenu(open) {
+    if (!menuBtn || !primaryNav) return;
+    primaryNav.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+  }
+  if (menuBtn && primaryNav) {
+    menuBtn.addEventListener('click', function (e) { e.stopPropagation(); setMenu(!primaryNav.classList.contains('open')); });
+    primaryNav.addEventListener('click', function (e) { if (e.target.tagName === 'A') setMenu(false); });
+    document.addEventListener('click', function (e) { if (!primaryNav.contains(e.target)) setMenu(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+  }
+
+  // 6. Keep the selected gallery tab visible in the scrollable strip
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      if (tab.scrollIntoView) tab.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+    });
+  });
+
+  // 7. Highlight the download card that matches the visitor's system
+  var ua = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+  var os = /mac/i.test(ua) ? 0 : /win/i.test(ua) ? 1 : -1;
+  var cards = document.querySelectorAll('.dl-card');
+  if (os >= 0 && cards[os]) cards[os].classList.add('recommended');
 })();
