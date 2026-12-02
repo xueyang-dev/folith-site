@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folith · فوليث — مساحة عمل ذكية لترجمة الكتب والوثائق الطويلة</title>
+<meta name="description" content="Folith (فوليث) مساحة عمل سطح مكتب مجانية ومفتوحة المصدر ومحلية أولاً لترجمة الكتب والأوراق البيضاء والرسائل الأكاديمية. افهم المستند كاملاً، ترجم بالسياق، راجع بتحكم كامل، وسلّم بثقة. لنظامي Windows و macOS.">
+<meta name="theme-color" content="#f4f6fa">
+
+<link rel="canonical" href="https://xueyang-dev.github.io/folith-site/ar/">
+<link rel="alternate" hreflang="en" href="https://xueyang-dev.github.io/folith-site/">
+<link rel="alternate" hreflang="zh-Hans" href="https://xueyang-dev.github.io/folith-site/zh/">
+<link rel="alternate" hreflang="ar" href="https://xueyang-dev.github.io/folith-site/ar/">
+<link rel="alternate" hreflang="x-default" href="https://xueyang-dev.github.io/folith-site/">
+
+<link rel="icon" type="image/svg+xml" href="../assets/folith-mark.svg">
+<link rel="icon" type="image/png" href="../assets/folith-mark.png">
+<link rel="apple-touch-icon" href="../assets/folith-mark.png">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:site_name" content="Folith · فوليث">
+<meta property="og:title" content="Folith · فوليث — اجعل كل إبداع يصل إلى العالم.">
+<meta property="og:description" content="مساحة عمل سطح مكتب مجانية ومفتوحة المصدر ومحلية أولاً لترجمة الكتب والوثائق الطويلة. لنظامي Windows و macOS برخصة MIT.">
+<meta property="og:url" content="https://xueyang-dev.github.io/folith-site/ar/">
+<meta property="og:image" content="https://xueyang-dev.github.io/folith-site/assets/og-ar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Folith · فوليث — مساحة عمل لترجمة الوثائق الطويلة">
+<meta name="twitter:description" content="مساحة عمل سطح مكتب مفتوحة المصدر ومحلية أولاً لترجمة الكتب والوثائق الطويلة على Windows و macOS.">
+<meta name="twitter:image" content="https://xueyang-dev.github.io/folith-site/assets/og-ar.png">
+
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="./" aria-label="الصفحة الرئيسية لـ Folith">
+      <img src="../assets/folith-mark.svg" alt="" width="28" height="28">
+      <span>Folith<span class="brand-sep">&#8201;·&#8201;</span>فوليث</span>
+    </a>
+
+    <nav class="nav-links" aria-label="التنقل الرئيسي">
+      <a href="#why">لماذا Folith</a>
+      <a href="#workflow">سير العمل</a>
+      <a href="#privacy">الخصوصية والصيغ</a>
+      <a href="#download">التنزيل</a>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="lang-wrap">
+        <button class="icon-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="تغيير لغة الموقع">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 0 0 18M12 3a14.5 14.5 0 0 1 0 18"/></svg>
+          <span class="lang-label">العربية</span>
+        </button>
+        <div class="lang-menu" id="langMenu" role="menu">
+          <div class="lang-menu-label">لغة الموقع</div>
+          <a role="menuitem" href="../" hreflang="en">English <span>EN</span></a>
+          <a role="menuitem" href="../zh/" hreflang="zh-Hans">简体中文 <span>ZH</span></a>
+          <a role="menuitem" class="current" href="./" hreflang="ar">العربية <span>✓</span></a>
+        </div>
+      </div>
+
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="التبديل إلى الوضع الداكن" data-label-day="التبديل إلى الوضع الفاتح" data-label-night="التبديل إلى الوضع الداكن" title="تبديل المظهر الفاتح / الداكن">
+        <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+
+      <a class="btn btn-primary btn-sm" href="https://github.com/xueyang-dev/Folith/releases/latest">تنزيل</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-head">
+        <a class="release-pill" href="https://github.com/xueyang-dev/Folith/releases/latest">
+          <span class="ver-badge"><span class="dot"></span>v0.8.4</span>
+          <span>إصدار سطح المكتب لـ Windows و macOS</span>
+          <span class="arrow" aria-hidden="true">←</span>
+        </a>
+
+        <h1>اجعل كل إبداع <em>يصل إلى العالم</em>.</h1>
+
+        <p class="hero-lead">
+          Folith (فوليث) مساحة عمل سطح مكتب مجانية ومفتوحة المصدر ومحلية أولاً لترجمة الكتب والأوراق البيضاء والأعمال الأكاديمية. افهم المستند كاملاً، ترجم بالسياق، راجع بتحكم كامل، وسلّم بثقة.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="https://github.com/xueyang-dev/Folith/releases/latest">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            تنزيل <bdi>Folith</bdi> لـ <bdi>Windows</bdi> و <bdi>macOS</bdi>
+          </a>
+          <a class="btn btn-secondary btn-lg" href="https://github.com/xueyang-dev/Folith">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            عرض على GitHub
+          </a>
+          <a class="btn btn-ghost btn-lg" href="https://github.com/xueyang-dev/Folith#-folith-in-one-minute">
+            شاهد عرضًا في دقيقة ↖
+          </a>
+        </div>
+
+        <div class="trust-row">
+          <span class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            مجاني ومفتوح المصدر (MIT)
+          </span>
+          <span class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            محلي أولاً — ملفاتك تبقى على جهازك
+          </span>
+          <span class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            مفتاح API الخاص بك أو نموذج محلي
+          </span>
+        </div>
+      </div>
+
+      <div class="showcase">
+        <div class="app-window">
+          <div class="app-titlebar">
+            <div class="win-left">
+              <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="win-doc" id="winDocTitle">منضدة العمل</div>
+            </div>
+
+            <div class="stage-tabs" role="tablist" aria-label="شاشات تطبيق Folith باللغة العربية">
+              <button class="stage-tab" role="tab" type="button" aria-selected="true" data-shot="workbench" data-doc="منضدة العمل" data-status="تمت مراجعته" data-caption="<strong>منضدة العمل</strong> — النص المصدر والترجمة العربية جنبًا إلى جنب مع دعم كامل للاتجاهين (RTL/LTR) وإجراءات المراجعة والذكاء الاصطناعي.">
+                <span class="chk">✓</span>منضدة العمل
+              </button>
+              <button class="stage-tab" role="tab" type="button" aria-selected="false" data-shot="prepare" data-doc="التحضير" data-status="تقدير مسبق" data-caption="<strong>التحضير</strong> — اختر الوضع السريع أو القياسي أو الدقيق واطّلع على التقدير المسبق لعدد الطلبات والرموز والوقت قبل البدء.">
+                <span class="chk">✓</span>التحضير
+              </button>
+              <button class="stage-tab" role="tab" type="button" aria-selected="false" data-shot="tasks" data-doc="المهام" data-status="3 مهام" data-caption="<strong>المهام</strong> — تُنظَّم المستندات حسب المشروع مع معاينة للصفحة الأولى وتتبّع المراحل واستئناف فوري عند الانقطاع.">
+                المهام
+              </button>
+              <button class="stage-tab" role="tab" type="button" aria-selected="false" data-shot="projects" data-doc="المشاريع والمصطلحات" data-status="معزول لكل مشروع" data-caption="<strong>المشاريع وقاعدة المصطلحات</strong> — تُحفظ المصطلحات المقفلة وذاكرة الترجمة لكل مشروع على حدة مع دعم XLSX و TBX و TMX.">
+                المشاريع
+              </button>
+              <button class="stage-tab" role="tab" type="button" aria-selected="false" data-shot="delivery" data-doc="التسليم المجمّد" data-status="جاهز للتسليم" data-caption="<strong>بوابة التسليم</strong> — جمّد نسخة غير قابلة للتعديل بعد المراجعة، وأنشئ ملفات PDF و EPUB و DOCX و TMX و TBX دون إعادة الترجمة.">
+                <span class="chk">✓</span>التسليم
+              </button>
+            </div>
+
+            <div class="win-right">
+              <span class="win-status" id="winStatus">تمت مراجعته</span>
+            </div>
+          </div>
+
+          <div class="app-viewport">
+            <img class="app-shot active" data-shot="workbench" src="../assets/shots/ar/workbench.webp" alt="لقطة شاشة حقيقية لمنضدة عمل Folith بواجهة عربية من اليمين إلى اليسار" width="1840" height="992">
+            <img class="app-shot" data-shot="prepare" src="../assets/shots/ar/prepare.webp" alt="لقطة شاشة حقيقية لصفحة التحضير في Folith بالعربية" width="1840" height="992" loading="lazy">
+            <img class="app-shot" data-shot="tasks" src="../assets/shots/ar/tasks.webp" alt="لقطة شاشة حقيقية لمكتبة المهام في Folith بالعربية" width="1840" height="992" loading="lazy">
+            <img class="app-shot" data-shot="projects" src="../assets/shots/ar/projects.webp" alt="لقطة شاشة حقيقية لإدارة المشاريع وقاعدة المصطلحات في Folith بالعربية" width="1840" height="992" loading="lazy">
+            <img class="app-shot" data-shot="delivery" src="../assets/shots/ar/delivery.webp" alt="لقطة شاشة حقيقية لصفحة التسليم المجمّد في Folith بالعربية" width="1840" height="992" loading="lazy">
+          </div>
+
+          <div class="showcase-bar">
+            <div class="showcase-caption" id="showcaseCaption">
+              <strong>منضدة العمل</strong> — النص المصدر والترجمة العربية جنبًا إلى جنب مع دعم كامل للاتجاهين (RTL/LTR) وإجراءات المراجعة والذكاء الاصطناعي.
+            </div>
+            <div class="showcase-footnote">لقطات حقيقية للواجهة العربية (تجريبية) · مستندات عرض اصطناعية</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="why">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">لماذا Folith</span>
+        <h2>مبني لترجمة الكتب كاملة، لا <em>جُملاً متفرقة</em>.</h2>
+        <p class="section-lead">
+          الاسم أو المصطلح الذي يظهر في الفصل الثاني ينبغي أن يظل متسقًا في الفصل التاسع — وعندما تراجع فقرة، ترى موضعها المظلّل في الصفحة الأصلية وتتخذ القرار النهائي بنفسك.
+        </p>
+      </div>
+
+      <div class="demo-shell" aria-label="معاينة تفاعلية لتحديد موضع النص المصدر">
+        <div class="demo-topbar">
+          <div class="demo-topbar-left">
+            <span dir="ltr">Alice in Wonderland.docx</span>
+            <span class="demo-chip blue"><bdi>EN</bdi> ← العربية</span>
+            <span class="demo-chip warm">تمييز المصدر متزامن</span>
+          </div>
+          <span class="demo-hint">انقر على أي مقطع لتحديد موضعه وتظليله في الصفحة الأصلية</span>
+        </div>
+
+        <div class="demo-grid">
+          <div class="demo-page-pane">
+            <div class="demo-paper demo-paper-ltr">
+              <div class="demo-paper-meta">
+                <span>Original page</span>
+                <span>Public domain · 1865</span>
+              </div>
+              <h3>Chapter I. Down the Rabbit-Hole</h3>
+              <p><span class="src-span" data-seg="1">Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do.</span></p>
+              <p><span class="src-span active" data-seg="2">Once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it.</span></p>
+              <p><span class="src-span" data-seg="3">Suddenly a White Rabbit with pink eyes ran close by her.</span></p>
+            </div>
+          </div>
+
+          <div class="demo-seg-pane">
+            <div class="seg-list">
+              <button class="seg-row" type="button" data-seg="1" data-note="<strong>المقطع 01 محدد</strong> — طُبِّق المصطلح المقفل <strong>Alice ← أليس</strong> من مسرد المشروع." data-badge="مصطلح مقفل">
+                <span class="seg-no">01</span>
+                <span class="seg-src">Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do.</span>
+                <span class="seg-tgt">بدأت <span class="term-mark">أليس</span> تشعر بملل شديد من الجلوس إلى جانب أختها على الضفة، بلا عمل تشغل به وقتها.</span>
+              </button>
+              <button class="seg-row active" type="button" data-seg="2" data-note="<strong>المقطع 02 محدد</strong> — مُظلَّل في سياق الصفحة الأصلية؛ تحقّق المراجع من دقة الأسلوب." data-badge="تمت المراجعة · سليم">
+                <span class="seg-no">02</span>
+                <span class="seg-src">Once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it.</span>
+                <span class="seg-tgt">اختلست النظر مرة أو مرتين إلى الكتاب الذي تقرأه أختها، لكنه لم يكن يحتوي على صور ولا حوارات.</span>
+              </button>
+              <button class="seg-row" type="button" data-seg="3" data-note="<strong>المقطع 03 محدد</strong> — قُفِل مصطلح <strong>White Rabbit ← الأرنب الأبيض</strong> لبقية الفصول." data-badge="مصطلح مقفل">
+                <span class="seg-no">03</span>
+                <span class="seg-src">Suddenly a White Rabbit with pink eyes ran close by her.</span>
+                <span class="seg-tgt">وفجأة مرّ بقربها <span class="term-mark">الأرنب الأبيض</span> ذو العينين الورديتين راكضًا.</span>
+              </button>
+            </div>
+
+            <div class="demo-inspector">
+              <div class="demo-inspector-note" id="demoNote">
+                <strong>المقطع 02 محدد</strong> — مُظلَّل في سياق الصفحة الأصلية؛ تحقّق المراجع من دقة الأسلوب.
+              </div>
+              <span class="demo-chip green" id="demoBadge">تمت المراجعة · سليم</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pillars">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8M8 11h6"/></svg>
+          </div>
+          <h3>فهم المستند كاملاً أولاً</h3>
+          <p>يقرأ Folith المخطوطة كاملة قبل الدفعة الأولى لبناء ملف تعريفي للمجال والأسلوب ومسرد مصطلحات مقترح، فتبقى الضمائر والنبرة متماسكة عبر الفصول.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon green" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+          </div>
+          <h3>اتساق معزول لكل مشروع</h3>
+          <p>تُحفظ قاعدة المصطلحات وذاكرة الترجمة لكل مشروع على حدة، فتُعاد الاستفادة من المصطلحات المؤكدة والمقاطع المراجَعة دون تسرب إلى أعمال أخرى.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon info" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h3>التحكم الكامل بيدك</h3>
+          <p>يدقّق مراجع مستقل كل مقطع مقابل الأصل، وتصل مقترحات إعادة الترجمة كخيارات تقبلها أو ترفضها؛ كما ينقل التدقيق الذكي الملاحظات الموثّقة إلى سجل تدقيق قابل للتراجع.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="workflow">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">سير عمل متكامل</span>
+        <h2>من المخطوطة الخام إلى <em>تسليم موثّق وقابل للتتبّع</em>.</h2>
+        <p class="section-lead">
+          أربع مراحل واضحة في نافذة واحدة — أوقف المهمة في أي وقت، بدّل النموذج بأمان، واستأنف من آخر نقطة حفظ.
+        </p>
+      </div>
+
+      <div class="workflow-grid">
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-num">01</span>
+            <span class="step-tag">استيراد وتقدير</span>
+          </div>
+          <h3>التحضير</h3>
+          <p>استورد ملفات PDF أو DOCX أو EPUB (دون DRM) أو TXT أو Markdown أو XLIFF 1.2، بما فيها الصفحات الممسوحة ضوئيًا. اختر سريع أو قياسي أو دقيق واطّلع على التقدير المسبق للطلبات والرموز.</p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-num">02</span>
+            <span class="step-tag">دفعات بالسياق</span>
+          </div>
+          <h3>الترجمة</h3>
+          <p>تحمل كل دفعة السياق المجاور والمصطلحات المقفلة. يُحفظ التقدّم باستمرار لتتمكن من الإيقاف المؤقت وتغيير المزوّد أو النموذج ثم المتابعة فورًا.</p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-num">03</span>
+            <span class="step-tag">مراجعة بشرية</span>
+          </div>
+          <h3>المراجعة</h3>
+          <p>قارن النصين جنبًا إلى جنب مع تظليل الصفحة الأصلية، وحّد أسماء الشخصيات دفعة واحدة مع معاينة كل مقطع، اطرح أسئلة على الفقرة، وعالج الملاحظات المانعة بوضوح.</p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-top">
+            <span class="step-num">04</span>
+            <span class="step-tag">إصدار ثابت v1</span>
+          </div>
+          <h3>التسليم</h3>
+          <p>بعد اجتياز بوابة التسليم، جمّد حزمة ثابتة تضم الترجمة، النسخة ثنائية اللغة، مسرد المصطلحات، ذاكرة الترجمة وبيان التسليم — وأضف صيغ PDF أو EPUB أو TMX أو TBX لاحقًا دون إعادة ترجمة.</p>
+        </article>
+      </div>
+
+      <div class="spotlight">
+        <div>
+          <span class="kicker">مرونة توجيه النماذج</span>
+          <h3>استخدم مفتاح API الخاص بك — وخصّص لكل دور نموذجه ومستوى تفكيره.</h3>
+          <p>
+            أضف أي مزوّد مدعوم أو متوافق مع OpenAI من الإعدادات، وعيّن نماذج منفصلة للترجمة والمراجعة المستقلة وقراءة الصفحات الممسوحة ضوئيًا، مع إظهار مستويات التفكير المتحقّق منها فقط لكل نموذج.
+          </p>
+          <ul class="mini-checks">
+            <li><span class="ck">✓</span>اتصالات منفصلة للترجمة والمراجعة والرؤية</li>
+            <li><span class="ck">✓</span>تغيير المفتاح أو النموذج أثناء الإيقاف المؤقت واستئناف العمل فورًا</li>
+            <li><span class="ck">✓</span>تتبّع عدد الطلبات واستهلاك الرموز لكل مهمة بما يشمل قراءة الصفحات الممسوحة</li>
+          </ul>
+        </div>
+        <div class="spotlight-media">
+          <img src="../assets/shots/ar/settings.webp" alt="إعدادات النماذج في Folith باللغة العربية مع توزيع الأدوار بين الترجمة والمراجعة والرؤية" width="1800" height="880" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="privacy">
+    <div class="wrap">
+      <div class="navy-band">
+        <div class="navy-header">
+          <span class="navy-pill">محلي أولاً · مفتوح المصدر MIT</span>
+          <h2>مخطوطاتك تبقى على <em>جهازك أنت</em>.</h2>
+          <p class="navy-lead">
+            بلا حساب سحابي إلزامي، وبلا استضافة لمستنداتك أو اشتراك مقيِّد. وحدها المقاطع التي تختار ترجمتها تُرسَل إلى مزوّد النموذج الذي تضبطه بنفسك.
+          </p>
+        </div>
+
+        <div class="navy-grid">
+          <article class="navy-card">
+            <div class="navy-card-top">
+              <div class="navy-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </div>
+              <h3>دعم صيغ متعددة والعربية من اليمين إلى اليسار</h3>
+            </div>
+            <p>
+              تدعم صادرات DOCX و EPUB 3 اتجاه القراءة من اليمين إلى اليسار (RTL/BiDi) مع الحفاظ على صور الكتاب الأصلي في موضعها؛ ويحفظ تصدير PDF عدد الصفحات والإشارات والرسوم. كما يأتي محرك Tesseract مدمجًا مع حزمة العربية (<code>ara</code>) لتحديد مواضع الأسطر في الصفحات الممسوحة.
+            </p>
+            <div class="format-pills" aria-label="الصيغ المدعومة">
+              <span>PDF</span><span>DOCX</span><span>EPUB</span><span>TXT</span><span>Markdown</span><span>XLIFF 1.2</span><span>TMX / TBX</span>
+            </div>
+          </article>
+
+          <article class="navy-card">
+            <div class="navy-card-top">
+              <div class="navy-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+              <h3>خصوصية مبنية في المعمارية</h3>
+            </div>
+            <p>
+              تُخزَّن المهام والمصطلحات وذاكرة الترجمة والإعدادات محليًا على حاسوبك. تستبعد النسخ الاحتياطية الكاملة ملفات بيانات الاتصال افتراضيًا، وتقتصر تقارير التشخيص على الفئات والأعداد فقط.
+            </p>
+          </article>
+
+          <article class="navy-card">
+            <div class="navy-card-top">
+              <div class="navy-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              </div>
+              <h3>تدقيق ذكي وسجل قابل للتراجع</h3>
+            </div>
+            <p>
+              فعّل المعالجة التلقائية للنتائج الموثّقة (تجريبي) لكل مهمة لنقل النتائج ذات الأدلة الحتمية إلى مجموعة تدقيق مطوية — لتبقى القرارات الحقيقية في قائمة مراجعتك. لا تعدّل الترجمة ولا تستدعي نموذجًا، ويمكن التراجع عن كل بند في أي وقت.
+            </p>
+          </article>
+
+          <article class="navy-card">
+            <div class="navy-card-top">
+              <div class="navy-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <h3>إصدارات مفتوحة وشفافة</h3>
+            </div>
+            <p>
+              منشور برخصة MIT مع ملاحظات إصدار علنية وتوثيق صريح للمشكلات المعروفة، إضافةً إلى ملفات تحقق السلامة <code>SHA256SUMS.txt</code> مع كل إصدار على GitHub.
+            </p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="download">
+    <div class="wrap">
+      <div class="section-head center">
+        <span class="kicker">تنزيل تطبيق سطح المكتب</span>
+        <h2>ابدأ الترجمة خلال دقائق.</h2>
+        <p class="section-lead">
+          حزم سطح مكتب مستقلة لنظامي Windows و macOS — دون الحاجة إلى Python أو أي أدوات تطوير.
+        </p>
+      </div>
+
+      <div class="download-grid">
+        <article class="platform-card">
+          <div class="platform-head">
+            <div class="platform-title">
+              <div class="platform-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/></svg>
+              </div>
+              <div>
+                <h3>macOS</h3>
+                <div class="platform-sub">macOS 15.8.1 أو أحدث · معالجات Apple</div>
+              </div>
+            </div>
+            <span class="arch-tag">Apple Silicon</span>
+          </div>
+
+          <p>
+            نزّل ملف <code>.dmg</code> واسحب Folith إلى مجلد التطبيقات. يأتي محرك Tesseract مدمجًا باللغات الإنجليزية والصينية المبسطة والعربية.
+          </p>
+
+          <div class="platform-note">
+            <strong>عند التشغيل الأول:</strong> الحزمة مفتوحة المصدر غير موقّعة. انقر بزر الفأرة الأيمن على Folith في Applications ← <strong>Open</strong> مرة واحدة للسماح بتشغيله دون تعطيل Gatekeeper على مستوى النظام.
+          </div>
+
+          <div class="platform-actions">
+            <a class="btn btn-primary btn-lg" href="https://github.com/xueyang-dev/Folith/releases/latest">
+              تنزيل لنظام macOS (.dmg)
+            </a>
+          </div>
+        </article>
+
+        <article class="platform-card">
+          <div class="platform-head">
+            <div class="platform-title">
+              <div class="platform-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.55 10.35 4.5v7.1H3V5.55zm0 12.9 7.35 1.05v-7.1H3v6.05zm8.25 1.18L21 21v-8.6h-9.75v7.23zm0-15.26v7.23H21V3l-9.75 1.37z"/></svg>
+              </div>
+              <div>
+                <h3>Windows</h3>
+                <div class="platform-sub">Windows 11 · معمارية 64-bit</div>
+              </div>
+            </div>
+            <span class="arch-tag">Windows x64</span>
+          </div>
+
+          <p>
+            اختر المثبّت الموصى به للمستخدم الحالي <code>.exe</code> (لا يتطلب صلاحيات المسؤول) أو النسخة المحمولة <code>.zip</code> الجاهزة بعد فك الضغط.
+          </p>
+
+          <div class="platform-note">
+            <strong>بياناتك المحلية بأمان:</strong> إزالة التطبيق لا تمس بياناتك؛ تبقى المهام والمصطلحات وذاكرة الترجمة والإعدادات محفوظة في <code>%LOCALAPPDATA%\Folith</code>.
+          </div>
+
+          <div class="platform-actions">
+            <a class="btn btn-primary btn-lg" href="https://github.com/xueyang-dev/Folith/releases/latest">
+              تنزيل لنظام Windows (.exe / .zip)
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <div class="download-meta">
+        جميع حزم سطح المكتب وملف التحقق <code>SHA256SUMS.txt</code> منشورة على
+        <a href="https://github.com/xueyang-dev/Folith/releases/latest">صفحة إصدارات GitHub (v0.8.4)</a>.<br>
+        ملاحظة: واجهة الويب القديمة المبنية على Streamlit على PyPI (0.6.0) لم تعد تُحدَّث مع إصدارات GitHub — تطبيق سطح المكتب أعلاه هو إصدار Folith الحالي.
+      </div>
+
+      <div class="lang-strip">
+        <div>
+          <div class="lang-strip-title">اطّلع على التوثيق بلغات متعددة على GitHub</div>
+          <div class="lang-strip-sub">دليل البدء السريع، اللقطات الكاملة، وملاحظات الإصدارات</div>
+        </div>
+        <div class="lang-pills">
+          <a href="https://github.com/xueyang-dev/Folith/blob/main/README.md">English</a>
+          <a href="https://github.com/xueyang-dev/Folith/blob/main/README.zh-CN.md">简体中文</a>
+          <a href="https://github.com/xueyang-dev/Folith/blob/main/README.ru.md">Русский</a>
+          <a href="https://github.com/xueyang-dev/Folith/blob/main/README.es.md">Español</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <img src="../assets/folith-mark.svg" alt="" width="26" height="26">
+      <div>
+        <div class="footer-brand-name">Folith&#8201;·&#8201;فوليث</div>
+        <div class="footer-brand-sub">مساحة عمل ذكية للترجمة · تطوير <a href="https://github.com/xueyang-dev" style="text-decoration:underline;text-underline-offset:2px" dir="ltr">xueyang-dev</a> · رخصة MIT</div>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <a href="../" hreflang="en">English</a>
+      <a href="../zh/" hreflang="zh-Hans">简体中文</a>
+      <a href="https://github.com/xueyang-dev/Folith">GitHub</a>
+      <a href="https://github.com/xueyang-dev/Folith/releases/latest">أحدث إصدار</a>
+      <a href="https://github.com/xueyang-dev/Folith/blob/main/docs">التوثيق</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>
