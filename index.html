@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folith · 译页 — Open-source AI-native translation workspace for long documents</title>
+<meta name="description" content="Folith is a free, open-source, local-first desktop translation workbench for books, white papers and academic monographs. Understand the whole document, translate with context, review with control, deliver with confidence.">
+<style>
+  :root{--ink:#1a1a2e;--muted:#5b5b6b;--accent:#0052fe;--bg:#f7f7fa;--card:#fff}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  header{max-width:880px;margin:0 auto;padding:64px 20px 32px;text-align:center}
+  h1{font-size:2.4rem;line-height:1.2;margin:.4em 0}
+  .tag{font-size:1.15rem;color:var(--muted);max-width:640px;margin:0 auto}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:28px 0 8px}
+  .cta a{padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:600}
+  .primary{background:var(--accent);color:#fff}
+  .secondary{border:1.5px solid var(--accent);color:var(--accent);background:#fff}
+  .note{font-size:.9rem;color:var(--muted)}
+  section{max-width:880px;margin:0 auto;padding:24px 20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .card{background:var(--card);border-radius:12px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+  .card h3{margin-top:0}
+  h2{margin-top:8px}
+  .steps{counter-reset:step}
+  .steps li{margin-bottom:10px}
+  footer{max-width:880px;margin:0 auto;padding:32px 20px 48px;text-align:center;color:var(--muted);font-size:.9rem}
+  footer a{color:var(--accent)}
+  .langs{margin-top:16px}
+  .langs a{color:var(--accent);margin:0 6px}
+</style>
+</head>
+<body>
+<header>
+  <div>📖 Folith · 译页</div>
+  <h1>Make every creation global.</h1>
+  <p class="tag">Open-source, AI-native translation workspace for long documents. Understand the whole document. Translate with context. Review with control. Deliver with confidence.</p>
+  <div class="cta">
+    <a class="primary" href="https://github.com/xueyang-dev/Folith/releases/latest">Download Folith — Windows &amp; macOS</a>
+    <a class="secondary" href="https://github.com/xueyang-dev/Folith">View on GitHub</a>
+  </div>
+  <p class="note">Free &amp; open source (MIT). Local-first desktop app — your documents stay on your machine.</p>
+  <p class="langs"><a href="https://github.com/xueyang-dev/Folith/blob/main/README.md">English</a> · <a href="https://github.com/xueyang-dev/Folith/blob/main/README.zh-CN.md">简体中文</a> · <a href="https://github.com/xueyang-dev/Folith/blob/main/README.ru.md">Русский</a> · <a href="https://github.com/xueyang-dev/Folith/blob/main/README.es.md">Español</a></p>
+</header>
+
+<section>
+  <h2>Why Folith?</h2>
+  <p>Long documents need more than sentence-by-sentence translation. A name introduced in chapter two should still be translated consistently in chapter nine — and your edits should stay yours.</p>
+  <div class="grid">
+    <div class="card"><h3>📚 Understand the whole</h3><p>Build document-wide context before translation: a document profile and glossary, so terms and pronouns line up across pages.</p></div>
+    <div class="card"><h3>💎 Stay consistent</h3><p>Project termbase and translation memory reuse confirmed terms and reviewed sentence pairs — per project, never leaking into unrelated work.</p></div>
+    <div class="card"><h3>🛡️ Stay in control</h3><p>An independent reviewer model checks every segment; re-translations arrive as candidates you accept or discard. Nothing changes without you.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><strong>Import</strong> a PDF, DOCX, EPUB, TXT or Markdown file — scans included.</li>
+    <li><strong>Prepare</strong> — pick Fast, Standard or Thorough; see estimated calls, tokens and time before you start.</li>
+    <li><strong>Translate &amp; review</strong> segment by segment, side by side with the source.</li>
+    <li><strong>Deliver</strong> — once the delivery gate passes, freeze an immutable version with translation, bilingual copy, glossary, translation memory and manifest.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>At a glance</h2>
+  <div class="grid">
+    <div class="card"><h3>Formats</h3><p>PDF / DOCX / EPUB (no DRM) / TXT / Markdown. Scanned pages are read by the vision model, with local Tesseract supplying line positions.</p></div>
+    <div class="card"><h3>Models</h3><p>Bring your own API key — connect any provider in Settings, pick separate models for translation, review and vision.</p></div>
+    <div class="card"><h3>Privacy</h3><p>Local-first. Tasks, terms, memory and settings live on your computer; only the text you choose to translate goes to your model provider.</p></div>
+    <div class="card"><h3>Platforms</h3><p>Windows 11 x64 and macOS 15.8.1+ (Apple Silicon). No Python or developer tools needed.</p></div>
+  </div>
+  <p class="note">Note: the legacy Streamlit web UI on PyPI (0.6.0) is not updated alongside GitHub releases — the desktop client above is the current Folith.</p>
+</section>
+
+<footer>
+  Folith · 译页 — by <a href="https://github.com/xueyang-dev">xueyang-dev</a> · MIT License ·
+  <a href="https://github.com/xueyang-dev/Folith">GitHub</a> ·
+  <a href="https://github.com/xueyang-dev/Folith/releases/latest">Latest release</a> ·
+  <a href="https://github.com/xueyang-dev/Folith/blob/main/docs">Documentation</a>
+</footer>
+</body>
+</html>
