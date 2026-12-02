@@ -16,7 +16,7 @@
       var label = isDark ? themeBtn.dataset.labelDay : themeBtn.dataset.labelNight;
       if (label) themeBtn.setAttribute('aria-label', label);
     }
-    if (themeMeta) themeMeta.setAttribute('content', isDark ? '#1c1c1e' : '#f4f6fa');
+    if (themeMeta) themeMeta.setAttribute('content', isDark ? '#111113' : '#f5f5f7');
   }
 
   try {
@@ -32,7 +32,7 @@
     });
   }
 
-  // 2. Site language dropdown menu
+  // 2. Site language switcher
   var langBtn = document.getElementById('langBtn');
   var langMenu = document.getElementById('langMenu');
   if (langBtn && langMenu) {
@@ -56,20 +56,16 @@
     });
   }
 
-  // 3. Hero desktop showcase stage tabs (RTL-aware keyboard navigation)
+  // 3. Hero product gallery tabs (Apple-style pill controls below the stage)
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.stage-tab'));
   var shots = Array.prototype.slice.call(document.querySelectorAll('.app-shot'));
-  var winDoc = document.getElementById('winDocTitle');
-  var winStatus = document.getElementById('winStatus');
-  var caption = document.getElementById('showcaseCaption');
+  var caption = document.getElementById('stageCaption');
 
   function activateShot(tab) {
     var target = tab.dataset.shot;
     tabs.forEach(function (t) { t.setAttribute('aria-selected', String(t === tab)); });
     shots.forEach(function (img) { img.classList.toggle('active', img.dataset.shot === target); });
-    if (winDoc) winDoc.textContent = tab.dataset.doc || '';
-    if (winStatus) winStatus.textContent = tab.dataset.status || '';
-    if (caption) caption.innerHTML = tab.dataset.caption || '';
+    if (caption && tab.dataset.caption) caption.textContent = tab.dataset.caption;
   }
 
   tabs.forEach(function (tab, idx) {
@@ -86,7 +82,7 @@
     });
   });
 
-  // 4. Interactive source-highlighting micro-demo (data-driven per locale)
+  // 4. Interactive source-highlighting Bento demo
   var segRows = Array.prototype.slice.call(document.querySelectorAll('.seg-row'));
   var srcSpans = Array.prototype.slice.call(document.querySelectorAll('.src-span'));
   var demoNote = document.getElementById('demoNote');

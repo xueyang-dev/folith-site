@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Folith · 译页 — 开源本地优先的长文档智能体翻译工作台</title>
-<meta name="description" content="Folith（译页）是开源免费、本地优先的桌面翻译工作台，面向整本书、白皮书与学术专著。先通读全文建档，再结合上下文翻译、独立审校，最后冻结可追溯的交付版本。支持 Windows 与 macOS。">
-<meta name="theme-color" content="#f4f6fa">
+<title>Folith · 译页 — 本地优先的长文档智能体翻译工作台</title>
+<meta name="description" content="Folith（译页）是开源免费、本地优先的桌面翻译工作台，面向整本书、白皮书与学术专著。支持 Windows 与 macOS，MIT 开源协议。">
+<meta name="theme-color" content="#f5f5f7">
 
 <link rel="canonical" href="https://xueyang-dev.github.io/folith-site/zh/">
 <link rel="alternate" hreflang="en" href="https://xueyang-dev.github.io/folith-site/">
@@ -23,14 +23,14 @@
 <meta property="og:locale:alternate" content="ar_AR">
 <meta property="og:site_name" content="Folith · 译页">
 <meta property="og:title" content="Folith · 译页 — 让每一份创作，走向世界。">
-<meta property="og:description" content="开源免费、本地优先的长文档桌面翻译工作台。先通读全文，再带上下文翻译、独立审校与冻结交付。支持 Windows 与 macOS。">
+<meta property="og:description" content="开源免费、本地优先的长文档桌面翻译工作台。支持 Windows 与 macOS。">
 <meta property="og:url" content="https://xueyang-dev.github.io/folith-site/zh/">
 <meta property="og:image" content="https://xueyang-dev.github.io/folith-site/assets/og-zh.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Folith · 译页 — 智能体翻译工作台">
-<meta name="twitter:description" content="开源免费、本地优先的长文档桌面翻译工作台。支持 Windows 与 macOS。">
+<meta name="twitter:title" content="Folith · 译页 — 让每一份创作，走向世界。">
+<meta name="twitter:description" content="开源、本地优先的长文档桌面翻译工作台。支持 Windows 与 macOS。">
 <meta name="twitter:image" content="https://xueyang-dev.github.io/folith-site/assets/og-zh.png">
 
 <link rel="stylesheet" href="../assets/site.css">
@@ -40,15 +40,15 @@
 <header class="nav">
   <div class="wrap nav-inner">
     <a class="brand" href="./" aria-label="Folith 译页 首页">
-      <img src="../assets/folith-mark.svg" alt="" width="28" height="28">
+      <img src="../assets/folith-mark.svg" alt="" width="24" height="24">
       <span>Folith<span class="brand-sep">&#8201;·&#8201;</span>译页</span>
     </a>
 
     <nav class="nav-links" aria-label="主导航">
-      <a href="#why">为什么选择译页</a>
-      <a href="#workflow">工作流程</a>
-      <a href="#privacy">隐私与格式</a>
-      <a href="#download">下载客户端</a>
+      <a href="#features">核心亮点</a>
+      <a href="#privacy">本地隐私</a>
+      <a href="#download">下载</a>
+      <a href="https://github.com/xueyang-dev/Folith">GitHub</a>
     </nav>
 
     <div class="nav-actions">
@@ -65,447 +65,298 @@
         </div>
       </div>
 
-      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换到夜间外观" data-label-day="切换到日间外观" data-label-night="切换到夜间外观" title="切换日间 / 夜间外观">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换到夜间外观" data-label-day="切换到日间外观" data-label-night="切换到夜间外观" title="日间 / 夜间">
         <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       </button>
 
-      <a class="btn btn-primary btn-sm" href="https://github.com/xueyang-dev/Folith/releases/latest">立即下载</a>
+      <a class="btn btn-primary btn-xs" href="https://github.com/xueyang-dev/Folith/releases/latest">下载</a>
     </div>
   </div>
 </header>
 
 <main>
+  <!-- Hero -->
   <section class="hero">
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="wrap">
-      <div class="hero-head">
-        <a class="release-pill" href="https://github.com/xueyang-dev/Folith/releases/latest">
-          <span class="ver-badge"><span class="dot"></span>v0.8.4</span>
-          <span>Windows 与 macOS 桌面正式版</span>
-          <span class="arrow" aria-hidden="true">→</span>
+      <a class="eyebrow" href="https://github.com/xueyang-dev/Folith/releases/latest">
+        <span class="eyebrow-ver">v0.8.4</span>
+        <span>开源桌面客户端 · Windows &amp; macOS</span>
+      </a>
+
+      <h1>让每一份创作，<em>走向世界</em>。</h1>
+
+      <p class="hero-sub">本地优先的长文档桌面翻译工作台。</p>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="https://github.com/xueyang-dev/Folith/releases/latest">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          免费下载
         </a>
-
-        <h1>让每一份创作，<em>走向世界</em>。</h1>
-
-        <p class="hero-lead">
-          Folith（译页）是开源免费、本地优先的长文档桌面翻译工作台，面向整本书、白皮书与学术专著。先通读全文建档，再结合上下文翻译、独立审校，由你逐段拍板并交付。
-        </p>
-
-        <div class="hero-cta">
-          <a class="btn btn-primary btn-lg" href="https://github.com/xueyang-dev/Folith/releases/latest">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            下载 Folith — Windows &amp; macOS
-          </a>
-          <a class="btn btn-secondary btn-lg" href="https://github.com/xueyang-dev/Folith">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
-            访问 GitHub 仓库
-          </a>
-          <a class="btn btn-ghost btn-lg" href="https://github.com/xueyang-dev/Folith/blob/main/README.zh-CN.md#-一分钟看懂-folith">
-            观看 1 分钟演示 ↗
-          </a>
-        </div>
-
-        <div class="trust-row">
-          <span class="trust-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-            开源免费（MIT 协议）
-          </span>
-          <span class="trust-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-            本地优先，书稿留在你的电脑上
-          </span>
-          <span class="trust-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-            自带 API Key 或本地模型
-          </span>
-        </div>
+        <a class="btn btn-outline btn-lg" href="https://github.com/xueyang-dev/Folith">
+          访问 GitHub
+        </a>
+        <a class="btn btn-link btn-lg" href="https://github.com/xueyang-dev/Folith/blob/main/README.zh-CN.md#-一分钟看懂-folith">
+          1 分钟演示 ↗
+        </a>
       </div>
 
-      <div class="showcase">
-        <div class="app-window">
-          <div class="app-titlebar">
-            <div class="win-left">
-              <div class="win-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-              <div class="win-doc" id="winDocTitle">翻译工作台</div>
-            </div>
-
-            <div class="stage-tabs" role="tablist" aria-label="Folith 桌面端界面预览">
-              <button class="stage-tab" role="tab" type="button" aria-selected="true" data-shot="workbench" data-doc="翻译工作台" data-status="已审校" data-caption="<strong>翻译工作台</strong> — 原文与译文逐段并列，右侧提供审校、点评、按要求重译、提问、加术语与批注。">
-                <span class="chk">✓</span>工作台
-              </button>
-              <button class="stage-tab" role="tab" type="button" aria-selected="false" data-shot="prepare" data-doc="译前准备" data-status="已预估" data-caption="<strong>译前准备</strong> — 选择快速、标准或精细模式，开跑前即可看到预计调用次数、输入 token 与耗时。">
-                <span class="chk">✓</span>准备
-              </button>
-              <button class="stage-tab" role="tab" type="button" aria-selected="false" data-shot="tasks" data-doc="任务库" data-status="3 项任务" data-caption="<strong>任务库</strong> — 任务按项目分组，直接显示原文首页缩略图、段数与当前阶段，中断的任务一键继续。">
-                任务库
-              </button>
-              <button class="stage-tab" role="tab" type="button" aria-selected="false" data-shot="projects" data-doc="项目与术语库" data-status="项目隔离" data-caption="<strong>项目与术语库</strong> — 确认的术语与翻译记忆按项目独立保存，支持 XLSX / TBX / TMX 导入导出。">
-                项目
-              </button>
-              <button class="stage-tab" role="tab" type="button" aria-selected="false" data-shot="delivery" data-doc="冻结交付" data-status="可交付" data-caption="<strong>冻结交付</strong> — 审校通过后冻结不可变版本与清单，后续无需重译即可补生成 PDF、EPUB、TMX、TBX 或 JSONL。">
-                <span class="chk">✓</span>交付
-              </button>
-            </div>
-
-            <div class="win-right">
-              <span class="win-status" id="winStatus">已审校</span>
-            </div>
-          </div>
-
+      <div class="stage-wrap">
+        <div class="stage-frame">
           <div class="app-viewport">
-            <img class="app-shot active" data-shot="workbench" src="../assets/shots/zh/workbench.webp" alt="Folith 中文桌面端翻译工作台截图" width="1840" height="1116">
-            <img class="app-shot" data-shot="prepare" src="../assets/shots/zh/prepare.webp" alt="Folith 译前准备页面截图" width="1840" height="1116" loading="lazy">
-            <img class="app-shot" data-shot="tasks" src="../assets/shots/zh/tasks.webp" alt="Folith 任务库页面截图" width="1840" height="1116" loading="lazy">
-            <img class="app-shot" data-shot="projects" src="../assets/shots/zh/projects.webp" alt="Folith 项目术语库与翻译记忆页面截图" width="1840" height="1116" loading="lazy">
-            <img class="app-shot" data-shot="delivery" src="../assets/shots/zh/delivery.webp" alt="Folith 冻结交付页面截图" width="1840" height="1116" loading="lazy">
+            <img class="app-shot active" data-shot="workbench" src="../assets/shots/zh/workbench.webp" alt="Folith 中文翻译工作台" width="1840" height="1116">
+            <img class="app-shot" data-shot="prepare" src="../assets/shots/zh/prepare.webp" alt="Folith 译前准备" width="1840" height="1116" loading="lazy">
+            <img class="app-shot" data-shot="tasks" src="../assets/shots/zh/tasks.webp" alt="Folith 任务库" width="1840" height="1116" loading="lazy">
+            <img class="app-shot" data-shot="projects" src="../assets/shots/zh/projects.webp" alt="Folith 项目与术语库" width="1840" height="1116" loading="lazy">
+            <img class="app-shot" data-shot="delivery" src="../assets/shots/zh/delivery.webp" alt="Folith 冻结交付" width="1840" height="1116" loading="lazy">
+          </div>
+        </div>
+
+        <div class="stage-controls">
+          <div class="stage-tabs" role="tablist" aria-label="Folith 桌面端界面">
+            <button class="stage-tab" role="tab" type="button" aria-selected="true" data-shot="workbench" data-caption="原文与译文逐段并列，审校、重译与术语一步到位。">工作台</button>
+            <button class="stage-tab" role="tab" type="button" aria-selected="false" data-shot="prepare" data-caption="开跑前预估调用次数、输入 token 与耗时。">译前准备</button>
+            <button class="stage-tab" role="tab" type="button" aria-selected="false" data-shot="tasks" data-caption="按项目归档书稿，首页缩略图与进度一目了然。">任务库</button>
+            <button class="stage-tab" role="tab" type="button" aria-selected="false" data-shot="projects" data-caption="术语库与翻译记忆按项目隔离，支持 XLSX / TBX / TMX。">项目术语</button>
+            <button class="stage-tab" role="tab" type="button" aria-selected="false" data-shot="delivery" data-caption="冻结不可变交付版本，后续无需重译即可补出多格式。">冻结交付</button>
+          </div>
+          <div class="stage-caption" id="stageCaption">原文与译文逐段并列，审校、重译与术语一步到位。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter 1: Apple Bento Grid -->
+  <section class="chapter" id="features">
+    <div class="wrap">
+      <div class="chapter-head">
+        <h2 class="chapter-title">为整本书而生。<span>不止逐句翻译。</span></h2>
+      </div>
+
+      <div class="bento">
+        <!-- Tile 1: Interactive Source-Highlighting Demo -->
+        <article class="tile tile-demo col-12">
+          <div class="tile-demo-head">
+            <div>
+              <div class="bento-kicker">原页高亮定位</div>
+              <h3>点一下译文，原页立刻高亮。</h3>
+              <p class="tile-line">逐段核对时，原文上下文实时跟随定位。</p>
+            </div>
+            <span class="tile-demo-hint">点击下方任意一段体验</span>
           </div>
 
-          <div class="showcase-bar">
-            <div class="showcase-caption" id="showcaseCaption">
-              <strong>翻译工作台</strong> — 原文与译文逐段并列，右侧提供审校、点评、按要求重译、提问、加术语与批注。
+          <div class="demo-grid">
+            <div class="demo-page-pane">
+              <div class="demo-paper demo-paper-ltr">
+                <div class="demo-paper-meta">
+                  <span>原位置 · 原文页</span>
+                  <span>公版书 · 1865</span>
+                </div>
+                <h4>Chapter I. Down the Rabbit-Hole</h4>
+                <p><span class="src-span" data-seg="1">Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do.</span></p>
+                <p><span class="src-span active" data-seg="2">Once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it.</span></p>
+                <p><span class="src-span" data-seg="3">Suddenly a White Rabbit with pink eyes ran close by her.</span></p>
+              </div>
             </div>
-            <div class="showcase-footnote">真实桌面客户端截图 · 合成演示文档</div>
+
+            <div class="demo-seg-pane">
+              <div class="seg-list">
+                <button class="seg-row" type="button" data-seg="1" data-note="<strong>第 01 段</strong> — 锁定术语 <strong>Alice → 爱丽丝</strong> 已生效。" data-badge="术语已锁定">
+                  <span class="seg-no">01</span>
+                  <span class="seg-src">Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do.</span>
+                  <span class="seg-tgt"><span class="term-mark">爱丽丝</span>陪姐姐坐在河岸上，无事可做，开始觉得很不耐烦。</span>
+                </button>
+                <button class="seg-row active" type="button" data-seg="2" data-note="<strong>第 02 段</strong> — 原文上下文已高亮定位。" data-badge="已审校">
+                  <span class="seg-no">02</span>
+                  <span class="seg-src">Once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it.</span>
+                  <span class="seg-tgt">她朝姐姐在读的书瞄过一两眼，可书里既没有图画，也没有对话。</span>
+                </button>
+                <button class="seg-row" type="button" data-seg="3" data-note="<strong>第 03 段</strong> — 锁定术语 <strong>White Rabbit → 白兔</strong> 已生效。" data-badge="术语已锁定">
+                  <span class="seg-no">03</span>
+                  <span class="seg-src">Suddenly a White Rabbit with pink eyes ran close by her.</span>
+                  <span class="seg-tgt">忽然，一只粉红眼睛的<span class="term-mark">白兔</span>从她身边跑了过去。</span>
+                </button>
+              </div>
+
+              <div class="demo-inspector">
+                <div class="demo-inspector-note" id="demoNote"><strong>第 02 段</strong> — 原文上下文已高亮定位。</div>
+                <span class="chip-ok" id="demoBadge">已审校</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tile 2: Deep Navy 4-Stage Flow -->
+        <article class="tile tile-navy col-5">
+          <div class="bento-kicker">连续流程</div>
+          <h3>一本书，四步走完。</h3>
+          <p class="tile-line">随时暂停换模型，从最近检查点接着跑。</p>
+          <div class="stage-stack">
+            <div class="stage-row"><b>01</b>译前准备<span>通读建档与用量预估</span></div>
+            <div class="stage-row"><b>02</b>带上下文翻译<span>锁定术语分批推进</span></div>
+            <div class="stage-row"><b>03</b>人机审校<span>独立检查，逐段拍板</span></div>
+            <div class="stage-row"><b>04</b>冻结交付<span>不可变版本与完整清单</span></div>
+          </div>
+        </article>
+
+        <!-- Tile 3: Model Routing Visual -->
+        <article class="tile tile-media col-7">
+          <div class="bento-kicker">自带模型</div>
+          <h3>翻译、审校、视觉，各司其职。</h3>
+          <p class="tile-line">填自己的 API Key，按用途分别选模型与思考强度。</p>
+          <div class="tile-shot">
+            <img src="../assets/shots/zh/settings.webp" alt="Folith 按用途分配翻译、审校与视觉模型设置" width="1520" height="884" loading="lazy">
+          </div>
+        </article>
+
+        <!-- Tile 4: Formats -->
+        <article class="tile col-4">
+          <div class="bento-kicker">真实书稿</div>
+          <h3>多格式导入与交付。</h3>
+          <p class="tile-line">EPUB 保留原书插图，PDF 保留页数与书签，扫描件也支持。</p>
+          <div class="format-wall" aria-label="支持格式">
+            <span class="fmt-badge hi">PDF</span>
+            <span class="fmt-badge hi">EPUB</span>
+            <span class="fmt-badge">DOCX</span>
+            <span class="fmt-badge">XLIFF</span>
+            <span class="fmt-badge">MD</span>
+            <span class="fmt-badge">TMX · TBX</span>
+          </div>
+        </article>
+
+        <!-- Tile 5: Locked Terms -->
+        <article class="tile col-4">
+          <div class="bento-kicker">前后呼应</div>
+          <h3>术语锁在项目里。</h3>
+          <p class="tile-line">术语库与翻译记忆按项目独立沉淀，互不串联。</p>
+          <div class="term-visual" aria-hidden="true">
+            <div class="term-row">
+              <div class="term-pair"><span class="src">White Rabbit</span><span class="arr">→</span><span>白兔</span></div>
+              <span class="term-lock">已锁定</span>
+            </div>
+            <div class="term-row">
+              <div class="term-pair"><span class="src">glossary</span><span class="arr">→</span><span>术语表</span></div>
+              <span class="term-lock">已锁定</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tile 6: Human Control & Smart QA -->
+        <article class="tile col-4">
+          <div class="bento-kicker">审校与智能 QA</div>
+          <h3>每一改，由你拍板。</h3>
+          <p class="tile-line">重译只做候选；有依据的问题收纳进可撤销审计组。</p>
+          <div class="qa-visual" aria-hidden="true">
+            <div class="qa-pill-row primary"><span>真问题</span><span>留在你的队列</span></div>
+            <div class="qa-pill-row audit"><span>有依据发现</span><span>审计组 · 可撤销</span></div>
+            <div class="qa-mini-tags">
+              <span>不改译文</span>
+              <span>不调用模型</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter 2: Deep Navy Privacy Monument -->
+  <section class="monument-sec" id="privacy">
+    <div class="wrap">
+      <div class="monument">
+        <div class="monument-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h2>本地优先。<br><em>隐私，生来如此。</em></h2>
+        <p class="monument-sub">你的书稿留在自己电脑上。只有你选中的段落，才会发往你自己配置的模型。</p>
+
+        <div class="monument-stats">
+          <div class="m-stat">
+            <h3>无需云账号</h3>
+            <p>任务、术语与翻译记忆全部落盘本机。</p>
+          </div>
+          <div class="m-stat">
+            <h3>干净备份</h3>
+            <p>全量导出默认排除连接凭据文件。</p>
+          </div>
+          <div class="m-stat">
+            <h3>MIT 开源</h3>
+            <p>代码公开，附更新日志与 SHA-256 校验。</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="why">
+  <!-- Chapter 3: Minimalist Download Finale -->
+  <section class="finale" id="download">
     <div class="wrap">
-      <div class="section-head">
-        <span class="kicker">为什么选择译页</span>
-        <h2>把整本书当作<em>一项完整的工作</em>，而不是零散的句子。</h2>
-        <p class="section-lead">
-          第二章出现的人名和概念，到第九章仍然前后呼应；核对译文时，选中一段就能在原文页面里定位并高亮，每一处改动都由你决定。
-        </p>
+      <div class="finale-mark">
+        <img src="../assets/folith-mark.svg" alt="" width="44" height="44">
       </div>
+      <h2>开源免费，现在就开始。</h2>
+      <p class="finale-sub">Folith v0.8.4 · 独立桌面安装包，无需配置 Python。</p>
 
-      <div class="demo-shell" aria-label="原文高亮定位交互示例">
-        <div class="demo-topbar">
-          <div class="demo-topbar-left">
-            <span>Alice in Wonderland.docx</span>
-            <span class="demo-chip blue">EN → 简体中文</span>
-            <span class="demo-chip warm">原文高亮已同步</span>
-          </div>
-          <span class="demo-hint">点击任意一段，在左侧原页实时定位高亮</span>
-        </div>
-
-        <div class="demo-grid">
-          <div class="demo-page-pane">
-            <div class="demo-paper demo-paper-ltr">
-              <div class="demo-paper-meta">
-                <span>原位置 · 原文页</span>
-                <span>公版书 · 1865</span>
-              </div>
-              <h3>Chapter I. Down the Rabbit-Hole</h3>
-              <p><span class="src-span" data-seg="1">Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do.</span></p>
-              <p><span class="src-span active" data-seg="2">Once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it.</span></p>
-              <p><span class="src-span" data-seg="3">Suddenly a White Rabbit with pink eyes ran close by her.</span></p>
+      <div class="dl-cards">
+        <article class="dl-card">
+          <div class="dl-card-top">
+            <div class="dl-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/></svg>
+            </div>
+            <div>
+              <h3>macOS</h3>
+              <div class="dl-spec">Apple 芯片 · macOS 15.8.1 及以上</div>
             </div>
           </div>
+          <a class="btn btn-primary btn-lg" href="https://github.com/xueyang-dev/Folith/releases/latest">下载 .dmg</a>
+        </article>
 
-          <div class="demo-seg-pane">
-            <div class="seg-list">
-              <button class="seg-row" type="button" data-seg="1" data-note="<strong>第 01 段已定位</strong> — 已应用项目锁定术语 <strong>Alice → 爱丽丝</strong>。" data-badge="术语已锁定">
-                <span class="seg-no">01</span>
-                <span class="seg-src">Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do.</span>
-                <span class="seg-tgt"><span class="term-mark">爱丽丝</span>陪姐姐坐在河岸上，无事可做，开始觉得很不耐烦。</span>
-              </button>
-              <button class="seg-row active" type="button" data-seg="2" data-note="<strong>第 02 段已定位</strong> — 已在原文上下文中高亮，独立审校已核验语气。" data-badge="已审校 · 无阻断">
-                <span class="seg-no">02</span>
-                <span class="seg-src">Once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it.</span>
-                <span class="seg-tgt">她朝姐姐在读的书瞄过一两眼，可书里既没有图画，也没有对话。</span>
-              </button>
-              <button class="seg-row" type="button" data-seg="3" data-note="<strong>第 03 段已定位</strong> — 已锁定 <strong>White Rabbit → 白兔</strong>，后续章节统一沿用。" data-badge="术语已锁定">
-                <span class="seg-no">03</span>
-                <span class="seg-src">Suddenly a White Rabbit with pink eyes ran close by her.</span>
-                <span class="seg-tgt">忽然，一只粉红眼睛的<span class="term-mark">白兔</span>从她身边跑了过去。</span>
-              </button>
+        <article class="dl-card">
+          <div class="dl-card-top">
+            <div class="dl-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.55 10.35 4.5v7.1H3V5.55zm0 12.9 7.35 1.05v-7.1H3v6.05zm8.25 1.18L21 21v-8.6h-9.75v7.23zm0-15.26v7.23H21V3l-9.75 1.37z"/></svg>
             </div>
-
-            <div class="demo-inspector">
-              <div class="demo-inspector-note" id="demoNote">
-                <strong>第 02 段已定位</strong> — 已在原文上下文中高亮，独立审校已核验语气。
-              </div>
-              <span class="demo-chip green" id="demoBadge">已审校 · 无阻断</span>
+            <div>
+              <h3>Windows</h3>
+              <div class="dl-spec">Windows 11 x64 · 安装版或便携版</div>
             </div>
           </div>
-        </div>
-      </div>
-
-      <div class="pillars">
-        <article class="card">
-          <div class="card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8M8 11h6"/></svg>
-          </div>
-          <h3>先通读全文，再动笔</h3>
-          <p>译前先通读整份文档，建立领域与语体画像并提出候选术语表，让跨章代词、行文口吻与专业概念保持连贯。</p>
-        </article>
-
-        <article class="card">
-          <div class="card-icon green" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
-          </div>
-          <h3>项目内沉淀，互不串联</h3>
-          <p>已确认的术语与通过审校的句对按项目分别沉淀在术语库和翻译记忆中，新任务自动复用，不混入无关作品。</p>
-        </article>
-
-        <article class="card">
-          <div class="card-icon info" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-          </div>
-          <h3>每一步都由你掌控</h3>
-          <p>独立审校模型对照原文逐段检查；重译与改写建议只作为候选呈现，由你采纳或放弃。开启智能 QA 后，有确定依据的问题移入可撤销的审计组。</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="workflow">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="kicker">连续桌面流程</span>
-        <h2>从原始书稿到<em>可追溯的交付版本</em>。</h2>
-        <p class="section-lead">
-          准备、翻译、审校、交付四个阶段在同一窗口内自然衔接——随时暂停、切换模型，再从最近检查点接着跑。
-        </p>
-      </div>
-
-      <div class="workflow-grid">
-        <article class="step-card">
-          <div class="step-top">
-            <span class="step-num">01</span>
-            <span class="step-tag">导入与建档</span>
-          </div>
-          <h3>译前准备</h3>
-          <p>导入 PDF、DOCX、EPUB（无 DRM）、TXT、Markdown 或 XLIFF 1.2，支持扫描件。选择快速、标准或精细模式，开跑前即可查看预计调用次数、输入 token 与耗时。</p>
-        </article>
-
-        <article class="step-card">
-          <div class="step-top">
-            <span class="step-num">02</span>
-            <span class="step-tag">带上下文分批</span>
-          </div>
-          <h3>上下文翻译</h3>
-          <p>每批段落附带前后文与项目锁定术语，进度实时落盘保存；暂停时可随时更换服务商、模型或思考强度，点继续立即生效。</p>
-        </article>
-
-        <article class="step-card">
-          <div class="step-top">
-            <span class="step-num">03</span>
-            <span class="step-tag">人机协作审校</span>
-          </div>
-          <h3>逐段审校</h3>
-          <p>原文与译文并列对照，支持原页高亮定位、人名批量统一（逐段预览）、按要求重译与段落提问；真问题留在队列里等你做决定。</p>
-        </article>
-
-        <article class="step-card">
-          <div class="step-top">
-            <span class="step-num">04</span>
-            <span class="step-tag">冻结交付 v1</span>
-          </div>
-          <h3>冻结交付</h3>
-          <p>阻断项清零、门禁通过后冻结不可变版本，输出译文、双语对照、术语表、翻译记忆与交付清单；后续可随时补生成 PDF、EPUB、DOCX、TMX、TBX 或 JSONL。</p>
+          <a class="btn btn-primary btn-lg" href="https://github.com/xueyang-dev/Folith/releases/latest">下载 .exe / .zip</a>
         </article>
       </div>
 
-      <div class="spotlight">
-        <div>
-          <span class="kicker">按用途配置模型</span>
-          <h3>自带 API Key，翻译、审校与视觉各选其所长。</h3>
-          <p>
-            在「设置 → 模型」中接入你偏好的模型服务商或 OpenAI 兼容接口，分别为翻译、独立审校和扫描页视觉指定连接与模型，并按模型展示经过核验的思考档位。
-          </p>
-          <ul class="mini-checks">
-            <li><span class="ck">✓</span>翻译、审校、视觉三条用途各自独立配置</li>
-            <li><span class="ck">✓</span>任务暂停后可随时换 Key、换模型或开关思考，续跑即刻生效</li>
-            <li><span class="ck">✓</span>按任务统计调用次数与 token 用量，扫描读页同样计入</li>
+      <details class="notes-disclosure">
+        <summary>安装提示、SHA-256 校验与旧版说明</summary>
+        <div class="notes-body">
+          <ul>
+            <li><strong>macOS 首次打开：</strong>安装包未签名，请在「应用程序」中右键点 Folith → <strong>打开</strong> 放行一次即可（无需全局关闭 Gatekeeper）。已内置英/中/阿 Tesseract 语言包。</li>
+            <li><strong>Windows 本地数据：</strong>安装版无需管理员权限；卸载仅移除应用，数据保留在 <code>%LOCALAPPDATA%\Folith</code>。</li>
+            <li><strong>完整性校验：</strong>可在 <a href="https://github.com/xueyang-dev/Folith/releases/latest" style="color:var(--accent)">GitHub Releases</a> 获取 <code>SHA256SUMS.txt</code> 核对下载文件。</li>
+            <li><strong>旧版 PyPI（0.6.0）：</strong>PyPI 上的旧 Streamlit 网页端不再随 GitHub 更新，请使用上方桌面客户端。</li>
           </ul>
         </div>
-        <div class="spotlight-media">
-          <img src="../assets/shots/zh/settings.webp" alt="Folith 设置页：按用途分配翻译、审校与视觉模型及思考强度" width="1520" height="884" loading="lazy">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="privacy">
-    <div class="wrap">
-      <div class="navy-band">
-        <div class="navy-header">
-          <span class="navy-pill">本地优先 · MIT 开源</span>
-          <h2>你的书稿，只留在<em>你的电脑上</em>。</h2>
-          <p class="navy-lead">
-            无需注册云账号，不托管用户文档，没有订阅绑定。只有你选择翻译的文本会发往你自己配置的模型服务商。
-          </p>
-        </div>
-
-        <div class="navy-grid">
-          <article class="navy-card">
-            <div class="navy-card-top">
-              <div class="navy-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-              </div>
-              <h3>多格式支持与原书插图</h3>
-            </div>
-            <p>
-              来源为 EPUB 的书籍在译文 EPUB 与 DOCX 交付中保留原书插图并放回原位；PDF 保留原页数、书签与插图。扫描页由视觉模型识读，内置本机 Tesseract 负责提供行位置。
-            </p>
-            <div class="format-pills" aria-label="支持格式">
-              <span>PDF</span><span>DOCX</span><span>EPUB</span><span>TXT</span><span>Markdown</span><span>XLIFF 1.2</span><span>TMX / TBX</span>
-            </div>
-          </article>
-
-          <article class="navy-card">
-            <div class="navy-card-top">
-              <div class="navy-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              </div>
-              <h3>本地优先的隐私边界</h3>
-            </div>
-            <p>
-              任务、术语库、翻译记忆和偏好设置全部保存在本机磁盘。全量数据备份默认排除连接凭据文件，诊断摘要只输出错误类别与次数，不复制正文与原始日志。
-            </p>
-          </article>
-
-          <article class="navy-card">
-            <div class="navy-card-top">
-              <div class="navy-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-              </div>
-              <h3>智能 QA 与可撤销审计</h3>
-            </div>
-            <p>
-              按任务开启智能 QA（实验功能），将有确定性证据的发现收纳进折叠审计组，让真问题留在你的审校队列。它不改译文、不调用模型、不放宽交付门禁，每一条都能查看证据并随时撤销。
-            </p>
-          </article>
-
-          <article class="navy-card">
-            <div class="navy-card-top">
-              <div class="navy-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-              </div>
-              <h3>坦诚透明的开源发布</h3>
-            </div>
-            <p>
-              遵循 MIT 开源协议，每个 GitHub Release 均附带完整的发布说明、公开列明的已知问题，以及可用于完整性校验的 <code>SHA256SUMS.txt</code>。
-            </p>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="download">
-    <div class="wrap">
-      <div class="section-head center">
-        <span class="kicker">桌面客户端下载</span>
-        <h2>几分钟即可开始翻译。</h2>
-        <p class="section-lead">
-          提供 Windows 与 macOS 独立桌面安装包，无需配置 Python 或任何开发工具。
-        </p>
-      </div>
-
-      <div class="download-grid">
-        <article class="platform-card">
-          <div class="platform-head">
-            <div class="platform-title">
-              <div class="platform-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/></svg>
-              </div>
-              <div>
-                <h3>macOS</h3>
-                <div class="platform-sub">macOS 15.8.1 及以上 · Apple 芯片</div>
-              </div>
-            </div>
-            <span class="arch-tag">Apple Silicon</span>
-          </div>
-
-          <p>
-            下载 <code>.dmg</code> 镜像，打开后将 Folith 拖入「应用程序」即可使用。已内置英文、简体中文、阿拉伯文 Tesseract 语言包。
-          </p>
-
-          <div class="platform-note">
-            <strong>首次打开提示：</strong>开源安装包未签名。首次请在「应用程序」中右键点击 Folith → <strong>打开</strong> 放行一次即可，无需全局关闭 Gatekeeper。
-          </div>
-
-          <div class="platform-actions">
-            <a class="btn btn-primary btn-lg" href="https://github.com/xueyang-dev/Folith/releases/latest">
-              下载 macOS 版 (.dmg)
-            </a>
-          </div>
-        </article>
-
-        <article class="platform-card">
-          <div class="platform-head">
-            <div class="platform-title">
-              <div class="platform-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.55 10.35 4.5v7.1H3V5.55zm0 12.9 7.35 1.05v-7.1H3v6.05zm8.25 1.18L21 21v-8.6h-9.75v7.23zm0-15.26v7.23H21V3l-9.75 1.37z"/></svg>
-              </div>
-              <div>
-                <h3>Windows</h3>
-                <div class="platform-sub">Windows 11 · 64 位</div>
-              </div>
-            </div>
-            <span class="arch-tag">Windows x64</span>
-          </div>
-
-          <p>
-            可选推荐的当前用户安装版 <code>.exe</code>（无需管理员权限），或解压即用的便携版 <code>.zip</code>。
-          </p>
-
-          <div class="platform-note">
-            <strong>本地数据安全保留：</strong>卸载仅移除应用程序本身，你的任务、术语库、翻译记忆与配置会完整保留在 <code>%LOCALAPPDATA%\Folith</code>。
-          </div>
-
-          <div class="platform-actions">
-            <a class="btn btn-primary btn-lg" href="https://github.com/xueyang-dev/Folith/releases/latest">
-              下载 Windows 版 (.exe / .zip)
-            </a>
-          </div>
-        </article>
-      </div>
-
-      <div class="download-meta">
-        所有桌面安装包与 <code>SHA256SUMS.txt</code> 校验文件均发布于
-        <a href="https://github.com/xueyang-dev/Folith/releases/latest">GitHub Releases（v0.8.4）</a>。<br>
-        说明：PyPI 上的旧版 Streamlit 网页端（0.6.0）不再随 GitHub 版本更新，请使用上方桌面客户端。
-      </div>
-
-      <div class="lang-strip">
-        <div>
-          <div class="lang-strip-title">阅读多语言项目文档</div>
-          <div class="lang-strip-sub">在 GitHub 查看完整快速上手指南、界面截图与更新说明</div>
-        </div>
-        <div class="lang-pills">
-          <a href="https://github.com/xueyang-dev/Folith/blob/main/README.zh-CN.md">简体中文</a>
-          <a href="https://github.com/xueyang-dev/Folith/blob/main/README.md">English</a>
-          <a href="https://github.com/xueyang-dev/Folith/blob/main/README.ru.md">Русский</a>
-          <a href="https://github.com/xueyang-dev/Folith/blob/main/README.es.md">Español</a>
-        </div>
-      </div>
+      </details>
     </div>
   </section>
 </main>
 
 <footer class="footer">
   <div class="wrap footer-inner">
-    <div class="footer-brand">
-      <img src="../assets/folith-mark.svg" alt="" width="26" height="26">
-      <div>
-        <div class="footer-brand-name">Folith&#8201;·&#8201;译页</div>
-        <div class="footer-brand-sub">智能体翻译工作台 · 作者 <a href="https://github.com/xueyang-dev" style="text-decoration:underline;text-underline-offset:2px">xueyang-dev</a> · MIT 协议</div>
-      </div>
+    <div class="footer-left">
+      <img src="../assets/folith-mark.svg" alt="" width="20" height="20">
+      <span><strong>Folith&#8201;·&#8201;译页</strong> · <a href="https://github.com/xueyang-dev">xueyang-dev</a> · MIT</span>
     </div>
 
     <div class="footer-links">
       <a href="../" hreflang="en">English</a>
       <a href="../ar/" hreflang="ar">العربية</a>
-      <a href="https://github.com/xueyang-dev/Folith">GitHub</a>
-      <a href="https://github.com/xueyang-dev/Folith/releases/latest">最新版本</a>
-      <a href="https://github.com/xueyang-dev/Folith/blob/main/docs">文档</a>
+      <span class="footer-sep">|</span>
+      <a href="https://github.com/xueyang-dev/Folith/blob/main/README.zh-CN.md">中文文档</a>
+      <a href="https://github.com/xueyang-dev/Folith/blob/main/README.md">English</a>
+      <a href="https://github.com/xueyang-dev/Folith/blob/main/README.ru.md">Русский</a>
+      <a href="https://github.com/xueyang-dev/Folith/blob/main/README.es.md">Español</a>
+      <span class="footer-sep">|</span>
+      <a href="https://github.com/xueyang-dev/Folith/blob/main/docs">Docs</a>
     </div>
   </div>
 </footer>
