@@ -6,6 +6,7 @@
 <title>Folith · 译页 — Local-First AI Translation Workspace</title>
 <meta name="description" content="Folith is a free, open-source, local-first desktop translation workspace for books, white papers, and academic monographs. Windows &amp; macOS, MIT license.">
 <meta name="theme-color" content="#f5f5f7">
+<script>(function(){try{var t=localStorage.getItem('folith-site-theme');if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(_){}})();</script>
 
 <link rel="canonical" href="https://folith.de/">
 <link rel="alternate" hreflang="en" href="https://folith.de/">
@@ -36,6 +37,7 @@
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <header class="nav">
   <div class="wrap nav-inner">
@@ -46,12 +48,17 @@
 
     <nav class="nav-links" id="primaryNav" aria-label="Primary">
       <a href="#features">Highlights</a>
+      <a href="guide/">Quick Start</a>
       <a href="#privacy">Privacy</a>
       <a href="#download">Download</a>
       <a href="https://github.com/xueyang-dev/Folith">GitHub</a>
     </nav>
 
     <div class="nav-actions">
+      <button class="icon-btn nav-menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="primaryNav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+
       <div class="lang-wrap">
         <button class="icon-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Switch website language">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 0 0 18M12 3a14.5 14.5 0 0 1 0 18"/></svg>
@@ -70,20 +77,19 @@
         <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       </button>
 
-      <button class="icon-btn nav-menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <a class="btn btn-primary btn-xs" data-dl-auto href="https://github.com/xueyang-dev/Folith/releases/latest">Download</a>
+      <a class="btn btn-primary btn-xs" href="#download">Download</a>
     </div>
   </div>
 </header>
 
-<main>
+<main id="main">
   <!-- Hero -->
   <section class="hero">
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="wrap">
-      <a class="eyebrow" href="https://github.com/xueyang-dev/Folith/releases/latest">
-        <span class="eyebrow-ver">v0.8.5</span>
-        <span>Open-source desktop · Windows &amp; macOS</span>
+      <a class="eyebrow" href="#download">
+        <span class="eyebrow-ver" data-ver>v0.8.5</span>
+        <span>Windows &amp; macOS desktop</span>
       </a>
 
       <h1>Make every creation <em>global</em>.</h1>
@@ -91,36 +97,41 @@
       <p class="hero-sub">The local-first AI translation workspace for whole books.</p>
 
       <div class="hero-cta">
-        <a class="btn btn-primary btn-lg" data-dl-auto href="https://github.com/xueyang-dev/Folith/releases/latest">
+        <a class="btn btn-primary btn-lg" href="#download">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Download free
         </a>
-        <a class="btn btn-outline btn-lg" href="https://github.com/xueyang-dev/Folith">
-          View on GitHub
-        </a>
-        <a class="btn btn-link btn-lg" href="https://github.com/xueyang-dev/Folith#-folith-in-one-minute">
-          1-min demo ↗
+        <button class="btn btn-outline btn-lg" type="button" data-open-demo>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+          Watch 1-min demo
+        </button>
+        <a class="btn btn-link btn-lg" href="guide/">
+          Quick Start →
         </a>
       </div>
 
       <div class="stage-wrap">
         <div class="stage-frame">
-          <div class="app-viewport">
-            <img class="app-shot active" data-shot="workbench" src="assets/shots/en/workbench.webp" alt="Folith translation workbench" width="1840" height="993">
-            <img class="app-shot" data-shot="prepare" src="assets/shots/en/prepare.webp" alt="Folith prepare mode estimates" width="1840" height="993" loading="lazy">
-            <img class="app-shot" data-shot="tasks" src="assets/shots/en/tasks.webp" alt="Folith task library" width="1840" height="993" loading="lazy">
-            <img class="app-shot" data-shot="projects" src="assets/shots/en/projects.webp" alt="Folith project termbase" width="1840" height="993" loading="lazy">
-            <img class="app-shot" data-shot="delivery" src="assets/shots/en/delivery.webp" alt="Folith frozen delivery" width="1840" height="993" loading="lazy">
+          <div class="app-viewport" id="stagePanel" role="tabpanel" aria-labelledby="tab-workbench">
+            <img class="app-shot active" data-shot="workbench" src="assets/shots/en/workbench.webp" alt="Folith translation workbench" width="1840" height="993" aria-hidden="false">
+            <img class="app-shot" data-shot="prepare" src="assets/shots/en/prepare.webp" alt="Folith prepare mode estimates" width="1840" height="993" loading="lazy" aria-hidden="true">
+            <img class="app-shot" data-shot="tasks" src="assets/shots/en/tasks.webp" alt="Folith task library" width="1840" height="993" loading="lazy" aria-hidden="true">
+            <img class="app-shot" data-shot="projects" src="assets/shots/en/projects.webp" alt="Folith project termbase" width="1840" height="993" loading="lazy" aria-hidden="true">
+            <img class="app-shot" data-shot="delivery" src="assets/shots/en/delivery.webp" alt="Folith frozen delivery" width="1840" height="993" loading="lazy" aria-hidden="true">
           </div>
+          <button class="zoom-badge" id="stageZoomBtn" type="button" aria-label="Zoom screenshot">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35M11 8v6M8 11h6"/></svg>
+            Zoom
+          </button>
         </div>
 
         <div class="stage-controls">
           <div class="stage-tabs" role="tablist" aria-label="Folith desktop screens">
-            <button class="stage-tab" role="tab" type="button" aria-selected="true" data-shot="workbench" data-caption="Side-by-side translation, review actions, and termbase in one view.">Workbench</button>
-            <button class="stage-tab" role="tab" type="button" aria-selected="false" data-shot="prepare" data-caption="Preview calls, tokens, and time before translation starts.">Prepare</button>
-            <button class="stage-tab" role="tab" type="button" aria-selected="false" data-shot="tasks" data-caption="Every book grouped by project with first-page previews.">Task library</button>
-            <button class="stage-tab" role="tab" type="button" aria-selected="false" data-shot="projects" data-caption="Confirmed terms and memory scoped strictly per project.">Projects</button>
-            <button class="stage-tab" role="tab" type="button" aria-selected="false" data-shot="delivery" data-caption="Freeze an immutable v1 package and export extra formats anytime.">Delivery</button>
+            <button class="stage-tab" id="tab-workbench" role="tab" type="button" aria-selected="true" aria-controls="stagePanel" tabindex="0" data-shot="workbench" data-caption="Side-by-side translation, review actions, and termbase in one view.">Workbench</button>
+            <button class="stage-tab" id="tab-prepare" role="tab" type="button" aria-selected="false" aria-controls="stagePanel" tabindex="-1" data-shot="prepare" data-caption="Preview calls, tokens, and time before translation starts.">Prepare</button>
+            <button class="stage-tab" id="tab-tasks" role="tab" type="button" aria-selected="false" aria-controls="stagePanel" tabindex="-1" data-shot="tasks" data-caption="Every book grouped by project with first-page previews.">Task library</button>
+            <button class="stage-tab" id="tab-projects" role="tab" type="button" aria-selected="false" aria-controls="stagePanel" tabindex="-1" data-shot="projects" data-caption="Confirmed terms and memory scoped strictly per project.">Projects</button>
+            <button class="stage-tab" id="tab-delivery" role="tab" type="button" aria-selected="false" aria-controls="stagePanel" tabindex="-1" data-shot="delivery" data-caption="Freeze an immutable v1 package and export extra formats anytime.">Delivery</button>
           </div>
           <div class="stage-caption" id="stageCaption">Side-by-side translation, review actions, and termbase in one view.</div>
         </div>
@@ -136,13 +147,13 @@
       </div>
 
       <div class="bento">
-        <!-- Tile 1: Interactive Source-Highlighting Demo -->
+        <!-- Tile 1: Interactive Source-Highlighting Demo (Verbatim 1865 Public Domain) -->
         <article class="tile tile-demo col-12">
           <div class="tile-demo-head">
             <div>
               <div class="bento-kicker">Source locator</div>
               <h3>Click a line. Find it in the source.</h3>
-              <p class="tile-line">PDF highlights the segment on the original page; DOCX, EPUB, TXT and Markdown highlight it in its source context.</p>
+              <p class="tile-line">Highlights on the original page for PDFs, and in source context for DOCX, EPUB, TXT, and Markdown.</p>
             </div>
             <span class="tile-demo-hint">Try clicking any segment</span>
           </div>
@@ -151,37 +162,37 @@
             <div class="demo-page-pane">
               <div class="demo-paper demo-paper-ltr">
                 <div class="demo-paper-meta">
-                  <span>Original page</span>
+                  <span>Source context</span>
                   <span>Public domain · 1865</span>
                 </div>
                 <h4>Chapter I. Down the Rabbit-Hole</h4>
-                <p><span class="src-span" data-seg="1">Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do.</span></p>
-                <p><span class="src-span active" data-seg="2">Once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it.</span></p>
-                <p><span class="src-span" data-seg="3">Suddenly a White Rabbit with pink eyes ran close by her.</span></p>
+                <p><span class="src-span" data-seg="1">Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do: once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it, “and what is the use of a book,” thought Alice “without pictures or conversation?”</span></p>
+                <p><span class="src-span active" data-seg="2">So she was considering in her own mind (as well as she could, for the hot day made her feel very sleepy and stupid), whether the pleasure of making a daisy-chain would be worth the trouble of getting up and picking the daisies, when suddenly a White Rabbit with pink eyes ran close by her.</span></p>
+                <p><span class="src-span" data-seg="3">There was nothing so very remarkable in that; nor did Alice think it so very much out of the way to hear the Rabbit say to itself, “Oh dear! Oh dear! I shall be late!”</span></p>
               </div>
             </div>
 
             <div class="demo-seg-pane">
               <div class="seg-list">
-                <button class="seg-row" type="button" data-seg="1" data-note="<strong>Seg. 01</strong> — Term <strong>Alice → 爱丽丝</strong> locked." data-badge="Term locked">
+                <button class="seg-row" type="button" aria-pressed="false" data-seg="1" data-note="<strong>Seg. 01</strong> — Locked term <strong>Alice → 爱丽丝</strong> applied." data-badge="Term locked">
                   <span class="seg-no">01</span>
-                  <span class="seg-src">Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do.</span>
-                  <span class="seg-tgt"><span class="term-mark">爱丽丝</span>陪姐姐坐在河岸上，无事可做，开始觉得很不耐烦。</span>
+                  <span class="seg-src">Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do: once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it, “and what is the use of a book,” thought Alice “without pictures or conversation?”</span>
+                  <span class="seg-tgt"><span class="term-mark">爱丽丝</span>陪姐姐坐在河岸上，无事可做，渐渐觉得很不耐烦：她朝姐姐在读的书瞄过一两眼，可书里既没有图画，也没有对话，“一本书要是没有图画和对话，”爱丽丝心想，“那还有什么用呢？”</span>
                 </button>
-                <button class="seg-row active" type="button" data-seg="2" data-note="<strong>Seg. 02</strong> — Highlighted in source context." data-badge="Reviewed">
+                <button class="seg-row active" type="button" aria-pressed="true" data-seg="2" data-note="<strong>Seg. 02</strong> — Highlighted in source context; term <strong>White Rabbit → 白兔</strong> locked." data-badge="Reviewed">
                   <span class="seg-no">02</span>
-                  <span class="seg-src">Once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it.</span>
-                  <span class="seg-tgt">她朝姐姐在读的书瞄过一两眼，可书里既没有图画，也没有对话。</span>
+                  <span class="seg-src">So she was considering in her own mind (as well as she could, for the hot day made her feel very sleepy and stupid), whether the pleasure of making a daisy-chain would be worth the trouble of getting up and picking the daisies, when suddenly a White Rabbit with pink eyes ran close by her.</span>
+                  <span class="seg-tgt">于是她心里盘算着（天热得让人犯困发懵，她也只能勉强想想），编个雏菊花环的乐趣，到底值不值得起身去摘花，就在这时，一只粉红眼睛的<span class="term-mark">白兔</span>忽然从她身边跑了过去。</span>
                 </button>
-                <button class="seg-row" type="button" data-seg="3" data-note="<strong>Seg. 03</strong> — Term <strong>White Rabbit → 白兔</strong> locked." data-badge="Term locked">
+                <button class="seg-row" type="button" aria-pressed="false" data-seg="3" data-note="<strong>Seg. 03</strong> — Highlighted in source context." data-badge="Reviewed">
                   <span class="seg-no">03</span>
-                  <span class="seg-src">Suddenly a White Rabbit with pink eyes ran close by her.</span>
-                  <span class="seg-tgt">忽然，一只粉红眼睛的<span class="term-mark">白兔</span>从她身边跑了过去。</span>
+                  <span class="seg-src">There was nothing so very remarkable in that; nor did Alice think it so very much out of the way to hear the Rabbit say to itself, “Oh dear! Oh dear! I shall be late!”</span>
+                  <span class="seg-tgt">这本身倒也没什么稀奇；听见兔子自言自语“哎呀！哎呀！我要迟到了！”，<span class="term-mark">爱丽丝</span>也没觉得有多反常。</span>
                 </button>
               </div>
 
               <div class="demo-inspector">
-                <div class="demo-inspector-note" id="demoNote"><strong>Seg. 02</strong> — Highlighted in source context.</div>
+                <div class="demo-inspector-note" id="demoNote"><strong>Seg. 02</strong> — Highlighted in source context; term <strong>White Rabbit → 白兔</strong> locked.</div>
                 <span class="chip-ok" id="demoBadge">Reviewed</span>
               </div>
             </div>
@@ -215,7 +226,7 @@
         <article class="tile col-4">
           <div class="bento-kicker">Book fidelity</div>
           <h3>Built for real manuscripts.</h3>
-          <p class="tile-line">Keeps EPUB illustrations, PDF page count &amp; bookmarks, and scanned OCR.</p>
+          <p class="tile-line">Keeps EPUB illustrations, plus PDF page count and bookmarks. Reads scanned PDFs too.</p>
           <div class="format-wall" aria-label="Supported formats">
             <span class="fmt-badge hi">PDF</span>
             <span class="fmt-badge hi">EPUB</span>
@@ -230,7 +241,7 @@
         <article class="tile col-4">
           <div class="bento-kicker">Consistency</div>
           <h3>Terms stay locked.</h3>
-          <p class="tile-line">Chapter two and chapter nine always agree — scoped per project.</p>
+          <p class="tile-line">Locked terms go with every request, chapter after chapter. Scoped per project.</p>
           <div class="term-visual" aria-hidden="true">
             <div class="term-row">
               <div class="term-pair"><span class="src">White Rabbit</span><span class="arr">→</span><span>白兔</span></div>
@@ -247,13 +258,13 @@
         <article class="tile col-4">
           <div class="bento-kicker">Human control</div>
           <h3>Nothing changes without you.</h3>
-          <p class="tile-line">Candidates wait for your click. Smart QA folds verified checks with undo.</p>
+          <p class="tile-line">Retranslations wait for your click. Smart QA triage (experimental, off by default) moves rule-verified safe findings to an undoable audit list.</p>
           <div class="qa-visual" aria-hidden="true">
-            <div class="qa-pill-row primary"><span>Real issues</span><span>Your queue</span></div>
-            <div class="qa-pill-row audit"><span>Verified findings</span><span>Audit · Undo</span></div>
+            <div class="qa-pill-row primary"><span>Everything else</span><span>Your queue</span></div>
+            <div class="qa-pill-row audit"><span>Verified safe</span><span>Audit list · Undo</span></div>
             <div class="qa-mini-tags">
-              <span>Zero auto-edits</span>
-              <span>Zero extra model calls</span>
+              <span>Triage never edits text</span>
+              <span>Triage calls no model</span>
             </div>
           </div>
         </article>
@@ -269,7 +280,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
         </div>
         <h2>Local-first.<br><em>Private by design.</em></h2>
-        <p class="monument-sub">Your books never touch our servers. Document text and scanned page images are sent to the model or OCR services you configure, under their privacy terms.</p>
+        <p class="monument-sub">Your books never touch our servers. Document text and scanned page images go only to the model or OCR services you configure, under their privacy terms.</p>
 
         <div class="monument-stats">
           <div class="m-stat">
@@ -282,7 +293,7 @@
           </div>
           <div class="m-stat">
             <h3>MIT open source</h3>
-            <p>Transparent code, public release notes, and SHA-256 hashes.</p>
+            <p>Transparent code, zero telemetry, and <a href="privacy/" style="color:#ffd66b;text-decoration:underline;text-underline-offset:3px">clear privacy notice</a>.</p>
           </div>
         </div>
       </div>
@@ -296,7 +307,9 @@
         <img src="assets/folith-mark.svg" alt="" width="44" height="44">
       </div>
       <h2>Free. Open source. Ready now.</h2>
-      <p class="finale-sub">Folith v0.8.5 · Standalone desktop apps — no Python required.</p>
+      <p class="finale-sub">Folith <span data-ver>v0.8.5</span> · Standalone desktop apps — no Python required.</p>
+      <p class="finale-note">Folith is free; your model provider bills usage on your own API key. Connect OpenAI, Gemini, DeepSeek and others, or local models via OpenAI-compatible servers (Ollama, vLLM). <a href="guide/#languages">21 selectable languages</a>.</p>
+      <p class="finale-note">The app opens in Simplified Chinese by default. For the experimental English interface, open <span lang="zh-Hans">设置</span> (Settings) → <span lang="zh-Hans">界面语言</span> (Interface language) and restart.</p>
 
       <div class="dl-cards">
         <article class="dl-card">
@@ -306,10 +319,14 @@
             </div>
             <div>
               <h3>macOS</h3>
-              <div class="dl-spec">Apple Silicon · macOS 15.8.1+</div>
+              <div class="dl-spec">Apple Silicon (M-series) · macOS 15.8.1+</div>
             </div>
           </div>
-          <a class="btn btn-primary btn-lg" data-dl="mac" href="https://github.com/xueyang-dev/Folith/releases/latest">Download latest</a>
+          <a class="btn btn-primary btn-lg" data-dl="mac" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.5/Folith-Qt-0.8.5-macos-arm64.dmg">Download .dmg (<span data-size="mac">155 MB</span>)</a>
+          <div class="dl-alt">
+            <span>Intel Macs not supported</span>
+            <a href="guide/#install">First-launch steps →</a>
+          </div>
         </article>
 
         <article class="dl-card">
@@ -322,7 +339,11 @@
               <div class="dl-spec">Windows 11 x64 · Installer or Portable</div>
             </div>
           </div>
-          <a class="btn btn-primary btn-lg" data-dl="win" href="https://github.com/xueyang-dev/Folith/releases/latest">Download latest</a>
+          <a class="btn btn-primary btn-lg" data-dl="win-exe" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.5/Folith-Setup-0.8.5-windows-x64.exe">Download installer .exe (<span data-size="win-exe">135 MB</span>)</a>
+          <div class="dl-alt">
+            <a data-dl="win-zip" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.5/Folith-Qt-0.8.5-windows-x64.zip">Portable .zip (<span data-size="win-zip">219 MB</span>)</a>
+            <a href="guide/#install">SmartScreen note →</a>
+          </div>
         </article>
       </div>
 
@@ -330,9 +351,9 @@
         <summary>Install notes, SHA-256 &amp; legacy PyPI note</summary>
         <div class="notes-body">
           <ul>
-            <li><strong>macOS first launch:</strong> This build is unsigned and not notarized, so macOS blocks it at first. Open Folith once and dismiss the warning, then go to <strong>System Settings → Privacy &amp; Security</strong>, scroll to Security, click <strong>Open Anyway</strong> (some versions show <strong>Open</strong> first) and enter your login password. The button stays for about an hour; never disable Gatekeeper globally. Tesseract (EN / ZH / AR) is bundled.</li>
-            <li><strong>Windows data safety:</strong> Per-user installer needs no admin rights; uninstalling keeps your tasks and termbases in <code>%LOCALAPPDATA%\Folith</code>.</li>
-            <li><strong>Verification:</strong> Check downloads against <code>SHA256SUMS.txt</code> on <a href="https://github.com/xueyang-dev/Folith/releases/latest" style="color:var(--accent)">GitHub Releases</a>.</li>
+            <li><strong>macOS 15+ first launch:</strong> This build is unsigned and not notarized. Open Folith once and dismiss the warning, then open <strong>System Settings → Privacy &amp; Security</strong>, scroll to Security, click <strong>Open Anyway</strong> and authenticate. Never disable Gatekeeper globally. Tesseract (EN / ZH / AR) is bundled.</li>
+            <li><strong>Windows SmartScreen &amp; data safety:</strong> Unsigned build — after checking SHA-256, click <strong>More info → Run anyway</strong> if SmartScreen prompts. The per-user installer needs no admin rights, and uninstalling keeps your data in <code>%LOCALAPPDATA%\Folith</code>.</li>
+            <li><strong>Verification:</strong> Compare your download against <a data-dl="sums" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.5/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a>, or read the <a href="guide/">on-site Quick Start guide</a>.</li>
             <li><strong>Legacy PyPI (0.6.0):</strong> The old Streamlit web UI on PyPI is no longer updated — use the desktop client above.</li>
           </ul>
         </div>
@@ -352,15 +373,39 @@
       <a href="zh/" hreflang="zh-Hans">简体中文</a>
       <a href="ar/" hreflang="ar">العربية</a>
       <span class="footer-sep">|</span>
-      <a href="https://github.com/xueyang-dev/Folith/blob/main/README.md">README EN</a>
-      <a href="https://github.com/xueyang-dev/Folith/blob/main/README.zh-CN.md">中文</a>
-      <a href="https://github.com/xueyang-dev/Folith/blob/main/README.ru.md">Русский</a>
-      <a href="https://github.com/xueyang-dev/Folith/blob/main/README.es.md">Español</a>
+      <a href="guide/">Quick Start</a>
+      <a href="privacy/">Privacy</a>
       <span class="footer-sep">|</span>
-      <a href="https://github.com/xueyang-dev/Folith/blob/main/docs">Docs</a>
+      <a href="https://github.com/xueyang-dev/Folith">GitHub</a>
+      <a href="https://github.com/xueyang-dev/Folith/releases/latest">Releases</a>
     </div>
   </div>
 </footer>
+
+<!-- On-Site 1-Minute Demo Theater Modal -->
+<div class="modal-backdrop" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle" aria-hidden="true">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <span id="videoModalTitle">Folith in one minute · Full workflow demo</span>
+      <button class="modal-close" id="videoClose" type="button" aria-label="Close video">×</button>
+    </div>
+    <video class="modal-video" id="demoVideo" controls playsinline preload="none" poster="assets/demo-poster.webp">
+      <source src="assets/demo.mp4" type="video/mp4">
+    </video>
+    <div class="modal-foot">Captured offscreen from the Folith desktop client with a synthetic public-domain book (<em>The Brothers Karamazov</em>). No real user files.</div>
+  </div>
+</div>
+
+<!-- On-Site Screenshot Zoom Lightbox -->
+<div class="modal-backdrop" id="imgModal" role="dialog" aria-modal="true" aria-labelledby="imgModalTitle" aria-hidden="true">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <span id="imgModalTitle">Screenshot preview</span>
+      <button class="modal-close" id="imgClose" type="button" aria-label="Close preview">×</button>
+    </div>
+    <img class="lightbox-img" id="imgModalEl" src="assets/shots/en/workbench.webp" alt="">
+  </div>
+</div>
 
 <script src="assets/site.js"></script>
 </body>

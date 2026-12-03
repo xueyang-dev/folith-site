@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Notice · Folith · 译页</title>
+<meta name="description" content="How folith.de and the Folith desktop application handle data, hosting logs, local storage, API credentials, and third-party model providers.">
+<meta name="theme-color" content="#f5f5f7">
+<script>(function(){try{var t=localStorage.getItem('folith-site-theme');if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(_){}})();</script>
+
+<link rel="canonical" href="https://folith.de/privacy/">
+<link rel="alternate" hreflang="en" href="https://folith.de/privacy/">
+<link rel="alternate" hreflang="zh-Hans" href="https://folith.de/zh/privacy/">
+<link rel="alternate" hreflang="ar" href="https://folith.de/ar/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://folith.de/privacy/">
+
+<link rel="icon" type="image/svg+xml" href="../assets/folith-mark.svg">
+<link rel="icon" type="image/png" href="../assets/folith-mark.png">
+<link rel="apple-touch-icon" href="../assets/folith-mark.png">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Folith · 译页">
+<meta property="og:title" content="Privacy Notice · Folith · 译页">
+<meta property="og:description" content="Plain-language privacy summary for the folith.de website and the Folith desktop client.">
+<meta property="og:url" content="https://folith.de/privacy/">
+<meta property="og:image" content="https://folith.de/assets/og-card.png">
+
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../" aria-label="Folith home">
+      <img src="../assets/folith-mark.svg" alt="" width="24" height="24">
+      <span>Folith<span class="brand-sep">&#8201;·&#8201;</span>译页</span>
+    </a>
+
+    <nav class="nav-links" id="primaryNav" aria-label="Primary">
+      <a href="../#features">Highlights</a>
+      <a href="../guide/">Quick Start</a>
+      <a href="./" aria-current="page">Privacy</a>
+      <a href="../#download">Download</a>
+      <a href="https://github.com/xueyang-dev/Folith">GitHub</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn nav-menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="primaryNav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+
+      <div class="lang-wrap">
+        <button class="icon-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Switch website language">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 0 0 18M12 3a14.5 14.5 0 0 1 0 18"/></svg>
+          <span class="lang-label">EN</span>
+        </button>
+        <div class="lang-menu" id="langMenu" role="menu">
+          <div class="lang-menu-label">Language</div>
+          <a role="menuitem" class="current" href="./" hreflang="en">English <span>✓</span></a>
+          <a role="menuitem" href="../zh/privacy/" hreflang="zh-Hans">简体中文 <span>ZH</span></a>
+          <a role="menuitem" href="../ar/privacy/" hreflang="ar">العربية <span>AR</span></a>
+        </div>
+      </div>
+
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch to Night appearance" data-label-day="Switch to Day appearance" data-label-night="Switch to Night appearance" title="Day / Night">
+        <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l1.41 1.41M19.07 4.93l1.41 1.41"/></svg>
+        <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+
+      <a class="btn btn-primary btn-xs" href="../#download">Download</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="doc-page">
+  <div class="doc-wrap">
+    <div class="doc-head">
+      <a class="eyebrow" href="../">
+        <span class="eyebrow-ver">MIT</span>
+        <span>Local-first · Open source</span>
+      </a>
+      <h1>Privacy Notice</h1>
+      <p>A plain-language summary of what happens when you visit <strong>folith.de</strong> and when you run the <strong>Folith</strong> desktop application.</p>
+    </div>
+
+    <section class="doc-card" id="website">
+      <h2>1. This website (folith.de)</h2>
+      <ul>
+        <li><strong>No cookies and no analytics:</strong> This site does not set tracking cookies, does not embed third-party analytics or ad scripts, and does not send background requests to third-party APIs when you browse.</li>
+        <li><strong>Hosting access logs:</strong> This site is hosted on <strong>GitHub Pages</strong>. As the hosting provider, GitHub logs visitor IP addresses and standard HTTP request metadata for service delivery and security, governed by the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.</li>
+        <li><strong>Local appearance preference:</strong> If you toggle Day / Night appearance manually, your choice is stored only in your browser's local storage (<code>localStorage</code> key <code>folith-site-theme</code>) and is never sent to any server.</li>
+        <li><strong>Installer downloads:</strong> Clicking a download button fetches the release binary directly from GitHub Releases.</li>
+      </ul>
+    </section>
+
+    <section class="doc-card" id="desktop-app">
+      <h2>2. Folith desktop application</h2>
+      <ul>
+        <li><strong>Local-first storage &amp; zero telemetry:</strong> Folith requires no cloud account and sends no usage analytics or telemetry to the author. Your projects, translation memory, termbases, and exports stay on your own machine (<code>~/Library/Application Support/Folith/data</code> on macOS; <code>%LOCALAPPDATA%\Folith\data</code> on Windows).</li>
+        <li><strong>Model &amp; OCR providers you configure:</strong> When you translate or recognize scanned pages, document text and scanned page images are sent directly from your computer to the model or OCR endpoints you configure (such as OpenAI, Gemini, DeepSeek, or your own local Ollama/vLLM server). Data sent to external providers is subject to their privacy policies and terms.</li>
+        <li><strong>API key storage &amp; backups:</strong> API keys are stored locally in owner-only (<code>0600</code>) JSON configuration files — not in the operating system keychain. Full-data backups exclude connection credential files by default so you can back up projects without leaking keys.</li>
+        <li><strong>Optional update check:</strong> Manually clicking "Check for updates" queries GitHub Releases for the latest version tag. Folith never auto-downloads installers or uploads document content during an update check.</li>
+      </ul>
+    </section>
+
+    <section class="doc-card" id="source">
+      <h2>3. Open-source verification &amp; feedback</h2>
+      <p>Folith is released under the MIT License. You can audit network calls, storage paths, and credential handling directly in the public <a href="https://github.com/xueyang-dev/Folith">GitHub repository</a>, or report privacy and security questions via GitHub Issues.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-left">
+      <img src="../assets/folith-mark.svg" alt="" width="20" height="20">
+      <span><strong>Folith&#8201;·&#8201;译页</strong> · by <a href="https://github.com/xueyang-dev">xueyang-dev</a> · MIT</span>
+    </div>
+
+    <div class="footer-links">
+      <a href="../">Home</a>
+      <a href="../zh/privacy/" hreflang="zh-Hans">简体中文</a>
+      <a href="../ar/privacy/" hreflang="ar">العربية</a>
+      <span class="footer-sep">|</span>
+      <a href="../guide/">Quick Start</a>
+      <a href="https://github.com/xueyang-dev/Folith">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>

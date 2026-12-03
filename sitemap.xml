@@ -1,9 +1,66 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://folith.de/</loc>
+  <url>
+    <loc>https://folith.de/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://folith.de/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://folith.de/zh/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://folith.de/ar/"/></url>
-  <url><loc>https://folith.de/zh/</loc></url>
-  <url><loc>https://folith.de/ar/</loc></url>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://folith.de/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://folith.de/"/>
+  </url>
+  <url>
+    <loc>https://folith.de/zh/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://folith.de/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://folith.de/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://folith.de/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://folith.de/"/>
+  </url>
+  <url>
+    <loc>https://folith.de/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://folith.de/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://folith.de/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://folith.de/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://folith.de/"/>
+  </url>
+  <url>
+    <loc>https://folith.de/guide/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://folith.de/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://folith.de/zh/guide/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://folith.de/ar/guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://folith.de/guide/"/>
+  </url>
+  <url>
+    <loc>https://folith.de/zh/guide/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://folith.de/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://folith.de/zh/guide/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://folith.de/ar/guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://folith.de/guide/"/>
+  </url>
+  <url>
+    <loc>https://folith.de/ar/guide/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://folith.de/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://folith.de/zh/guide/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://folith.de/ar/guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://folith.de/guide/"/>
+  </url>
+  <url>
+    <loc>https://folith.de/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://folith.de/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://folith.de/zh/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://folith.de/ar/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://folith.de/privacy/"/>
+  </url>
+  <url>
+    <loc>https://folith.de/zh/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://folith.de/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://folith.de/zh/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://folith.de/ar/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://folith.de/privacy/"/>
+  </url>
+  <url>
+    <loc>https://folith.de/ar/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://folith.de/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://folith.de/zh/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://folith.de/ar/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://folith.de/privacy/"/>
+  </url>
 </urlset>

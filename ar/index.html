@@ -6,6 +6,7 @@
 <title>Folith · فوليث — مساحة عمل محلية لترجمة الكتب والوثائق الطويلة</title>
 <meta name="description" content="Folith (فوليث) مساحة عمل سطح مكتب مجانية ومفتوحة المصدر ومحلية أولاً لترجمة الكتب والوثائق الطويلة. لنظامي Windows و macOS برخصة MIT.">
 <meta name="theme-color" content="#f5f5f7">
+<script>(function(){try{var t=localStorage.getItem('folith-site-theme');if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(_){}})();</script>
 
 <link rel="canonical" href="https://folith.de/ar/">
 <link rel="alternate" hreflang="en" href="https://folith.de/">
@@ -36,6 +37,7 @@
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
+<a class="skip-link" href="#main">انتقل إلى المحتوى</a>
 
 <header class="nav">
   <div class="wrap nav-inner">
@@ -46,12 +48,17 @@
 
     <nav class="nav-links" id="primaryNav" aria-label="التنقل الرئيسي">
       <a href="#features">المزايا</a>
+      <a href="guide/">البدء السريع</a>
       <a href="#privacy">الخصوصية</a>
       <a href="#download">التنزيل</a>
       <a href="https://github.com/xueyang-dev/Folith">GitHub</a>
     </nav>
 
     <div class="nav-actions">
+      <button class="icon-btn nav-menu-btn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="primaryNav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+
       <div class="lang-wrap">
         <button class="icon-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="تغيير لغة الموقع">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 0 0 18M12 3a14.5 14.5 0 0 1 0 18"/></svg>
@@ -70,19 +77,18 @@
         <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       </button>
 
-      <button class="icon-btn nav-menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <a class="btn btn-primary btn-xs" data-dl-auto href="https://github.com/xueyang-dev/Folith/releases/latest">تنزيل</a>
+      <a class="btn btn-primary btn-xs" href="#download">تنزيل</a>
     </div>
   </div>
 </header>
 
-<main>
+<main id="main">
   <!-- Hero -->
   <section class="hero">
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="wrap">
-      <a class="eyebrow" href="https://github.com/xueyang-dev/Folith/releases/latest">
-        <span class="eyebrow-ver">v0.8.5</span>
+      <a class="eyebrow" href="#download">
+        <span class="eyebrow-ver" data-ver>v0.8.5</span>
         <span>تطبيق مفتوح المصدر · <bdi>Windows</bdi> و <bdi>macOS</bdi></span>
       </a>
 
@@ -91,36 +97,41 @@
       <p class="hero-sub">مساحة عمل سطح مكتب محلية لترجمة الكتب والوثائق الطويلة.</p>
 
       <div class="hero-cta">
-        <a class="btn btn-primary btn-lg" data-dl-auto href="https://github.com/xueyang-dev/Folith/releases/latest">
+        <a class="btn btn-primary btn-lg" href="#download">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           تنزيل مجاني
         </a>
-        <a class="btn btn-outline btn-lg" href="https://github.com/xueyang-dev/Folith">
-          عرض على <bdi>GitHub</bdi>
-        </a>
-        <a class="btn btn-link btn-lg" href="https://github.com/xueyang-dev/Folith#-folith-in-one-minute">
-          عرض في دقيقة ↖
+        <button class="btn btn-outline btn-lg" type="button" data-open-demo>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+          شاهد عرضًا في دقيقة
+        </button>
+        <a class="btn btn-link btn-lg" href="guide/">
+          البدء السريع ←
         </a>
       </div>
 
       <div class="stage-wrap">
         <div class="stage-frame">
-          <div class="app-viewport">
-            <img class="app-shot active" data-shot="workbench" src="../assets/shots/ar/workbench.webp" alt="منضدة عمل Folith بالعربية" width="1840" height="992">
-            <img class="app-shot" data-shot="prepare" src="../assets/shots/ar/prepare.webp" alt="صفحة التحضير في Folith بالعربية" width="1840" height="992" loading="lazy">
-            <img class="app-shot" data-shot="tasks" src="../assets/shots/ar/tasks.webp" alt="مكتبة المهام في Folith بالعربية" width="1840" height="992" loading="lazy">
-            <img class="app-shot" data-shot="projects" src="../assets/shots/ar/projects.webp" alt="المشاريع وقاعدة المصطلحات بالعربية" width="1840" height="992" loading="lazy">
-            <img class="app-shot" data-shot="delivery" src="../assets/shots/ar/delivery.webp" alt="التسليم المجمّد في Folith بالعربية" width="1840" height="992" loading="lazy">
+          <div class="app-viewport" id="stagePanel" role="tabpanel" aria-labelledby="tab-workbench">
+            <img class="app-shot active" data-shot="workbench" src="../assets/shots/ar/workbench.webp" alt="منضدة عمل Folith بالعربية" width="1840" height="992" aria-hidden="false">
+            <img class="app-shot" data-shot="prepare" src="../assets/shots/ar/prepare.webp" alt="صفحة التحضير في Folith بالعربية" width="1840" height="992" loading="lazy" aria-hidden="true">
+            <img class="app-shot" data-shot="tasks" src="../assets/shots/ar/tasks.webp" alt="مكتبة المهام في Folith بالعربية" width="1840" height="992" loading="lazy" aria-hidden="true">
+            <img class="app-shot" data-shot="projects" src="../assets/shots/ar/projects.webp" alt="المشاريع وقاعدة المصطلحات بالعربية" width="1840" height="992" loading="lazy" aria-hidden="true">
+            <img class="app-shot" data-shot="delivery" src="../assets/shots/ar/delivery.webp" alt="التسليم المجمّد في Folith بالعربية" width="1840" height="992" loading="lazy" aria-hidden="true">
           </div>
+          <button class="zoom-badge" id="stageZoomBtn" type="button" aria-label="تكبير لقطة الشاشة">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35M11 8v6M8 11h6"/></svg>
+            تكبير
+          </button>
         </div>
 
         <div class="stage-controls">
           <div class="stage-tabs" role="tablist" aria-label="شاشات تطبيق Folith">
-            <button class="stage-tab" role="tab" type="button" aria-selected="true" data-shot="workbench" data-caption="النص المصدر والترجمة العربية جنبًا إلى جنب بدعم كامل للاتجاهين.">منضدة العمل</button>
-            <button class="stage-tab" role="tab" type="button" aria-selected="false" data-shot="prepare" data-caption="تقدير مسبق لعدد الطلبات والرموز والوقت قبل بدء الترجمة.">التحضير</button>
-            <button class="stage-tab" role="tab" type="button" aria-selected="false" data-shot="tasks" data-caption="مستنداتك منظمة حسب المشروع مع معاينة فورية للصفحة الأولى.">المهام</button>
-            <button class="stage-tab" role="tab" type="button" aria-selected="false" data-shot="projects" data-caption="المصطلحات المقفلة وذاكرة الترجمة محفوظة لكل مشروع على حدة.">المشاريع</button>
-            <button class="stage-tab" role="tab" type="button" aria-selected="false" data-shot="delivery" data-caption="جمّد نسخة v1 غير قابلة للتعديل وصدّر صيغًا إضافية في أي وقت.">التسليم</button>
+            <button class="stage-tab" id="tab-workbench" role="tab" type="button" aria-selected="true" aria-controls="stagePanel" tabindex="0" data-shot="workbench" data-caption="النص المصدر والترجمة العربية جنبًا إلى جنب بدعم كامل للاتجاهين.">منضدة العمل</button>
+            <button class="stage-tab" id="tab-prepare" role="tab" type="button" aria-selected="false" aria-controls="stagePanel" tabindex="-1" data-shot="prepare" data-caption="تقدير مسبق لعدد الطلبات والرموز والوقت قبل بدء الترجمة.">التحضير</button>
+            <button class="stage-tab" id="tab-tasks" role="tab" type="button" aria-selected="false" aria-controls="stagePanel" tabindex="-1" data-shot="tasks" data-caption="مستنداتك منظمة حسب المشروع مع معاينة فورية للصفحة الأولى.">المهام</button>
+            <button class="stage-tab" id="tab-projects" role="tab" type="button" aria-selected="false" aria-controls="stagePanel" tabindex="-1" data-shot="projects" data-caption="المصطلحات المقفلة وذاكرة الترجمة محفوظة لكل مشروع على حدة.">المشاريع</button>
+            <button class="stage-tab" id="tab-delivery" role="tab" type="button" aria-selected="false" aria-controls="stagePanel" tabindex="-1" data-shot="delivery" data-caption="جمّد نسخة v1 غير قابلة للتعديل وصدّر صيغًا إضافية في أي وقت.">التسليم</button>
           </div>
           <div class="stage-caption" id="stageCaption">النص المصدر والترجمة العربية جنبًا إلى جنب بدعم كامل للاتجاهين.</div>
         </div>
@@ -136,13 +147,13 @@
       </div>
 
       <div class="bento">
-        <!-- Tile 1: Interactive Source-Highlighting Demo -->
+        <!-- Tile 1: Interactive Source-Highlighting Demo (Verbatim 1865 Public Domain) -->
         <article class="tile tile-demo col-12">
           <div class="tile-demo-head">
             <div>
               <div class="bento-kicker">تحديد موضع المصدر</div>
               <h3>انقر سطرًا. اعثر عليه في الأصل.</h3>
-              <p class="tile-line">في PDF يُظلَّل المقطع على الصفحة الأصلية، وفي DOCX وEPUB وTXT وMarkdown يُظلَّل ضمن سياقه في المصدر.</p>
+              <p class="tile-line">يُظلَّل المقطع على الصفحة الأصلية في PDF، وضمن سياق النص المصدر في DOCX وEPUB وTXT وMarkdown.</p>
             </div>
             <span class="tile-demo-hint">جرّب النقر على أي مقطع</span>
           </div>
@@ -151,37 +162,37 @@
             <div class="demo-page-pane">
               <div class="demo-paper demo-paper-ltr">
                 <div class="demo-paper-meta">
-                  <span>Original page</span>
+                  <span>Source context</span>
                   <span>Public domain · 1865</span>
                 </div>
                 <h4>Chapter I. Down the Rabbit-Hole</h4>
-                <p><span class="src-span" data-seg="1">Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do.</span></p>
-                <p><span class="src-span active" data-seg="2">Once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it.</span></p>
-                <p><span class="src-span" data-seg="3">Suddenly a White Rabbit with pink eyes ran close by her.</span></p>
+                <p><span class="src-span" data-seg="1">Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do: once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it, “and what is the use of a book,” thought Alice “without pictures or conversation?”</span></p>
+                <p><span class="src-span active" data-seg="2">So she was considering in her own mind (as well as she could, for the hot day made her feel very sleepy and stupid), whether the pleasure of making a daisy-chain would be worth the trouble of getting up and picking the daisies, when suddenly a White Rabbit with pink eyes ran close by her.</span></p>
+                <p><span class="src-span" data-seg="3">There was nothing so very remarkable in that; nor did Alice think it so very much out of the way to hear the Rabbit say to itself, “Oh dear! Oh dear! I shall be late!”</span></p>
               </div>
             </div>
 
             <div class="demo-seg-pane">
               <div class="seg-list">
-                <button class="seg-row" type="button" data-seg="1" data-note="<strong>المقطع 01</strong> — المصطلح المقفل <strong>Alice ← أليس</strong> مطبّق." data-badge="مصطلح مقفل">
+                <button class="seg-row" type="button" aria-pressed="false" data-seg="1" data-note="<strong>المقطع 01</strong> — المصطلح المقفل <strong>Alice ← أليس</strong> مطبّق." data-badge="مصطلح مقفل">
                   <span class="seg-no">01</span>
-                  <span class="seg-src">Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do.</span>
-                  <span class="seg-tgt">بدأت <span class="term-mark">أليس</span> تشعر بملل شديد من الجلوس إلى جانب أختها على الضفة، بلا عمل تشغل به وقتها.</span>
+                  <span class="seg-src">Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do: once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it, “and what is the use of a book,” thought Alice “without pictures or conversation?”</span>
+                  <span class="seg-tgt">بدأت <span class="term-mark">أليس</span> تشعر بملل شديد من الجلوس إلى جانب أختها على الضفة بلا عمل تشغل به وقتها؛ وقد اختلست النظر مرة أو مرتين إلى الكتاب الذي تقرأه أختها، لكنه لم يكن يحتوي على صور ولا حوارات، فقالت أليس في نفسها: «وما فائدة كتاب بلا صور ولا حوار؟»</span>
                 </button>
-                <button class="seg-row active" type="button" data-seg="2" data-note="<strong>المقطع 02</strong> — مُظلَّل في سياق الصفحة الأصلية." data-badge="تمت المراجعة">
+                <button class="seg-row active" type="button" aria-pressed="true" data-seg="2" data-note="<strong>المقطع 02</strong> — مُظلَّل ضمن سياقه في المصدر؛ المصطلح <strong>White Rabbit ← الأرنب الأبيض</strong> مقفل." data-badge="تمت المراجعة">
                   <span class="seg-no">02</span>
-                  <span class="seg-src">Once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it.</span>
-                  <span class="seg-tgt">اختلست النظر مرة أو مرتين إلى الكتاب الذي تقرأه أختها، لكنه لم يكن يحتوي على صور ولا حوارات.</span>
+                  <span class="seg-src">So she was considering in her own mind (as well as she could, for the hot day made her feel very sleepy and stupid), whether the pleasure of making a daisy-chain would be worth the trouble of getting up and picking the daisies, when suddenly a White Rabbit with pink eyes ran close by her.</span>
+                  <span class="seg-tgt">وكانت تفكّر في ذهنها (قدر ما استطاعت، إذ جعلها اليوم الحار تشعر بالنعاس والبلادة) هل تستحق متعة صنع عقد من الأقحوان عناء النهوض وقطف الأزهار، حين مرّ بقربها فجأة <span class="term-mark">الأرنب الأبيض</span> ذو العينين الورديتين راكضًا.</span>
                 </button>
-                <button class="seg-row" type="button" data-seg="3" data-note="<strong>المقطع 03</strong> — المصطلح المقفل <strong>White Rabbit ← الأرنب الأبيض</strong> مطبّق." data-badge="مصطلح مقفل">
+                <button class="seg-row" type="button" aria-pressed="false" data-seg="3" data-note="<strong>المقطع 03</strong> — مُظلَّل ضمن سياقه في المصدر." data-badge="تمت المراجعة">
                   <span class="seg-no">03</span>
-                  <span class="seg-src">Suddenly a White Rabbit with pink eyes ran close by her.</span>
-                  <span class="seg-tgt">وفجأة مرّ بقربها <span class="term-mark">الأرنب الأبيض</span> ذو العينين الورديتين راكضًا.</span>
+                  <span class="seg-src">There was nothing so very remarkable in that; nor did Alice think it so very much out of the way to hear the Rabbit say to itself, “Oh dear! Oh dear! I shall be late!”</span>
+                  <span class="seg-tgt">لم يكن في ذلك أمر لافت للنظر، ولم تجد <span class="term-mark">أليس</span> غرابة كبيرة في سماع الأرنب يتمتم لنفسه: «يا إلهي! يا إلهي! سأتأخر!»</span>
                 </button>
               </div>
 
               <div class="demo-inspector">
-                <div class="demo-inspector-note" id="demoNote"><strong>المقطع 02</strong> — مُظلَّل في سياق الصفحة الأصلية.</div>
+                <div class="demo-inspector-note" id="demoNote"><strong>المقطع 02</strong> — مُظلَّل ضمن سياقه في المصدر؛ المصطلح <strong>White Rabbit ← الأرنب الأبيض</strong> مقفل.</div>
                 <span class="chip-ok" id="demoBadge">تمت المراجعة</span>
               </div>
             </div>
@@ -215,7 +226,7 @@
         <article class="tile col-4">
           <div class="bento-kicker">صيغ الكتب ودعم RTL</div>
           <h3>مصمّم للكتب الحقيقية.</h3>
-          <p class="tile-line">يحفظ صور EPUB وصفحات PDF، ويدعم DOCX/EPUB من اليمين إلى اليسار مع OCR عربي مدمج.</p>
+          <p class="tile-line">يحفظ صور EPUB وعدد صفحات PDF وعلاماتها المرجعية، ويقرأ ملفات PDF الممسوحة ضوئيًا. يدعم DOCX وEPUB من اليمين إلى اليسار مع حزمة OCR عربية مدمجة لتحديد مواضع الأسطر.</p>
           <div class="format-wall" aria-label="الصيغ المدعومة">
             <span class="fmt-badge hi">PDF</span>
             <span class="fmt-badge hi">EPUB RTL</span>
@@ -230,7 +241,7 @@
         <article class="tile col-4">
           <div class="bento-kicker">اتساق المصطلحات</div>
           <h3>مصطلحات مقفلة لكل مشروع.</h3>
-          <p class="tile-line">الفصل الثاني والتاسع يتطابقان دائمًا — دون تسرب بين المشاريع.</p>
+          <p class="tile-line">تُرفق المصطلحات المقفلة بكل طلب، فصلًا بعد فصل، دون تسرب بين المشاريع.</p>
           <div class="term-visual" aria-hidden="true">
             <div class="term-row">
               <div class="term-pair"><span class="src">White Rabbit</span><span class="arr">←</span><span>الأرنب الأبيض</span></div>
@@ -247,13 +258,13 @@
         <article class="tile col-4">
           <div class="bento-kicker">التحكم البشري</div>
           <h3>القرار النهائي بيدك.</h3>
-          <p class="tile-line">الاقتراحات تنتظر موافقتك، والتدقيق الذكي قابل للتراجع في أي وقت.</p>
+          <p class="tile-line">إعادة الترجمة تنتظر موافقتك. فرز الفحص الذكي (تجريبي ومعطّل افتراضيًا) ينقل الملاحظات التي تؤكد القواعد سلامتها إلى قائمة تدقيق يمكن التراجع عنها.</p>
           <div class="qa-visual" aria-hidden="true">
-            <div class="qa-pill-row primary"><span>المشكلات الحقيقية</span><span>في قائمتك</span></div>
-            <div class="qa-pill-row audit"><span>النتائج الموثّقة</span><span>تدقيق · تراجع</span></div>
+            <div class="qa-pill-row primary"><span>بقية الملاحظات</span><span>في قائمتك</span></div>
+            <div class="qa-pill-row audit"><span>مؤكدة بالقاعدة</span><span>قائمة تدقيق · تراجع</span></div>
             <div class="qa-mini-tags">
-              <span>لا يعدّل الترجمة</span>
-              <span>لا يستدعي نموذجًا</span>
+              <span>الفرز لا يعدّل الترجمة</span>
+              <span>الفرز لا يستدعي نموذجًا</span>
             </div>
           </div>
         </article>
@@ -269,11 +280,11 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
         </div>
         <h2>محلي أولاً.<br><em>خصوصية بالتصميم.</em></h2>
-        <p class="monument-sub">مخطوطاتك لا تمر بخوادمنا أبدًا. يُرسل نص المستند وصور الصفحات الممسوحة ضوئيًا إلى خدمات النموذج أو التعرّف الضوئي (OCR) التي تضبطها أنت، وتخضع لشروط الخصوصية لديها.</p>
+        <p class="monument-sub">لا تمر مخطوطاتك بخوادمنا أبدًا. تُرسَل نصوص المستند وصور الصفحات الممسوحة ضوئيًا فقط إلى خدمات النماذج أو OCR التي تضبطها بنفسك، وفق سياسات خصوصيتها.</p>
 
         <div class="monument-stats">
           <div class="m-stat">
-            <h3>بلا سحابة إلزامية</h3>
+            <h3>بلا حساب سحابي</h3>
             <p>المهام والمصطلحات وذاكرة الترجمة تبقى على جهازك.</p>
           </div>
           <div class="m-stat">
@@ -282,7 +293,7 @@
           </div>
           <div class="m-stat">
             <h3>مفتوح المصدر MIT</h3>
-            <p>شيفرة علنية، ملاحظات إصدار واضحة، وتحقق <span dir="ltr" style="white-space:nowrap">SHA-256</span>.</p>
+            <p>شيفرة علنية وبلا تتبّع — راجع <a href="privacy/" style="color:#ffd66b;text-decoration:underline;text-underline-offset:3px">صفحة الخصوصية</a>.</p>
           </div>
         </div>
       </div>
@@ -296,7 +307,9 @@
         <img src="../assets/folith-mark.svg" alt="" width="44" height="44">
       </div>
       <h2>مجاني ومفتوح المصدر. ابدأ الآن.</h2>
-      <p class="finale-sub">Folith v0.8.5 · تطبيقات سطح مكتب مستقلة — دون الحاجة إلى Python.</p>
+      <p class="finale-sub">Folith <span data-ver>v0.8.5</span> · تطبيقات سطح مكتب مستقلة — دون الحاجة إلى Python.</p>
+      <p class="finale-note">Folith مجاني؛ وتكلفة استخدام النماذج تُحاسَب عبر مزوّد مفتاح API الخاص بك. يمكنك الربط مع OpenAI وGemini وDeepSeek وغيرها، أو تشغيل نموذج محلي عبر واجهة متوافقة مع OpenAI (مثل Ollama وvLLM). <a href="guide/#languages">21 لغة قابلة للاختيار</a>.</p>
+      <p class="finale-note">تفتح الواجهة افتراضيًا بالصينية المبسطة. لتفعيل الواجهة العربية التجريبية انتقل إلى <span lang="zh-Hans">设置</span> (الإعدادات) ← <span lang="zh-Hans">界面语言</span> (لغة الواجهة) ثم أعد التشغيل.</p>
 
       <div class="dl-cards">
         <article class="dl-card">
@@ -306,10 +319,14 @@
             </div>
             <div>
               <h3>macOS</h3>
-              <div class="dl-spec">Apple Silicon · macOS 15.8.1+</div>
+              <div class="dl-spec">معالجات <bdi dir="ltr">Apple Silicon</bdi> فقط · <bdi dir="ltr">macOS 15.8.1+</bdi></div>
             </div>
           </div>
-          <a class="btn btn-primary btn-lg" data-dl="mac" href="https://github.com/xueyang-dev/Folith/releases/latest">تنزيل أحدث إصدار</a>
+          <a class="btn btn-primary btn-lg" data-dl="mac" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.5/Folith-Qt-0.8.5-macos-arm64.dmg">تنزيل&nbsp;<bdi dir="ltr">.dmg (<span data-size="mac">155 MB</span>)</bdi></a>
+          <div class="dl-alt">
+            <span>لا يدعم أجهزة <bdi dir="ltr">Intel Mac</bdi></span>
+            <a href="guide/#install">خطوات التشغيل الأول ←</a>
+          </div>
         </article>
 
         <article class="dl-card">
@@ -319,10 +336,14 @@
             </div>
             <div>
               <h3>Windows</h3>
-              <div class="dl-spec">Windows 11 x64 · مثبّت أو نسخة محمولة</div>
+              <div class="dl-spec"><bdi dir="ltr">Windows 11 x64</bdi> · مثبّت أو نسخة محمولة</div>
             </div>
           </div>
-          <a class="btn btn-primary btn-lg" data-dl="win" href="https://github.com/xueyang-dev/Folith/releases/latest">تنزيل أحدث إصدار</a>
+          <a class="btn btn-primary btn-lg" data-dl="win-exe" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.5/Folith-Setup-0.8.5-windows-x64.exe">تنزيل المثبّت&nbsp;<bdi dir="ltr">.exe (<span data-size="win-exe">135 MB</span>)</bdi></a>
+          <div class="dl-alt">
+            <a data-dl="win-zip" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.5/Folith-Qt-0.8.5-windows-x64.zip">نسخة محمولة <bdi dir="ltr">.zip (<span data-size="win-zip">219 MB</span>)</bdi></a>
+            <a href="guide/#install">ملاحظة <bdi dir="ltr">SmartScreen</bdi> ←</a>
+          </div>
         </article>
       </div>
 
@@ -330,9 +351,9 @@
         <summary>ملاحظات التثبيت، التحقق SHA-256 ونسخة PyPI القديمة</summary>
         <div class="notes-body">
           <ul>
-            <li><strong>التشغيل الأول على macOS:</strong> الحزمة غير موقّعة وغير موثّقة لدى Apple، لذا يمنعها النظام في البداية. افتح Folith مرة واحدة وأغلق التحذير، ثم انتقل إلى <strong>إعدادات النظام ← الخصوصية والأمن</strong>، ومرّر إلى قسم الأمن، وانقر على <strong>فتح على أية حال</strong> (قد يظهر زر <strong>فتح</strong> أولًا)، ثم أدخل كلمة سر تسجيل الدخول. يبقى الزر متاحًا نحو ساعة، ولا تعطّل Gatekeeper. محرك Tesseract مدمج للعربية والإنجليزية والصينية.</li>
-            <li><strong>سلامة البيانات على Windows:</strong> المثبّت لا يتطلب صلاحيات المسؤول، وإزالة التطبيق تُبقي بياناتك في <code>%LOCALAPPDATA%\Folith</code>.</li>
-            <li><strong>التحقق من الملفات:</strong> قارن التنزيل بملف <code>SHA256SUMS.txt</code> في <a href="https://github.com/xueyang-dev/Folith/releases/latest" style="color:var(--accent)">إصدارات GitHub</a>.</li>
+            <li><strong>التشغيل الأول على macOS 15+:</strong> الحزمة غير موقّعة وغير موثّقة لدى Apple. افتح Folith مرة واحدة وأغلق التحذير، ثم انتقل إلى <strong>إعدادات النظام ← الخصوصية والأمان</strong>، وانزل إلى «الأمان» واضغط <strong>الفتح على أي حال</strong> وأدخل كلمة مرور الدخول (لا تعطّل Gatekeeper). محرك Tesseract مدمج للعربية والإنجليزية والصينية.</li>
+            <li><strong>Windows SmartScreen وسلامة البيانات:</strong> الحزمة غير موقّعة؛ بعد التحقق من SHA-256 اختر <strong>معلومات إضافية ← التشغيل على أي حال</strong> عند ظهور التنبيه. المثبّت لا يتطلب صلاحيات المسؤول وتبقى بياناتك في <code>%LOCALAPPDATA%\Folith</code>.</li>
+            <li><strong>التحقق من الملفات:</strong> نزّل ملف <a data-dl="sums" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.5/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> للمقارنة، أو راجع <a href="guide/">دليل البدء السريع في الموقع</a>.</li>
             <li><strong>نسخة PyPI القديمة (0.6.0):</strong> واجهة Streamlit القديمة لا تُحدَّث مع إصدارات GitHub — استخدم تطبيق سطح المكتب أعلاه.</li>
           </ul>
         </div>
@@ -352,15 +373,39 @@
       <a href="../" hreflang="en">English</a>
       <a href="../zh/" hreflang="zh-Hans">简体中文</a>
       <span class="footer-sep">|</span>
-      <a href="https://github.com/xueyang-dev/Folith/blob/main/README.md">README EN</a>
-      <a href="https://github.com/xueyang-dev/Folith/blob/main/README.zh-CN.md">中文</a>
-      <a href="https://github.com/xueyang-dev/Folith/blob/main/README.ru.md">Русский</a>
-      <a href="https://github.com/xueyang-dev/Folith/blob/main/README.es.md">Español</a>
+      <a href="guide/">البدء السريع</a>
+      <a href="privacy/">الخصوصية</a>
       <span class="footer-sep">|</span>
-      <a href="https://github.com/xueyang-dev/Folith/blob/main/docs">التوثيق</a>
+      <a href="https://github.com/xueyang-dev/Folith">GitHub</a>
+      <a href="https://github.com/xueyang-dev/Folith/releases/latest">الإصدارات</a>
     </div>
   </div>
 </footer>
+
+<!-- نافذة عرض الفيديو داخل الموقع -->
+<div class="modal-backdrop" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle" aria-hidden="true">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <span id="videoModalTitle">Folith في دقيقة واحدة · عرض سير العمل الكامل</span>
+      <button class="modal-close" id="videoClose" type="button" aria-label="إغلاق الفيديو">×</button>
+    </div>
+    <video class="modal-video" id="demoVideo" controls playsinline preload="none" poster="../assets/demo-poster.webp">
+      <source src="../assets/demo.mp4" type="video/mp4">
+    </video>
+    <div class="modal-foot">لقطات مسجّلة من تطبيق Folith باستخدام كتاب عام اصطناعي (<em>الإخوة كارامازوف</em>) دون أي ملفات مستخدمين حقيقية.</div>
+  </div>
+</div>
+
+<!-- نافذة تكبير لقطات الشاشة داخل الموقع -->
+<div class="modal-backdrop" id="imgModal" role="dialog" aria-modal="true" aria-labelledby="imgModalTitle" aria-hidden="true">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <span id="imgModalTitle">معاينة لقطة الشاشة</span>
+      <button class="modal-close" id="imgClose" type="button" aria-label="إغلاق المعاينة">×</button>
+    </div>
+    <img class="lightbox-img" id="imgModalEl" src="../assets/shots/ar/workbench.webp" alt="">
+  </div>
+</div>
 
 <script src="../assets/site.js"></script>
 </body>

@@ -1,0 +1,39 @@
+name: Sync Folith latest release
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout folith-site
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Sync latest release links and sizes
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/sync_release.py
+
+      - name: Commit and push if updated
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            TAG=$(grep -oE 'data-ver>v[0-9]+\.[0-9]+\.[0-9]+[^<]*' index.html | head -n1 | sed 's/data-ver>//')
+            git add index.html zh/index.html ar/index.html guide/index.html zh/guide/index.html ar/guide/index.html
+            git commit -m "chore: sync static download links to ${TAG}"
+            git push
+          else
+            echo "No release changes detected."
+          fi

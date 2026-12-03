@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>البدء السريع · Folith · فوليث</title>
+<meta name="description" content="دليل تثبيت Folith على macOS و Windows، وإعداد مزوّدي النماذج أو الخوادم المحلية مثل Ollama و vLLM، وقائمة الـ 21 لغة المتاحة.">
+<meta name="theme-color" content="#f5f5f7">
+<script>(function(){try{var t=localStorage.getItem('folith-site-theme');if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(_){}})();</script>
+
+<link rel="canonical" href="https://folith.de/ar/guide/">
+<link rel="alternate" hreflang="en" href="https://folith.de/guide/">
+<link rel="alternate" hreflang="zh-Hans" href="https://folith.de/zh/guide/">
+<link rel="alternate" hreflang="ar" href="https://folith.de/ar/guide/">
+<link rel="alternate" hreflang="x-default" href="https://folith.de/guide/">
+
+<link rel="icon" type="image/svg+xml" href="../../assets/folith-mark.svg">
+<link rel="icon" type="image/png" href="../../assets/folith-mark.png">
+<link rel="apple-touch-icon" href="../../assets/folith-mark.png">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:site_name" content="Folith · فوليث">
+<meta property="og:title" content="البدء السريع · Folith · فوليث">
+<meta property="og:description" content="تثبيت Folith، وإعداد النماذج، وقائمة الـ 21 لغة المتاحة، وترجمة أول كتاب محلياً.">
+<meta property="og:url" content="https://folith.de/ar/guide/">
+<meta property="og:image" content="https://folith.de/assets/og-ar.png">
+
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">انتقل إلى المحتوى</a>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../" aria-label="الصفحة الرئيسية لـ Folith">
+      <img src="../../assets/folith-mark.svg" alt="" width="24" height="24">
+      <span>Folith<span class="brand-sep">&#8201;·&#8201;</span>فوليث</span>
+    </a>
+
+    <nav class="nav-links" id="primaryNav" aria-label="التنقل الرئيسي">
+      <a href="../#features">المزايا</a>
+      <a href="./" aria-current="page">البدء السريع</a>
+      <a href="../privacy/">الخصوصية</a>
+      <a href="../#download">التنزيل</a>
+      <a href="https://github.com/xueyang-dev/Folith">GitHub</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn nav-menu-btn" id="menuBtn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="primaryNav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+
+      <div class="lang-wrap">
+        <button class="icon-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="تغيير لغة الموقع">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 0 0 18M12 3a14.5 14.5 0 0 1 0 18"/></svg>
+          <span class="lang-label">العربية</span>
+        </button>
+        <div class="lang-menu" id="langMenu" role="menu">
+          <div class="lang-menu-label">لغة الموقع</div>
+          <a role="menuitem" href="../../guide/" hreflang="en">English <span>EN</span></a>
+          <a role="menuitem" href="../../zh/guide/" hreflang="zh-Hans">简体中文 <span>ZH</span></a>
+          <a role="menuitem" class="current" href="./" hreflang="ar">العربية <span>✓</span></a>
+        </div>
+      </div>
+
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="التبديل إلى الوضع الداكن" data-label-day="التبديل إلى الوضع الفاتح" data-label-night="التبديل إلى الوضع الداكن" title="فاتح / داكن">
+        <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l1.41 1.41M19.07 4.93l1.41 1.41"/></svg>
+        <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+
+      <a class="btn btn-primary btn-xs" href="../#download">تنزيل</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="doc-page">
+  <div class="doc-wrap">
+    <div class="doc-head">
+      <a class="eyebrow" href="../#download">
+        <span class="eyebrow-ver" data-ver>v0.8.5</span>
+        <span>البدء السريع · تطبيق سطح المكتب</span>
+      </a>
+      <h1>دليل البدء السريع</h1>
+      <p>كل ما تحتاجه لتثبيت <bdi>Folith</bdi> وربط مزوّد النماذج ومعرفة اللغات المتاحة والانتهاء من ترجمة أول كتاب مباشرة من داخل الموقع.</p>
+    </div>
+
+    <section class="doc-card" id="steps">
+      <h2>أربع خطوات من التنزيل إلى التسليم</h2>
+      <ol>
+        <li><strong>أضف اتصال نموذج واختبره:</strong> افتح الإعدادات واختر أحد المزوّدين المدمجين أو خادماً مخصصاً متوافقاً مع <bdi>OpenAI</bdi>، ثم أدخل مفتاح <bdi>API</bdi> الخاص بك واختبر الاتصال. التطبيق نفسه مجاني وتُحتسب تكلفة النماذج مباشرة عبر مزوّدك.</li>
+        <li><strong>استورد كتابك أو وثيقتك:</strong> أسقط ملف <bdi>PDF</bdi> أو <bdi>DOCX</bdi> أو <bdi>EPUB</bdi> أو <bdi>TXT</bdi> أو <bdi>Markdown</bdi>، واربطه بمشروع، واختر لغة المصدر والهدف.</li>
+        <li><strong>افحص التقديرات أولاً في وضع الإعداد:</strong> راجع تقسيم الفقرات وعدد الطلبات والرموز والمدة المتوقعة قبل إنفاق أي رصيد.</li>
+        <li><strong>ترجم وراجع ثم جمّد التسليم:</strong> حرّر النص جنباً إلى جنب مع إبراز الصفحة الأصلية (<bdi>PDF</bdi>) ومعجم المشروع، ثم جمّد حزمة تسليم <bdi>v1</bdi> غير قابلة للتعديل وصدّر صيغاً إضافية في أي وقت.</li>
+      </ol>
+      <p style="margin-top:14px"><strong>ملاحظة حول لغة الواجهة:</strong> يفتح التطبيق افتراضياً بالصينية المبسطة. للتبديل إلى الواجهة الإنجليزية التجريبية افتح <span lang="zh-Hans">设置</span> (الإعدادات) ← <span lang="zh-Hans">界面语言</span> (لغة الواجهة) ثم أعد تشغيل التطبيق.</p>
+    </section>
+
+    <section class="doc-card" id="languages">
+      <h2>21 لغة قابلة للاختيار</h2>
+      <p>يدعم <bdi>Folith</bdi> اختيار 21 لغة كمصدر أو هدف، بما في ذلك اللغات التي تُكتب من اليمين إلى اليسار (<bdi>RTL</bdi>) مع اتجاه فقرات سليم عند التحرير والتصدير.</p>
+      <div class="chip-wall" aria-label="21 لغة قابلة للاختيار">
+        <span dir="ltr">English</span>
+        <span lang="zh-Hans">简体中文</span>
+        <span lang="zh-Hant">繁体中文</span>
+        <span lang="ja">日本語</span>
+        <span lang="ko">한국어</span>
+        <span lang="de" dir="ltr">Deutsch</span>
+        <span lang="fr" dir="ltr">Français</span>
+        <span lang="es" dir="ltr">Español</span>
+        <span lang="it" dir="ltr">Italiano</span>
+        <span lang="pt" dir="ltr">Português</span>
+        <span lang="ru" dir="ltr">Русский</span>
+        <span lang="nl" dir="ltr">Nederlands</span>
+        <span lang="pl" dir="ltr">Polski</span>
+        <span lang="uk" dir="ltr">Українська</span>
+        <span lang="vi" dir="ltr">Tiếng Việt</span>
+        <span lang="tr" dir="ltr">Türkçe</span>
+        <span lang="ar">العربية</span>
+        <span lang="fa">فارسی</span>
+        <span lang="he">עברית</span>
+        <span lang="ur">اردو</span>
+        <span lang="ug">ئۇيغۇرچە</span>
+      </div>
+      <p style="margin-top:14px"><strong>ملاحظة حول الجودة:</strong> الأزواج اللغوية المضافة حديثاً لم تخضع بعد لاختبار اعتماد نهائي كامل على نماذج حقيقية؛ يُنصح بتجربة فصل قصير أولاً قبل ترجمة كتاب كامل.</p>
+    </section>
+
+    <section class="doc-card" id="models">
+      <h2>مزوّدو النماذج والنماذج المحلية</h2>
+      <ul>
+        <li><strong>إعدادات مسبقة مدمجة:</strong> <bdi>OpenAI</bdi>، <bdi>Gemini</bdi>، <bdi>DeepSeek</bdi>، <bdi>OpenRouter</bdi>، <bdi>SiliconFlow</bdi>، <bdi>Moonshot / Kimi</bdi>، <bdi>Zhipu / GLM</bdi>، <bdi>Qwen / DashScope</bdi>، و<bdi>OpenCode Go</bdi>.</li>
+        <li><strong>نماذج محلية وبوابات مخصصة:</strong> اربط <bdi>Ollama</bdi> أو <bdi>vLLM</bdi> أو <bdi>LM Studio</bdi> أو أي خادم خاص عبر واجهة متوافقة مع <bdi>OpenAI</bdi>.</li>
+        <li><strong>تخصيص حسب الدور:</strong> عيّن نماذج مختلفة للترجمة والمراجعة والرؤية البصرية (للصفحات الممسوحة ضوئياً). كما تتضمن الحزمة محرك <bdi>Tesseract OCR</bdi> اختيارياً مع حزم لغات الإنجليزية والصينية والعربية.</li>
+      </ul>
+    </section>
+
+    <section class="doc-card" id="install">
+      <h2>التثبيت والتشغيل الأول والتحقق</h2>
+      <ul>
+        <li><strong><bdi dir="ltr">macOS</bdi> (<bdi dir="ltr">Apple Silicon</bdi> · <bdi dir="ltr">macOS 15.8.1+</bdi>):</strong> <a data-dl="mac" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.5/Folith-Qt-0.8.5-macos-arm64.dmg">تنزيل <bdi dir="ltr">.dmg (<span data-size="mac">155 MB</span>)</bdi></a>. أجهزة <bdi dir="ltr">Intel Mac</bdi> غير مدعومة. نظراً لأن الحزمة غير موقّعة، افتح <bdi>Folith</bdi> مرة واحدة وأغلق التنبيه، ثم افتح <strong>إعدادات النظام ← الخصوصية والأمان</strong> واختر <strong>الفتح على أي حال</strong> بعد التحقق من هويتك. لا تعطّل <bdi>Gatekeeper</bdi> على مستوى النظام.</li>
+        <li><strong><bdi dir="ltr">Windows 11 x64</bdi>:</strong> <a data-dl="win-exe" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.5/Folith-Setup-0.8.5-windows-x64.exe">المثبّت <bdi dir="ltr">.exe (<span data-size="win-exe">135 MB</span>)</bdi></a> (لا يتطلب صلاحيات المسؤول) أو <a data-dl="win-zip" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.5/Folith-Qt-0.8.5-windows-x64.zip">النسخة المحمولة <bdi dir="ltr">.zip (<span data-size="win-zip">219 MB</span>)</bdi></a>. إذا ظهر تنبيه <bdi>SmartScreen</bdi>، فتحقّق من <bdi dir="ltr">SHA-256</bdi> أولاً ثم اختر <strong>معلومات إضافية ← التشغيل على أي حال</strong>.</li>
+        <li><strong>التحقق من سلامة الملفات:</strong> نزّل <a data-dl="sums" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.5/SHA256SUMS.txt"><code dir="ltr">SHA256SUMS.txt</code></a> وقارن بصمة الحزمة قبل التشغيل.</li>
+        <li><strong>مجلد البيانات المحلي:</strong> تُحفظ المهام والمعاجم وذاكرة الترجمة على جهازك في <code dir="ltr">~/Library/Application Support/Folith/data</code> على <bdi>macOS</bdi> أو <code dir="ltr">%LOCALAPPDATA%\Folith\data</code> على <bdi>Windows</bdi>. إلغاء تثبيت التطبيق لا يحذف بياناتك.</li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-left">
+      <img src="../../assets/folith-mark.svg" alt="" width="20" height="20">
+      <span><strong>Folith&#8201;·&#8201;فوليث</strong> · <a href="https://github.com/xueyang-dev" dir="ltr">xueyang-dev</a> · MIT</span>
+    </div>
+
+    <div class="footer-links">
+      <a href="../">الرئيسية</a>
+      <a href="../../guide/" hreflang="en">English</a>
+      <a href="../../zh/guide/" hreflang="zh-Hans">简体中文</a>
+      <span class="footer-sep">|</span>
+      <a href="../privacy/">الخصوصية</a>
+      <a href="https://github.com/xueyang-dev/Folith">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/site.js"></script>
+</body>
+</html>

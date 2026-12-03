@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隐私说明 · Folith · 译页</title>
+<meta name="description" content="说明 folith.de 官网与 Folith（译页）桌面客户端如何处理访问日志、浏览器本地偏好、API 凭据与第三方模型服务。">
+<meta name="theme-color" content="#f5f5f7">
+<script>(function(){try{var t=localStorage.getItem('folith-site-theme');if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(_){}})();</script>
+
+<link rel="canonical" href="https://folith.de/zh/privacy/">
+<link rel="alternate" hreflang="en" href="https://folith.de/privacy/">
+<link rel="alternate" hreflang="zh-Hans" href="https://folith.de/zh/privacy/">
+<link rel="alternate" hreflang="ar" href="https://folith.de/ar/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://folith.de/privacy/">
+
+<link rel="icon" type="image/svg+xml" href="../../assets/folith-mark.svg">
+<link rel="icon" type="image/png" href="../../assets/folith-mark.png">
+<link rel="apple-touch-icon" href="../../assets/folith-mark.png">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Folith · 译页">
+<meta property="og:title" content="隐私说明 · Folith · 译页">
+<meta property="og:description" content="folith.de 官网与 Folith 桌面端的数据流向与隐私边界说明。">
+<meta property="og:url" content="https://folith.de/zh/privacy/">
+<meta property="og:image" content="https://folith.de/assets/og-zh.png">
+
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../" aria-label="Folith 译页 首页">
+      <img src="../../assets/folith-mark.svg" alt="" width="24" height="24">
+      <span>Folith<span class="brand-sep">&#8201;·&#8201;</span>译页</span>
+    </a>
+
+    <nav class="nav-links" id="primaryNav" aria-label="主导航">
+      <a href="../#features">核心亮点</a>
+      <a href="../guide/">快速上手</a>
+      <a href="./" aria-current="page">隐私说明</a>
+      <a href="../#download">下载</a>
+      <a href="https://github.com/xueyang-dev/Folith">GitHub</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn nav-menu-btn" id="menuBtn" type="button" aria-label="菜单" aria-expanded="false" aria-controls="primaryNav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+
+      <div class="lang-wrap">
+        <button class="icon-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="切换官网语言">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 0 0 18M12 3a14.5 14.5 0 0 1 0 18"/></svg>
+          <span class="lang-label">简体中文</span>
+        </button>
+        <div class="lang-menu" id="langMenu" role="menu">
+          <div class="lang-menu-label">官网语言</div>
+          <a role="menuitem" href="../../privacy/" hreflang="en">English <span>EN</span></a>
+          <a role="menuitem" class="current" href="./" hreflang="zh-Hans">简体中文 <span>✓</span></a>
+          <a role="menuitem" href="../../ar/privacy/" hreflang="ar">العربية <span>AR</span></a>
+        </div>
+      </div>
+
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换到夜间外观" data-label-day="切换到日间外观" data-label-night="切换到夜间外观" title="日间 / 夜间">
+        <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l1.41 1.41M19.07 4.93l1.41 1.41"/></svg>
+        <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+
+      <a class="btn btn-primary btn-xs" href="../#download">下载</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="doc-page">
+  <div class="doc-wrap">
+    <div class="doc-head">
+      <a class="eyebrow" href="../">
+        <span class="eyebrow-ver">MIT</span>
+        <span>本地优先 · 开源透明</span>
+      </a>
+      <h1>隐私说明</h1>
+      <p>如实说明你访问 <strong>folith.de</strong> 官网及使用 <strong>Folith（译页）</strong>桌面端时的数据流向与存储方式。</p>
+    </div>
+
+    <section class="doc-card" id="website">
+      <h2>一、本网站（folith.de）</h2>
+      <ul>
+        <li><strong>不设 Cookie、不做统计分析：</strong>本站不植入统计脚本、广告追踪或追踪 Cookie，浏览页面时浏览器不会向第三方 API 发起后台请求。</li>
+        <li><strong>托管方访问日志：</strong>本站托管在 <strong>GitHub Pages</strong>。托管方 GitHub 会出于服务分发与安全需要记录访客 IP 地址与标准 HTTP 请求信息，受 <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub 隐私声明</a>约束。</li>
+        <li><strong>外观偏好本地保存：</strong>当你手动切换日间 / 夜间主题时，偏好仅保存在浏览器的 <code>localStorage</code>（键名 <code>folith-site-theme</code>），不会上传到任何服务器。</li>
+        <li><strong>安装包下载：</strong>点击下载按钮会直接从 GitHub Releases 获取对应安装包文件。</li>
+      </ul>
+    </section>
+
+    <section class="doc-card" id="desktop-app">
+      <h2>二、Folith 桌面客户端</h2>
+      <ul>
+        <li><strong>本地优先、无遥测：</strong>无需注册云端账号，不向作者服务器发送使用遥测。项目、术语库、翻译记忆与导出文件均保存在本机（macOS 位于 <code>~/Library/Application Support/Folith/data</code>，Windows 位于 <code>%LOCALAPPDATA%\Folith\data</code>）。</li>
+        <li><strong>发往你自行配置的模型与 OCR 服务：</strong>当你执行翻译或扫描页识别时，文档文本与扫描页图片会从本机直接发往你配置的模型服务商或 OCR 接口（如 OpenAI、Gemini、DeepSeek，或本机 Ollama / vLLM 服务），并受对应服务商条款约束。</li>
+        <li><strong>API 密钥存储与备份边界：</strong>API Key 保存在本机仅限当前用户可读写的（<code>0600</code>）JSON 配置文件中，不写入系统钥匙串。全量数据备份默认排除连接凭据文件，便于安全备份项目而不带出密钥。</li>
+        <li><strong>可选的手动检查更新：</strong>只有你主动点击「检查更新」时，客户端才会查询 GitHub Releases 的最新版本号，不自动下载、也不附带任何文档数据。</li>
+      </ul>
+    </section>
+
+    <section class="doc-card" id="source">
+      <h2>三、开源核验与反馈</h2>
+      <p>Folith 采用 MIT 协议开源。你可以在公开的 <a href="https://github.com/xueyang-dev/Folith">GitHub 仓库</a>中直接审查网络请求、本地目录与凭据处理逻辑，或通过 GitHub Issues 反馈隐私与安全问题。</p>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-left">
+      <img src="../../assets/folith-mark.svg" alt="" width="20" height="20">
+      <span><strong>Folith&#8201;·&#8201;译页</strong> · <a href="https://github.com/xueyang-dev">xueyang-dev</a> · MIT</span>
+    </div>
+
+    <div class="footer-links">
+      <a href="../">返回首页</a>
+      <a href="../../privacy/" hreflang="en">English</a>
+      <a href="../../ar/privacy/" hreflang="ar">العربية</a>
+      <span class="footer-sep">|</span>
+      <a href="../guide/">快速上手</a>
+      <a href="https://github.com/xueyang-dev/Folith">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/site.js"></script>
+</body>
+</html>
