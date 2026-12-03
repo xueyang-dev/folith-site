@@ -141,8 +141,8 @@
           <div class="tile-demo-head">
             <div>
               <div class="bento-kicker">Source locator</div>
-              <h3>Click a line. Find it on the page.</h3>
-              <p class="tile-line">Original page highlighting stays synced while you review.</p>
+              <h3>Click a line. Find it in the source.</h3>
+              <p class="tile-line">PDF highlights the segment on the original page; DOCX, EPUB, TXT and Markdown highlight it in its source context.</p>
             </div>
             <span class="tile-demo-hint">Try clicking any segment</span>
           </div>
@@ -269,11 +269,11 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
         </div>
         <h2>Local-first.<br><em>Private by design.</em></h2>
-        <p class="monument-sub">Your books never touch our servers. Only the text you translate goes to your own model provider.</p>
+        <p class="monument-sub">Your books never touch our servers. Document text and scanned page images are sent to the model or OCR services you configure, under their privacy terms.</p>
 
         <div class="monument-stats">
           <div class="m-stat">
-            <h3>Zero cloud</h3>
+            <h3>No cloud account</h3>
             <p>Tasks, glossaries, and memory live strictly on your machine.</p>
           </div>
           <div class="m-stat">
@@ -330,7 +330,7 @@
         <summary>Install notes, SHA-256 &amp; legacy PyPI note</summary>
         <div class="notes-body">
           <ul>
-            <li><strong>macOS first launch:</strong> Unsigned open-source build — right-click Folith in Applications → <strong>Open</strong> once (never disable Gatekeeper globally). Tesseract (EN / ZH / AR) is bundled.</li>
+            <li><strong>macOS first launch:</strong> This build is unsigned and not notarized, so macOS blocks it at first. Open Folith once and dismiss the warning, then go to <strong>System Settings → Privacy &amp; Security</strong>, scroll to Security, click <strong>Open Anyway</strong> (some versions show <strong>Open</strong> first) and enter your login password. The button stays for about an hour; never disable Gatekeeper globally. Tesseract (EN / ZH / AR) is bundled.</li>
             <li><strong>Windows data safety:</strong> Per-user installer needs no admin rights; uninstalling keeps your tasks and termbases in <code>%LOCALAPPDATA%\Folith</code>.</li>
             <li><strong>Verification:</strong> Check downloads against <code>SHA256SUMS.txt</code> on <a href="https://github.com/xueyang-dev/Folith/releases/latest" style="color:var(--accent)">GitHub Releases</a>.</li>
             <li><strong>Legacy PyPI (0.6.0):</strong> The old Streamlit web UI on PyPI is no longer updated — use the desktop client above.</li>

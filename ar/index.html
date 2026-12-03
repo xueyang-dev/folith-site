@@ -142,7 +142,7 @@
             <div>
               <div class="bento-kicker">تحديد موضع المصدر</div>
               <h3>انقر سطرًا. اعثر عليه في الأصل.</h3>
-              <p class="tile-line">تظليل الصفحة الأصلية يتزامن فورًا أثناء المراجعة.</p>
+              <p class="tile-line">في PDF يُظلَّل المقطع على الصفحة الأصلية، وفي DOCX وEPUB وTXT وMarkdown يُظلَّل ضمن سياقه في المصدر.</p>
             </div>
             <span class="tile-demo-hint">جرّب النقر على أي مقطع</span>
           </div>
@@ -269,7 +269,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
         </div>
         <h2>محلي أولاً.<br><em>خصوصية بالتصميم.</em></h2>
-        <p class="monument-sub">مخطوطاتك لا تمر بخوادمنا أبدًا. وحده النص الذي تترجمه يصل إلى مزوّد النموذج الذي تختاره.</p>
+        <p class="monument-sub">مخطوطاتك لا تمر بخوادمنا أبدًا. يُرسل نص المستند وصور الصفحات الممسوحة ضوئيًا إلى خدمات النموذج أو التعرّف الضوئي (OCR) التي تضبطها أنت، وتخضع لشروط الخصوصية لديها.</p>
 
         <div class="monument-stats">
           <div class="m-stat">
@@ -330,7 +330,7 @@
         <summary>ملاحظات التثبيت، التحقق SHA-256 ونسخة PyPI القديمة</summary>
         <div class="notes-body">
           <ul>
-            <li><strong>التشغيل الأول على macOS:</strong> الحزمة غير موقّعة — انقر بزر الفأرة الأيمن على Folith في Applications ← <strong>Open</strong> مرة واحدة (لا تعطّل Gatekeeper). محرك Tesseract مدمج للعربية والإنجليزية والصينية.</li>
+            <li><strong>التشغيل الأول على macOS:</strong> الحزمة غير موقّعة وغير موثّقة لدى Apple، لذا يمنعها النظام في البداية. افتح Folith مرة واحدة وأغلق التحذير، ثم انتقل إلى <strong>إعدادات النظام ← الخصوصية والأمن</strong>، ومرّر إلى قسم الأمن، وانقر على <strong>فتح على أية حال</strong> (قد يظهر زر <strong>فتح</strong> أولًا)، ثم أدخل كلمة سر تسجيل الدخول. يبقى الزر متاحًا نحو ساعة، ولا تعطّل Gatekeeper. محرك Tesseract مدمج للعربية والإنجليزية والصينية.</li>
             <li><strong>سلامة البيانات على Windows:</strong> المثبّت لا يتطلب صلاحيات المسؤول، وإزالة التطبيق تُبقي بياناتك في <code>%LOCALAPPDATA%\Folith</code>.</li>
             <li><strong>التحقق من الملفات:</strong> قارن التنزيل بملف <code>SHA256SUMS.txt</code> في <a href="https://github.com/xueyang-dev/Folith/releases/latest" style="color:var(--accent)">إصدارات GitHub</a>.</li>
             <li><strong>نسخة PyPI القديمة (0.6.0):</strong> واجهة Streamlit القديمة لا تُحدَّث مع إصدارات GitHub — استخدم تطبيق سطح المكتب أعلاه.</li>

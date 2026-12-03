@@ -140,9 +140,9 @@
         <article class="tile tile-demo col-12">
           <div class="tile-demo-head">
             <div>
-              <div class="bento-kicker">原页高亮定位</div>
-              <h3>点一下译文，原页立刻高亮。</h3>
-              <p class="tile-line">逐段核对时，原文上下文实时跟随定位。</p>
+              <div class="bento-kicker">原位置定位</div>
+              <h3>点一下译文，原文位置立刻找到。</h3>
+              <p class="tile-line">PDF 在原页上高亮；DOCX、EPUB、TXT、Markdown 在原文上下文里高亮。</p>
             </div>
             <span class="tile-demo-hint">点击下方任意一段体验</span>
           </div>
@@ -269,7 +269,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
         </div>
         <h2>本地优先。<br><em>隐私，生来如此。</em></h2>
-        <p class="monument-sub">你的书稿留在自己电脑上。只有你选中的段落，才会发往你自己配置的模型。</p>
+        <p class="monument-sub">书稿不经过我们的服务器。文档文字和扫描页图片会发送给你自己配置的模型或 OCR 服务，适用对方的隐私条款。</p>
 
         <div class="monument-stats">
           <div class="m-stat">
@@ -330,7 +330,7 @@
         <summary>安装提示、SHA-256 校验与旧版说明</summary>
         <div class="notes-body">
           <ul>
-            <li><strong>macOS 首次打开：</strong>安装包未签名，请在「应用程序」中右键点 Folith → <strong>打开</strong> 放行一次即可（无需全局关闭 Gatekeeper）。已内置英/中/阿 Tesseract 语言包。</li>
+            <li><strong>macOS 首次打开：</strong>安装包未签名、未公证，第一次会被系统拦下。先打开一次 Folith 并关掉提示，再到<strong>「系统设置 → 隐私与安全性」</strong>，滚动到「安全性」，点<strong>「仍要打开」</strong>（部分版本要先点「打开」），输入登录密码。该按钮约保留一小时；无需全局关闭 Gatekeeper。已内置英/中/阿 Tesseract 语言包。</li>
             <li><strong>Windows 本地数据：</strong>安装版无需管理员权限；卸载仅移除应用，数据保留在 <code>%LOCALAPPDATA%\Folith</code>。</li>
             <li><strong>完整性校验：</strong>可在 <a href="https://github.com/xueyang-dev/Folith/releases/latest" style="color:var(--accent)">GitHub Releases</a> 获取 <code>SHA256SUMS.txt</code> 核对下载文件。</li>
             <li><strong>旧版 PyPI（0.6.0）：</strong>PyPI 上的旧 Streamlit 网页端不再随 GitHub 更新，请使用上方桌面客户端。</li>
