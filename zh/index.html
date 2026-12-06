@@ -88,7 +88,7 @@
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="wrap">
       <a class="eyebrow" href="#download">
-        <span class="eyebrow-ver" data-ver>v0.8.5</span>
+        <span class="eyebrow-ver" data-ver>v0.8.6</span>
         <span>开源桌面客户端 · Windows &amp; macOS</span>
       </a>
 
@@ -203,7 +203,7 @@
         <article class="tile tile-navy col-5">
           <div class="bento-kicker">连续流程</div>
           <h3>一本书，四步走完。</h3>
-          <p class="tile-line">随时暂停换模型，从最近检查点接着跑。</p>
+          <p class="tile-line">随时暂停换模型，源稿改动后可增量重译，从最近检查点接着跑。</p>
           <div class="stage-stack">
             <div class="stage-row"><b>01</b>译前准备<span>通读建档与用量预估</span></div>
             <div class="stage-row"><b>02</b>带上下文翻译<span>锁定术语分批推进</span></div>
@@ -216,7 +216,7 @@
         <article class="tile tile-media col-7">
           <div class="bento-kicker">自带模型</div>
           <h3>翻译、审校、视觉，各司其职。</h3>
-          <p class="tile-line">填自己的 API Key，按用途分别选模型与思考强度。</p>
+          <p class="tile-line">按用途分别选模型与思考强度；本地 Ollama / LM Studio 可直接连接，无需手填 base URL。</p>
           <div class="tile-shot">
             <img src="../assets/shots/zh/settings.webp" alt="Folith 按用途分配翻译、审校与视觉模型设置" width="1520" height="884" loading="lazy">
           </div>
@@ -241,7 +241,7 @@
         <article class="tile col-4">
           <div class="bento-kicker">前后呼应</div>
           <h3>术语锁在项目里。</h3>
-          <p class="tile-line">锁定术语随每次请求带给模型，跨章沿用；各项目互不串用。</p>
+          <p class="tile-line">锁定术语随每次请求带给模型，配合双语语料检索与项目翻译记忆，各项目互不串用。</p>
           <div class="term-visual" aria-hidden="true">
             <div class="term-row">
               <div class="term-pair"><span class="src">White Rabbit</span><span class="arr">→</span><span>白兔</span></div>
@@ -258,7 +258,7 @@
         <article class="tile col-4">
           <div class="bento-kicker">审校与智能 QA</div>
           <h3>每一改，由你拍板。</h3>
-          <p class="tile-line">重译只给候选，由你决定。智能 QA 分诊（实验功能，默认关闭）把规则核验安全的条目折叠进可撤销列表。</p>
+          <p class="tile-line">重译只给候选，审校支持按需只读 AI 解读（不改译文）。智能 QA 分诊（实验功能，默认关闭）把规则核验安全的条目折叠进可撤销列表。</p>
           <div class="qa-visual" aria-hidden="true">
             <div class="qa-pill-row primary"><span>其余条目</span><span>留在你的队列</span></div>
             <div class="qa-pill-row audit"><span>核验安全</span><span>折叠列表 · 可撤销</span></div>
@@ -280,12 +280,12 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
         </div>
         <h2>本地优先。<br><em>隐私，生来如此。</em></h2>
-        <p class="monument-sub">书稿不经过我们的服务器。文档文字和扫描页图片只发送给你自己配置的模型或 OCR 服务，适用对方的隐私条款。</p>
+        <p class="monument-sub">书稿不经过我们的服务器。开启零出境隐私模式后，仅放行本机回环模型并拒绝全部远程请求；常规模式下，文档文字与扫描页图片只发往你自行配置的服务商。</p>
 
         <div class="monument-stats">
           <div class="m-stat">
-            <h3>无需云账号</h3>
-            <p>任务、术语与翻译记忆全部落盘本机。</p>
+            <h3>零出境隐私模式</h3>
+            <p>无需云账号；可按需开启仅本机回环限制，拒绝远程调用（Mac 需 macOS 15.8.2+）。</p>
           </div>
           <div class="m-stat">
             <h3>干净备份</h3>
@@ -307,8 +307,8 @@
         <img src="../assets/folith-mark.svg" alt="" width="44" height="44">
       </div>
       <h2>开源免费，现在就开始。</h2>
-      <p class="finale-sub">Folith <span data-ver>v0.8.5</span> · 独立桌面安装包，无需配置 Python。</p>
-      <p class="finale-note">软件免费；翻译费用由你自备的 API Key 向服务商结算。支持 OpenAI、Gemini、DeepSeek 等，也可接本地模型（Ollama、vLLM 等 OpenAI 兼容接口）。<a href="guide/#languages">可选 21 种语言</a>。</p>
+      <p class="finale-sub">Folith <span data-ver>v0.8.6</span> · 独立桌面安装包，无需配置 Python。</p>
+      <p class="finale-note">软件免费；翻译费用由你自备的 API Key 向服务商结算。支持 OpenAI、Gemini、DeepSeek 等，也可直接连接本机 Ollama / LM Studio（或 vLLM 等 OpenAI 兼容接口）。<a href="guide/#languages">可选 21 种语言</a>。</p>
 
       <div class="dl-cards">
         <article class="dl-card">
@@ -318,10 +318,10 @@
             </div>
             <div>
               <h3>macOS</h3>
-              <div class="dl-spec">仅 Apple 芯片（M 系列）· macOS 15.8.1+</div>
+              <div class="dl-spec">仅 Apple 芯片（M 系列）· macOS 15.8.2+</div>
             </div>
           </div>
-          <a class="btn btn-primary btn-lg" data-dl="mac" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.5/Folith-Qt-0.8.5-macos-arm64.dmg">下载 .dmg（<span data-size="mac">155 MB</span>）</a>
+          <a class="btn btn-primary btn-lg" data-dl="mac" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.6/Folith-Qt-0.8.6-macos-arm64.dmg">下载 .dmg（<span data-size="mac">156 MB</span>）</a>
           <div class="dl-alt">
             <span>不支持 Intel Mac</span>
             <a href="guide/#install">首次打开步骤 →</a>
@@ -338,9 +338,9 @@
               <div class="dl-spec">Windows 11 x64 · 安装版或便携版</div>
             </div>
           </div>
-          <a class="btn btn-primary btn-lg" data-dl="win-exe" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.5/Folith-Setup-0.8.5-windows-x64.exe">下载安装版 .exe（<span data-size="win-exe">135 MB</span>）</a>
+          <a class="btn btn-primary btn-lg" data-dl="win-exe" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.6/Folith-Setup-0.8.6-windows-x64.exe">下载安装版 .exe（<span data-size="win-exe">135 MB</span>）</a>
           <div class="dl-alt">
-            <a data-dl="win-zip" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.5/Folith-Qt-0.8.5-windows-x64.zip">便携版 .zip（<span data-size="win-zip">219 MB</span>）</a>
+            <a data-dl="win-zip" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.6/Folith-Qt-0.8.6-windows-x64.zip">便携版 .zip（<span data-size="win-zip">220 MB</span>）</a>
             <a href="guide/#install">SmartScreen 说明 →</a>
           </div>
         </article>
@@ -352,7 +352,7 @@
           <ul>
             <li><strong>macOS 15+ 首次打开：</strong>安装包未签名、未公证。先打开一次 Folith 并关掉提示，再到<strong>「系统设置 → 隐私与安全性」</strong>，滚动到「安全性」，点<strong>「仍要打开」</strong>并输入登录密码（按钮约保留一小时；不要全局关闭 Gatekeeper）。已内置英/中/阿 Tesseract 语言包。</li>
             <li><strong>Windows SmartScreen 与数据：</strong>构建未签名，核对 SHA-256 后如弹出提示请选<strong>「更多信息 → 仍要运行」</strong>。安装版无需管理员权限；卸载仅移除应用，数据保留在 <code>%LOCALAPPDATA%\Folith</code>。</li>
-            <li><strong>完整性校验：</strong>下载 <a data-dl="sums" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.5/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> 核对文件，或查看<a href="guide/">站内快速上手指南</a>。</li>
+            <li><strong>完整性校验：</strong>下载 <a data-dl="sums" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.6/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> 核对文件，或查看<a href="guide/">站内快速上手指南</a>。</li>
             <li><strong>旧版 PyPI（0.6.0）：</strong>PyPI 上的旧 Streamlit 网页端不再随 GitHub 更新，请使用上方桌面客户端。</li>
           </ul>
         </div>

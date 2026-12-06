@@ -78,7 +78,7 @@
   <div class="doc-wrap">
     <div class="doc-head">
       <a class="eyebrow" href="../#download">
-        <span class="eyebrow-ver" data-ver>v0.8.5</span>
+        <span class="eyebrow-ver" data-ver>v0.8.6</span>
         <span>快速上手 · 桌面客户端</span>
       </a>
       <h1>快速上手指南</h1>
@@ -91,7 +91,7 @@
         <li><strong>配置模型连接并测试：</strong>打开「设置」，选择内置服务商预设或自定义 OpenAI 兼容地址，填入自己的 API Key 并点击测试连接。软件本身免费，模型调用费用由对应服务商按用量计费。</li>
         <li><strong>导入书稿并归入项目：</strong>拖入 PDF、DOCX、EPUB、TXT 或 Markdown 文件，归入对应项目并选定源语言与目标语言。</li>
         <li><strong>先做准备与成本估算：</strong>正式翻译前先看分段结构、预估调用次数、Token 量与耗时，心里有数再启动。</li>
-        <li><strong>翻译、审校并冻结交付：</strong>在工作台对照原页高亮（PDF）与项目术语库逐段修订，处理完质检项后冻结不可变 v1 交付版本，后续随时按需增补其他导出格式。</li>
+        <li><strong>翻译、审校并冻结交付：</strong>在工作台对照原页高亮（PDF）、双语语料检索与项目术语库逐段修订，审校时可按需调用只读 AI 解读，源稿改动后也可增量重译；处理完质检项后冻结不可变 v1 交付版本，后续随时按需增补其他导出格式。</li>
       </ol>
     </section>
 
@@ -128,7 +128,7 @@
       <h2>支持的模型服务商与本地模型</h2>
       <ul>
         <li><strong>内置服务商预设：</strong>OpenAI、Gemini、DeepSeek、OpenRouter、硅基流动（SiliconFlow）、Moonshot / Kimi、智谱 GLM、通义千问 DashScope、OpenCode Go。</li>
-        <li><strong>本地模型与自定义网关：</strong>通过「自定义 OpenAI 兼容接口」即可接入 Ollama、vLLM、LM Studio 或自建代理网关。</li>
+        <li><strong>本地模型与隐私模式：</strong>可直接连接本机 Ollama 与 LM Studio（无需手填 base URL），也支持 vLLM 等自定义 OpenAI 兼容接口。开启零出境隐私模式（Mac 需 macOS 15.8.2+）后，仅放行本机回环端点并拦截全部外部请求。</li>
         <li><strong>按角色分工：</strong>可分别为「翻译」「审校」「视觉识别」绑定不同模型。扫描页默认走视觉模型，也内置 Tesseract OCR（含英、简中、阿语语言包）作为可选识别后端。</li>
       </ul>
     </section>
@@ -136,9 +136,9 @@
     <section class="doc-card" id="install">
       <h2>安装、首次打开与校验</h2>
       <ul>
-        <li><strong>macOS（Apple Silicon M 系列 · macOS 15.8.1+）：</strong><a data-dl="mac" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.5/Folith-Qt-0.8.5-macos-arm64.dmg">下载 .dmg（<span data-size="mac">155 MB</span>）</a>，暂不支持 Intel Mac。由于当前发布包未做苹果公证签名，请先双击打开一次并关闭拦截提示，再前往 <strong>系统设置 → 隐私与安全性</strong>，在底部「安全性」区点击 <strong>仍要打开</strong> 并验证身份即可。切勿全局关闭 Gatekeeper。</li>
-        <li><strong>Windows 11 x64：</strong><a data-dl="win-exe" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.5/Folith-Setup-0.8.5-windows-x64.exe">安装版 .exe（<span data-size="win-exe">135 MB</span>）</a>（每用户安装，无需管理员权限）或 <a data-dl="win-zip" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.5/Folith-Qt-0.8.5-windows-x64.zip">便携版 .zip（<span data-size="win-zip">219 MB</span>）</a>。因未购买代码签名证书，如遇 SmartScreen 拦截，请在核对 SHA-256 后点击 <strong>更多信息 → 仍要运行</strong>。</li>
-        <li><strong>完整性校验：</strong>下载 <a data-dl="sums" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.5/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> 比对安装包哈希值。</li>
+        <li><strong>macOS（Apple Silicon M 系列 · macOS 15.8.2+）：</strong><a data-dl="mac" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.6/Folith-Qt-0.8.6-macos-arm64.dmg">下载 .dmg（<span data-size="mac">156 MB</span>）</a>，暂不支持 Intel Mac。由于当前发布包未做苹果公证签名，请先双击打开一次并关闭拦截提示，再前往 <strong>系统设置 → 隐私与安全性</strong>，在底部「安全性」区点击 <strong>仍要打开</strong> 并验证身份即可。切勿全局关闭 Gatekeeper。</li>
+        <li><strong>Windows 11 x64：</strong><a data-dl="win-exe" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.6/Folith-Setup-0.8.6-windows-x64.exe">安装版 .exe（<span data-size="win-exe">135 MB</span>）</a>（每用户安装，无需管理员权限）或 <a data-dl="win-zip" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.6/Folith-Qt-0.8.6-windows-x64.zip">便携版 .zip（<span data-size="win-zip">220 MB</span>）</a>。因未购买代码签名证书，如遇 SmartScreen 拦截，请在核对 SHA-256 后点击 <strong>更多信息 → 仍要运行</strong>。</li>
+        <li><strong>完整性校验：</strong>下载 <a data-dl="sums" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.6/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> 比对安装包哈希值。</li>
         <li><strong>本地数据目录：</strong>任务、术语库、翻译记忆与交付记录均保存在本机：macOS 位于 <code>~/Library/Application Support/Folith/data</code>，Windows 位于 <code>%LOCALAPPDATA%\Folith\data</code>。卸载客户端不会删除该目录。</li>
       </ul>
     </section>

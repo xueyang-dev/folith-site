@@ -99,7 +99,8 @@
       <h2>二、Folith 桌面客户端</h2>
       <ul>
         <li><strong>本地优先、无遥测：</strong>无需注册云端账号，不向作者服务器发送使用遥测。项目、术语库、翻译记忆与导出文件均保存在本机（macOS 位于 <code>~/Library/Application Support/Folith/data</code>，Windows 位于 <code>%LOCALAPPDATA%\Folith\data</code>）。</li>
-        <li><strong>发往你自行配置的模型与 OCR 服务：</strong>当你执行翻译或扫描页识别时，文档文本与扫描页图片会从本机直接发往你配置的模型服务商或 OCR 接口（如 OpenAI、Gemini、DeepSeek，或本机 Ollama / vLLM 服务），并受对应服务商条款约束。</li>
+        <li><strong>零出境隐私模式：</strong>开启后（Mac 最低要求 macOS 15.8.2+），Folith 仅放行本机回环端点（<code>127.0.0.1</code> / <code>::1</code> / <code>localhost</code>），拒绝全部远程模型调用、在线更新检查与外链请求。「完全本地」标记依据真实调用计数判定，中途关闭隐私模式即取消标记。</li>
+        <li><strong>发往你自行配置的模型与 OCR 服务：</strong>当你执行翻译或扫描页识别时，文档文本与扫描页图片会从本机直接发往你配置的模型服务商或 OCR 接口（如 OpenAI、Gemini、DeepSeek，或本机 Ollama / LM Studio / vLLM 服务），并受对应服务商条款约束。审校面板中的只读 AI 解读仅发送白名单字段（原文、译文、问题类型与证据摘要），结果仅在内存中按条件缓存，不写入交付物。</li>
         <li><strong>API 密钥存储与备份边界：</strong>API Key 保存在本机仅限当前用户可读写的（<code>0600</code>）JSON 配置文件中，不写入系统钥匙串。全量数据备份默认排除连接凭据文件，便于安全备份项目而不带出密钥。</li>
         <li><strong>可选的手动检查更新：</strong>只有你主动点击「检查更新」时，客户端才会查询 GitHub Releases 的最新版本号，不自动下载、也不附带任何文档数据。</li>
       </ul>

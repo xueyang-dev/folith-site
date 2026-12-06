@@ -78,7 +78,7 @@
   <div class="doc-wrap">
     <div class="doc-head">
       <a class="eyebrow" href="../#download">
-        <span class="eyebrow-ver" data-ver>v0.8.5</span>
+        <span class="eyebrow-ver" data-ver>v0.8.6</span>
         <span>البدء السريع · تطبيق سطح المكتب</span>
       </a>
       <h1>دليل البدء السريع</h1>
@@ -91,9 +91,9 @@
         <li><strong>أضف اتصال نموذج واختبره:</strong> افتح الإعدادات واختر أحد المزوّدين المدمجين أو خادماً مخصصاً متوافقاً مع <bdi>OpenAI</bdi>، ثم أدخل مفتاح <bdi>API</bdi> الخاص بك واختبر الاتصال. التطبيق نفسه مجاني وتُحتسب تكلفة النماذج مباشرة عبر مزوّدك.</li>
         <li><strong>استورد كتابك أو وثيقتك:</strong> أسقط ملف <bdi>PDF</bdi> أو <bdi>DOCX</bdi> أو <bdi>EPUB</bdi> أو <bdi>TXT</bdi> أو <bdi>Markdown</bdi>، واربطه بمشروع، واختر لغة المصدر والهدف.</li>
         <li><strong>افحص التقديرات أولاً في وضع الإعداد:</strong> راجع تقسيم الفقرات وعدد الطلبات والرموز والمدة المتوقعة قبل إنفاق أي رصيد.</li>
-        <li><strong>ترجم وراجع ثم جمّد التسليم:</strong> حرّر النص جنباً إلى جنب مع إبراز الصفحة الأصلية (<bdi>PDF</bdi>) ومعجم المشروع، ثم جمّد حزمة تسليم <bdi>v1</bdi> غير قابلة للتعديل وصدّر صيغاً إضافية في أي وقت.</li>
+        <li><strong>ترجم وراجع ثم جمّد التسليم:</strong> حرّر النص جنباً إلى جنب مع إبراز الصفحة الأصلية (<bdi>PDF</bdi>) وبحث التوافق ثنائي اللغة ومعجم المشروع، واستعن بتفسير الذكاء الاصطناعي للقراءة فقط أثناء المراجعة أو أعد ترجمة التعديلات المصدرية تدريجياً؛ ثم جمّد حزمة تسليم <bdi>v1</bdi> غير قابلة للتعديل وصدّر صيغاً إضافية في أي وقت.</li>
       </ol>
-      <p style="margin-top:14px"><strong>ملاحظة حول لغة الواجهة:</strong> يفتح التطبيق افتراضياً بالصينية المبسطة. للتبديل إلى الواجهة الإنجليزية التجريبية افتح <span lang="zh-Hans">设置</span> (الإعدادات) ← <span lang="zh-Hans">界面语言</span> (لغة الواجهة) ثم أعد تشغيل التطبيق.</p>
+      <p style="margin-top:14px"><strong>ملاحظة حول لغة الواجهة:</strong> يفتح التطبيق افتراضياً بالصينية المبسطة. للتبديل إلى الواجهة العربية التجريبية افتح <span lang="zh-Hans">设置</span> (الإعدادات) ← <span lang="zh-Hans">界面语言</span> (لغة الواجهة) ثم أعد تشغيل التطبيق.</p>
     </section>
 
     <section class="doc-card" id="languages">
@@ -129,7 +129,7 @@
       <h2>مزوّدو النماذج والنماذج المحلية</h2>
       <ul>
         <li><strong>إعدادات مسبقة مدمجة:</strong> <bdi>OpenAI</bdi>، <bdi>Gemini</bdi>، <bdi>DeepSeek</bdi>، <bdi>OpenRouter</bdi>، <bdi>SiliconFlow</bdi>، <bdi>Moonshot / Kimi</bdi>، <bdi>Zhipu / GLM</bdi>، <bdi>Qwen / DashScope</bdi>، و<bdi>OpenCode Go</bdi>.</li>
-        <li><strong>نماذج محلية وبوابات مخصصة:</strong> اربط <bdi>Ollama</bdi> أو <bdi>vLLM</bdi> أو <bdi>LM Studio</bdi> أو أي خادم خاص عبر واجهة متوافقة مع <bdi>OpenAI</bdi>.</li>
+        <li><strong>نماذج محلية ووضع الخصوصية:</strong> اتصل مباشرة بـ <bdi>Ollama</bdi> أو <bdi>LM Studio</bdi> محلياً دون كتابة عنوان <bdi>base URL</bdi>، أو اربط <bdi>vLLM</bdi> وأي خادم متوافق مع <bdi>OpenAI</bdi>. يتيح وضع الخصوصية دون اتصال خارجي (يتطلب <bdi dir="ltr">macOS 15.8.2+</bdi> على ماك) السماح بالعناوين المحلية فقط وحظر كل الطلبات الخارجية.</li>
         <li><strong>تخصيص حسب الدور:</strong> عيّن نماذج مختلفة للترجمة والمراجعة والرؤية البصرية (للصفحات الممسوحة ضوئياً). كما تتضمن الحزمة محرك <bdi>Tesseract OCR</bdi> اختيارياً مع حزم لغات الإنجليزية والصينية والعربية.</li>
       </ul>
     </section>
@@ -137,9 +137,9 @@
     <section class="doc-card" id="install">
       <h2>التثبيت والتشغيل الأول والتحقق</h2>
       <ul>
-        <li><strong><bdi dir="ltr">macOS</bdi> (<bdi dir="ltr">Apple Silicon</bdi> · <bdi dir="ltr">macOS 15.8.1+</bdi>):</strong> <a data-dl="mac" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.5/Folith-Qt-0.8.5-macos-arm64.dmg">تنزيل <bdi dir="ltr">.dmg (<span data-size="mac">155 MB</span>)</bdi></a>. أجهزة <bdi dir="ltr">Intel Mac</bdi> غير مدعومة. نظراً لأن الحزمة غير موقّعة، افتح <bdi>Folith</bdi> مرة واحدة وأغلق التنبيه، ثم افتح <strong>إعدادات النظام ← الخصوصية والأمان</strong> واختر <strong>الفتح على أي حال</strong> بعد التحقق من هويتك. لا تعطّل <bdi>Gatekeeper</bdi> على مستوى النظام.</li>
-        <li><strong><bdi dir="ltr">Windows 11 x64</bdi>:</strong> <a data-dl="win-exe" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.5/Folith-Setup-0.8.5-windows-x64.exe">المثبّت <bdi dir="ltr">.exe (<span data-size="win-exe">135 MB</span>)</bdi></a> (لا يتطلب صلاحيات المسؤول) أو <a data-dl="win-zip" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.5/Folith-Qt-0.8.5-windows-x64.zip">النسخة المحمولة <bdi dir="ltr">.zip (<span data-size="win-zip">219 MB</span>)</bdi></a>. إذا ظهر تنبيه <bdi>SmartScreen</bdi>، فتحقّق من <bdi dir="ltr">SHA-256</bdi> أولاً ثم اختر <strong>معلومات إضافية ← التشغيل على أي حال</strong>.</li>
-        <li><strong>التحقق من سلامة الملفات:</strong> نزّل <a data-dl="sums" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.5/SHA256SUMS.txt"><code dir="ltr">SHA256SUMS.txt</code></a> وقارن بصمة الحزمة قبل التشغيل.</li>
+        <li><strong><bdi dir="ltr">macOS</bdi> (<bdi dir="ltr">Apple Silicon</bdi> · <bdi dir="ltr">macOS 15.8.2+</bdi>):</strong> <a data-dl="mac" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.6/Folith-Qt-0.8.6-macos-arm64.dmg">تنزيل <bdi dir="ltr">.dmg (<span data-size="mac">156 MB</span>)</bdi></a>. أجهزة <bdi dir="ltr">Intel Mac</bdi> غير مدعومة. نظراً لأن الحزمة غير موقّعة، افتح <bdi>Folith</bdi> مرة واحدة وأغلق التنبيه، ثم افتح <strong>إعدادات النظام ← الخصوصية والأمان</strong> واختر <strong>الفتح على أي حال</strong> بعد التحقق من هويتك. لا تعطّل <bdi>Gatekeeper</bdi> على مستوى النظام.</li>
+        <li><strong><bdi dir="ltr">Windows 11 x64</bdi>:</strong> <a data-dl="win-exe" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.6/Folith-Setup-0.8.6-windows-x64.exe">المثبّت <bdi dir="ltr">.exe (<span data-size="win-exe">135 MB</span>)</bdi></a> (لا يتطلب صلاحيات المسؤول) أو <a data-dl="win-zip" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.6/Folith-Qt-0.8.6-windows-x64.zip">النسخة المحمولة <bdi dir="ltr">.zip (<span data-size="win-zip">220 MB</span>)</bdi></a>. إذا ظهر تنبيه <bdi>SmartScreen</bdi>، فتحقّق من <bdi dir="ltr">SHA-256</bdi> أولاً ثم اختر <strong>معلومات إضافية ← التشغيل على أي حال</strong>.</li>
+        <li><strong>التحقق من سلامة الملفات:</strong> نزّل <a data-dl="sums" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.6/SHA256SUMS.txt"><code dir="ltr">SHA256SUMS.txt</code></a> وقارن بصمة الحزمة قبل التشغيل.</li>
         <li><strong>مجلد البيانات المحلي:</strong> تُحفظ المهام والمعاجم وذاكرة الترجمة على جهازك في <code dir="ltr">~/Library/Application Support/Folith/data</code> على <bdi>macOS</bdi> أو <code dir="ltr">%LOCALAPPDATA%\Folith\data</code> على <bdi>Windows</bdi>. إلغاء تثبيت التطبيق لا يحذف بياناتك.</li>
       </ul>
     </section>

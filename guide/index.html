@@ -78,7 +78,7 @@
   <div class="doc-wrap">
     <div class="doc-head">
       <a class="eyebrow" href="../#download">
-        <span class="eyebrow-ver" data-ver>v0.8.5</span>
+        <span class="eyebrow-ver" data-ver>v0.8.6</span>
         <span>Quick Start · Desktop client</span>
       </a>
       <h1>Quick Start Guide</h1>
@@ -91,7 +91,7 @@
         <li><strong>Add a model connection and test it:</strong> Open Settings, pick a built-in provider preset or custom OpenAI-compatible gateway, paste your API key, and click Test Connection. Folith itself is free; model usage is billed directly by your provider.</li>
         <li><strong>Import a book or long document:</strong> Drop in a PDF, DOCX, EPUB, TXT, or Markdown file, assign it to a Project, and choose source and target languages.</li>
         <li><strong>Prepare &amp; estimate first:</strong> Review paragraph structure, estimated model calls, token count, and approximate run time before spending tokens.</li>
-        <li><strong>Translate, review, and freeze delivery:</strong> Edit side by side with original-page highlighting (PDF) and project termbases, resolve QA checks, then freeze an immutable v1 delivery package and export extra formats anytime.</li>
+        <li><strong>Translate, review, and freeze delivery:</strong> Edit side by side with original-page highlighting (PDF), bilingual concordance search, and project termbases; use on-demand read-only AI explain during review or update edited source files incrementally; then freeze an immutable v1 delivery package and export extra formats anytime.</li>
       </ol>
       <p style="margin-top:14px"><strong>Interface language note:</strong> Folith opens in Simplified Chinese by default. To switch to the experimental English interface, open <span lang="zh-Hans">设置</span> (Settings) → <span lang="zh-Hans">界面语言</span> (Interface language), select English, and restart the app.</p>
     </section>
@@ -129,7 +129,7 @@
       <h2>Supported model providers &amp; local models</h2>
       <ul>
         <li><strong>Built-in provider presets:</strong> OpenAI, Gemini, DeepSeek, OpenRouter, SiliconFlow, Moonshot / Kimi, Zhipu / GLM, Qwen / DashScope, and OpenCode Go.</li>
-        <li><strong>Local models &amp; custom gateways:</strong> Connect Ollama, vLLM, LM Studio, or any self-hosted server via the custom OpenAI-compatible API endpoint.</li>
+        <li><strong>Local models &amp; privacy mode:</strong> Connect directly to local Ollama or LM Studio with no base URL to type, or use vLLM and any custom OpenAI-compatible server. Turn on zero-egress privacy mode (macOS 15.8.2+ on Mac) to allow loopback endpoints only and block all remote requests.</li>
         <li><strong>Role-based routing:</strong> Assign separate models for Translation, Review, and Vision (for scanned PDFs and complex pages). Optional Tesseract OCR (EN / ZH / AR language packs bundled) is also available as an alternative recognition backend.</li>
       </ul>
     </section>
@@ -137,9 +137,9 @@
     <section class="doc-card" id="install">
       <h2>Install, first launch &amp; verification</h2>
       <ul>
-        <li><strong>macOS (Apple Silicon M-series · macOS 15.8.1+):</strong> <a data-dl="mac" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.5/Folith-Qt-0.8.5-macos-arm64.dmg">Download .dmg (<span data-size="mac">155 MB</span>)</a>. Intel Macs are not supported. Because this release is unsigned and not notarized, open Folith once and dismiss the macOS warning, then open <strong>System Settings → Privacy &amp; Security</strong>, scroll down to Security, click <strong>Open Anyway</strong>, and authenticate. Never disable Gatekeeper globally.</li>
-        <li><strong>Windows 11 x64:</strong> <a data-dl="win-exe" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.5/Folith-Setup-0.8.5-windows-x64.exe">Installer .exe (<span data-size="win-exe">135 MB</span>)</a> (per-user, no admin rights required) or <a data-dl="win-zip" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.5/Folith-Qt-0.8.5-windows-x64.zip">Portable .zip (<span data-size="win-zip">219 MB</span>)</a>. Because the build is unsigned, Windows SmartScreen may show a warning — after verifying SHA-256, click <strong>More info → Run anyway</strong>.</li>
-        <li><strong>Verify file integrity:</strong> Download <a data-dl="sums" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.5/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> and check your installer hash before running it.</li>
+        <li><strong>macOS (Apple Silicon M-series · macOS 15.8.2+):</strong> <a data-dl="mac" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.6/Folith-Qt-0.8.6-macos-arm64.dmg">Download .dmg (<span data-size="mac">156 MB</span>)</a>. Intel Macs are not supported. Because this release is unsigned and not notarized, open Folith once and dismiss the macOS warning, then open <strong>System Settings → Privacy &amp; Security</strong>, scroll down to Security, click <strong>Open Anyway</strong>, and authenticate. Never disable Gatekeeper globally.</li>
+        <li><strong>Windows 11 x64:</strong> <a data-dl="win-exe" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.6/Folith-Setup-0.8.6-windows-x64.exe">Installer .exe (<span data-size="win-exe">135 MB</span>)</a> (per-user, no admin rights required) or <a data-dl="win-zip" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.6/Folith-Qt-0.8.6-windows-x64.zip">Portable .zip (<span data-size="win-zip">220 MB</span>)</a>. Because the build is unsigned, Windows SmartScreen may show a warning — after verifying SHA-256, click <strong>More info → Run anyway</strong>.</li>
+        <li><strong>Verify file integrity:</strong> Download <a data-dl="sums" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.6/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> and check your installer hash before running it.</li>
         <li><strong>Local data directories:</strong> Tasks, termbases, translation memory, and exports live on your machine at <code>~/Library/Application Support/Folith/data</code> (macOS) or <code>%LOCALAPPDATA%\Folith\data</code> (Windows). Uninstalling does not erase your data folder.</li>
       </ul>
     </section>
