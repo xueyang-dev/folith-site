@@ -31,7 +31,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             TAG=$(grep -oE 'data-ver>v[0-9]+\.[0-9]+\.[0-9]+[^<]*' index.html | head -n1 | sed 's/data-ver>//')
-            git add index.html zh/index.html ar/index.html guide/index.html zh/guide/index.html ar/guide/index.html
+            git add index.html zh/index.html fr/index.html ar/index.html guide/index.html zh/guide/index.html fr/guide/index.html ar/guide/index.html
             git commit -m "chore: sync static download links to ${TAG}"
             git push
           else

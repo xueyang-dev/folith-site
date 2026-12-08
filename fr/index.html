@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="fr" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folith · 译页 — Atelier local de traduction IA pour livres complets</title>
+<meta name="description" content="Folith est un atelier de traduction bureautique gratuit, open source et local-first pour livres, livres blancs et monographies académiques. Windows &amp; macOS, licence MIT.">
+<meta name="theme-color" content="#f5f5f7">
+<script>(function(){try{var t=localStorage.getItem('folith-site-theme');if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(_){}})();</script>
+
+<link rel="canonical" href="https://folith.de/fr/">
+<link rel="alternate" hreflang="en" href="https://folith.de/">
+<link rel="alternate" hreflang="zh-Hans" href="https://folith.de/zh/">
+<link rel="alternate" hreflang="fr" href="https://folith.de/fr/">
+<link rel="alternate" hreflang="ar" href="https://folith.de/ar/">
+<link rel="alternate" hreflang="x-default" href="https://folith.de/">
+
+<link rel="icon" type="image/svg+xml" href="../assets/folith-mark.svg">
+<link rel="icon" type="image/png" href="../assets/folith-mark.png">
+<link rel="apple-touch-icon" href="../assets/folith-mark.png">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:site_name" content="Folith · 译页">
+<meta property="og:title" content="Folith · 译页 — Faites rayonner chaque création.">
+<meta property="og:description" content="L'atelier de traduction bureautique gratuit, open source et local-first pensé pour des livres entiers. Windows &amp; macOS.">
+<meta property="og:url" content="https://folith.de/fr/">
+<meta property="og:image" content="https://folith.de/assets/og-fr.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Folith · 译页 — Faites rayonner chaque création.">
+<meta name="twitter:description" content="Atelier local-first de traduction IA pour livres et documents longs. Windows &amp; macOS.">
+<meta name="twitter:image" content="https://folith.de/assets/og-fr.png">
+
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Aller au contenu</a>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="./" aria-label="Accueil Folith">
+      <img src="../assets/folith-mark.svg" alt="" width="24" height="24">
+      <span>Folith<span class="brand-sep">&#8201;·&#8201;</span>译页</span>
+    </a>
+
+    <nav class="nav-links" id="primaryNav" aria-label="Navigation principale">
+      <a href="#features">Atouts</a>
+      <a href="guide/">Démarrage rapide</a>
+      <a href="#privacy">Confidentialité</a>
+      <a href="#download">Télécharger</a>
+      <a href="https://github.com/xueyang-dev/Folith">GitHub</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn nav-menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="primaryNav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+
+      <div class="lang-wrap">
+        <button class="icon-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Changer la langue du site">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 0 0 18M12 3a14.5 14.5 0 0 1 0 18"/></svg>
+          <span class="lang-label">FR</span>
+        </button>
+        <div class="lang-menu" id="langMenu" role="menu">
+          <div class="lang-menu-label">Langue</div>
+          <a role="menuitem" href="../" hreflang="en">English <span>EN</span></a>
+          <a role="menuitem" href="../zh/" hreflang="zh-Hans">简体中文 <span>ZH</span></a>
+          <a role="menuitem" class="current" href="./" hreflang="fr">Français <span>✓</span></a>
+          <a role="menuitem" href="../ar/" hreflang="ar">العربية <span>AR</span></a>
+        </div>
+      </div>
+
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Passer au mode nuit" data-label-day="Passer au mode jour" data-label-night="Passer au mode nuit" title="Jour / Nuit">
+        <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+
+      <a class="btn btn-primary btn-xs" href="#download">Télécharger</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap">
+      <a class="eyebrow" href="#download">
+        <span class="eyebrow-ver" data-ver>v0.8.6.1</span>
+        <span>Application Windows &amp; macOS</span>
+      </a>
+
+      <h1>Faites rayonner chaque <em>création</em>.</h1>
+
+      <p class="hero-sub">L'atelier local de traduction IA pensé pour des livres entiers.</p>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="#download">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Télécharger gratuitement
+        </a>
+        <button class="btn btn-outline btn-lg" type="button" data-open-demo>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+          Voir la démo (1 min)
+        </button>
+        <a class="btn btn-link btn-lg" href="guide/">
+          Démarrage rapide →
+        </a>
+      </div>
+
+      <div class="stage-wrap">
+        <div class="stage-frame">
+          <div class="app-viewport" id="stagePanel" role="tabpanel" aria-labelledby="tab-workbench">
+            <img class="app-shot active" data-shot="workbench" src="../assets/shots/en/workbench.webp" alt="Atelier de traduction Folith" width="1840" height="993" aria-hidden="false">
+            <img class="app-shot" data-shot="prepare" src="../assets/shots/en/prepare.webp" alt="Estimations du mode Préparation dans Folith" width="1840" height="993" loading="lazy" aria-hidden="true">
+            <img class="app-shot" data-shot="tasks" src="../assets/shots/en/tasks.webp" alt="Bibliothèque de tâches Folith" width="1840" height="993" loading="lazy" aria-hidden="true">
+            <img class="app-shot" data-shot="projects" src="../assets/shots/en/projects.webp" alt="Base terminologique de projet Folith" width="1840" height="993" loading="lazy" aria-hidden="true">
+            <img class="app-shot" data-shot="delivery" src="../assets/shots/en/delivery.webp" alt="Livraison figée Folith" width="1840" height="993" loading="lazy" aria-hidden="true">
+          </div>
+          <button class="zoom-badge" id="stageZoomBtn" type="button" aria-label="Agrandir la capture">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35M11 8v6M8 11h6"/></svg>
+            Agrandir
+          </button>
+        </div>
+
+        <div class="stage-controls">
+          <div class="stage-tabs" role="tablist" aria-label="Écrans de l'application Folith">
+            <button class="stage-tab" id="tab-workbench" role="tab" type="button" aria-selected="true" aria-controls="stagePanel" tabindex="0" data-shot="workbench" data-caption="Traduction côte à côte, actions de révision et base terminologique dans une seule vue.">Atelier</button>
+            <button class="stage-tab" id="tab-prepare" role="tab" type="button" aria-selected="false" aria-controls="stagePanel" tabindex="-1" data-shot="prepare" data-caption="Prévisualisez les appels, le volume de jetons et la durée avant de lancer la traduction.">Préparation</button>
+            <button class="stage-tab" id="tab-tasks" role="tab" type="button" aria-selected="false" aria-controls="stagePanel" tabindex="-1" data-shot="tasks" data-caption="Chaque ouvrage regroupé par projet avec aperçu de la première page.">Tâches</button>
+            <button class="stage-tab" id="tab-projects" role="tab" type="button" aria-selected="false" aria-controls="stagePanel" tabindex="-1" data-shot="projects" data-caption="Termes validés et mémoire de traduction cloisonnés projet par projet.">Projets</button>
+            <button class="stage-tab" id="tab-delivery" role="tab" type="button" aria-selected="false" aria-controls="stagePanel" tabindex="-1" data-shot="delivery" data-caption="Figez un paquet v1 immuable et exportez d'autres formats à tout moment.">Livraison</button>
+          </div>
+          <div class="stage-caption" id="stageCaption">Traduction côte à côte, actions de révision et base terminologique dans une seule vue.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter 1: Apple Bento Grid -->
+  <section class="chapter" id="features">
+    <div class="wrap">
+      <div class="chapter-head">
+        <h2 class="chapter-title">Conçu pour des livres entiers. <span>Pas pour des phrases isolées.</span></h2>
+      </div>
+
+      <div class="bento">
+        <!-- Tile 1: Interactive Source-Highlighting Demo (Verbatim 1865 Public Domain) -->
+        <article class="tile tile-demo col-12">
+          <div class="tile-demo-head">
+            <div>
+              <div class="bento-kicker">Repérage dans la source</div>
+              <h3>Cliquez une ligne. Retrouvez-la dans l'original.</h3>
+              <p class="tile-line">Surlignage sur la page d'origine pour les PDF, et dans le contexte source pour DOCX, EPUB, TXT et Markdown.</p>
+            </div>
+            <span class="tile-demo-hint">Essayez en cliquant un segment</span>
+          </div>
+
+          <div class="demo-grid">
+            <div class="demo-page-pane">
+              <div class="demo-paper demo-paper-ltr">
+                <div class="demo-paper-meta">
+                  <span>Contexte source</span>
+                  <span>Domaine public · 1865</span>
+                </div>
+                <h4>Chapter I. Down the Rabbit-Hole</h4>
+                <p><span class="src-span" data-seg="1">Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do: once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it, “and what is the use of a book,” thought Alice “without pictures or conversation?”</span></p>
+                <p><span class="src-span active" data-seg="2">So she was considering in her own mind (as well as she could, for the hot day made her feel very sleepy and stupid), whether the pleasure of making a daisy-chain would be worth the trouble of getting up and picking the daisies, when suddenly a White Rabbit with pink eyes ran close by her.</span></p>
+                <p><span class="src-span" data-seg="3">There was nothing so very remarkable in that; nor did Alice think it so very much out of the way to hear the Rabbit say to itself, “Oh dear! Oh dear! I shall be late!”</span></p>
+              </div>
+            </div>
+
+            <div class="demo-seg-pane">
+              <div class="seg-list">
+                <button class="seg-row" type="button" aria-pressed="false" data-seg="1" data-note="<strong>Seg. 01</strong> — Repéré dans le contexte source&nbsp;; terme <strong>Alice → Alice</strong> verrouillé." data-badge="Terme verrouillé">
+                  <span class="seg-no">01</span>
+                  <span class="seg-src">Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do: once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it, “and what is the use of a book,” thought Alice “without pictures or conversation?”</span>
+                  <span class="seg-tgt"><span class="term-mark">Alice</span> commençait à se sentir très lasse de rester assise à côté de sa sœur sur le talus, sans rien faire&nbsp;: une ou deux fois elle avait jeté un coup d'œil dans le livre que lisait sa sœur, mais il ne contenait ni images ni dialogues, «&nbsp;et à quoi sert un livre, pensait Alice, sans images ni dialogues&nbsp;?&nbsp;»</span>
+                </button>
+                <button class="seg-row active" type="button" aria-pressed="true" data-seg="2" data-note="<strong>Seg. 02</strong> — Surligné dans le contexte source&nbsp;; terme <strong>White Rabbit → Lapin Blanc</strong> verrouillé." data-badge="Révisé">
+                  <span class="seg-no">02</span>
+                  <span class="seg-src">So she was considering in her own mind (as well as she could, for the hot day made her feel very sleepy and stupid), whether the pleasure of making a daisy-chain would be worth the trouble of getting up and picking the daisies, when suddenly a White Rabbit with pink eyes ran close by her.</span>
+                  <span class="seg-tgt">Elle réfléchissait donc à part elle (du mieux qu'elle pouvait, car la chaleur la rendait toute somnolente et engourdie) pour savoir si le plaisir de tresser une guirlande de pâquerettes valait la peine de se lever pour cueillir les fleurs, quand soudain un <span class="term-mark">Lapin Blanc</span> aux yeux roses passa tout près d'elle en courant.</span>
+                </button>
+                <button class="seg-row" type="button" aria-pressed="false" data-seg="3" data-note="<strong>Seg. 03</strong> — Surligné dans le contexte source." data-badge="Révisé">
+                  <span class="seg-no">03</span>
+                  <span class="seg-src">There was nothing so very remarkable in that; nor did Alice think it so very much out of the way to hear the Rabbit say to itself, “Oh dear! Oh dear! I shall be late!”</span>
+                  <span class="seg-tgt">Il n'y avait rien de si extraordinaire à cela&nbsp;; <span class="term-mark">Alice</span> ne trouva pas non plus très surprenant d'entendre le Lapin se dire à lui-même&nbsp;: «&nbsp;Oh&nbsp;! mon Dieu&nbsp;! Oh&nbsp;! mon Dieu&nbsp;! Je vais être en retard&nbsp;!&nbsp;»</span>
+                </button>
+              </div>
+
+              <div class="demo-inspector">
+                <div class="demo-inspector-note" id="demoNote"><strong>Seg. 02</strong> — Surligné dans le contexte source&nbsp;; terme <strong>White Rabbit → Lapin Blanc</strong> verrouillé.</div>
+                <span class="chip-ok" id="demoBadge">Révisé</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tile 2: Deep Navy 4-Stage Flow -->
+        <article class="tile tile-navy col-5">
+          <div class="bento-kicker">Flux de travail</div>
+          <h3>Un livre. Quatre étapes sereines.</h3>
+          <p class="tile-line">Mettez en pause en plein ouvrage, mettez à jour un fichier source modifié par incréments ou reprenez exactement où vous vous étiez arrêté.</p>
+          <div class="stage-stack">
+            <div class="stage-row"><b>01</b>Préparation<span>Profil &amp; estimation</span></div>
+            <div class="stage-row"><b>02</b>Traduction<span>Lots avec contexte</span></div>
+            <div class="stage-row"><b>03</b>Révision<span>IA indépendante + humain</span></div>
+            <div class="stage-row"><b>04</b>Livraison<span>Paquet v1 immuable</span></div>
+          </div>
+        </article>
+
+        <!-- Tile 3: Model Routing Visual -->
+        <article class="tile tile-media col-7">
+          <div class="bento-kicker">Vos propres clés API</div>
+          <h3>Le bon modèle pour chaque rôle.</h3>
+          <p class="tile-line">Connexions et niveaux de réflexion séparés pour la traduction, la révision et la vision — ou connexion directe à Ollama et LM Studio en local.</p>
+          <div class="tile-shot">
+            <img src="../assets/shots/en/settings.webp" alt="Paramètres de modèles Folith avec niveaux de réflexion par rôle" width="1520" height="878" loading="lazy">
+          </div>
+        </article>
+
+        <!-- Tile 4: Formats -->
+        <article class="tile col-4">
+          <div class="bento-kicker">Fidélité éditoriale</div>
+          <h3>Taillé pour de vrais manuscrits.</h3>
+          <p class="tile-line">Préserve les illustrations EPUB ainsi que la pagination et les signets PDF. Lit aussi les PDF numérisés.</p>
+          <div class="format-wall" aria-label="Formats pris en charge">
+            <span class="fmt-badge hi">PDF</span>
+            <span class="fmt-badge hi">EPUB</span>
+            <span class="fmt-badge">DOCX</span>
+            <span class="fmt-badge">XLIFF</span>
+            <span class="fmt-badge">MD</span>
+            <span class="fmt-badge">TMX · TBX</span>
+          </div>
+        </article>
+
+        <!-- Tile 5: Locked Terms -->
+        <article class="tile col-4">
+          <div class="bento-kicker">Cohérence</div>
+          <h3>Des termes verrouillés.</h3>
+          <p class="tile-line">Les termes verrouillés accompagnent chaque requête, chapitre après chapitre. Recherche de concordance bilingue et mémoire de traduction restent isolées par projet.</p>
+          <div class="term-visual" aria-hidden="true">
+            <div class="term-row">
+              <div class="term-pair"><span class="src">White Rabbit</span><span class="arr">→</span><span>Lapin Blanc</span></div>
+              <span class="term-lock">Verrouillé</span>
+            </div>
+            <div class="term-row">
+              <div class="term-pair"><span class="src">glossary</span><span class="arr">→</span><span>glossaire</span></div>
+              <span class="term-lock">Verrouillé</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tile 6: Human Control & Smart QA -->
+        <article class="tile col-4">
+          <div class="bento-kicker">Contrôle humain</div>
+          <h3>Rien ne change sans vous.</h3>
+          <p class="tile-line">Les retraductions attendent votre clic, et l'explication IA en lecture seule éclaire les constats de révision sans toucher au texte. Le tri QA intelligent (expérimental, désactivé par défaut) déplace les constats sûrs vérifiés par règles dans une liste d'audit annulable.</p>
+          <div class="qa-visual" aria-hidden="true">
+            <div class="qa-pill-row primary"><span>Tout le reste</span><span>Votre file</span></div>
+            <div class="qa-pill-row audit"><span>Sûr vérifié</span><span>Audit · Annulable</span></div>
+            <div class="qa-mini-tags">
+              <span>Le tri n'édite pas le texte</span>
+              <span>Le tri n'appelle aucun modèle</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter 2: Deep Navy Privacy Monument -->
+  <section class="monument-sec" id="privacy">
+    <div class="wrap">
+      <div class="monument">
+        <div class="monument-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </div>
+        <h2>Local-first.<br><em>Confidentiel par conception.</em></h2>
+        <p class="monument-sub">Vos ouvrages ne passent jamais par nos serveurs. Activez le mode confidentialité zéro sortie pour n'autoriser que les modèles locaux en boucle locale et bloquer toute requête distante&nbsp;; sinon, seuls les fournisseurs que vous configurez reçoivent le texte et les pages numérisées.</p>
+
+        <div class="monument-stats">
+          <div class="m-stat">
+            <h3>Mode zéro sortie</h3>
+            <p>Aucun compte cloud&nbsp;; le mode boucle locale bloque tous les appels distants (macOS 15.8.2+ sur Mac).</p>
+          </div>
+          <div class="m-stat">
+            <h3>Sauvegardes propres</h3>
+            <p>Les sauvegardes complètes excluent par défaut les fichiers d'identifiants de connexion.</p>
+          </div>
+          <div class="m-stat">
+            <h3>Open source MIT</h3>
+            <p>Code transparent, zéro télémétrie et <a href="privacy/" style="color:#ffd66b;text-decoration:underline;text-underline-offset:3px">notice de confidentialité claire</a>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter 3: Minimalist Download Finale -->
+  <section class="finale" id="download">
+    <div class="wrap">
+      <div class="finale-mark">
+        <img src="../assets/folith-mark.svg" alt="" width="44" height="44">
+      </div>
+      <h2>Gratuit. Open source. Prêt maintenant.</h2>
+      <p class="finale-sub">Folith <span data-ver>v0.8.6.1</span> · Applications bureautiques autonomes — sans Python à installer.</p>
+      <p class="finale-note">Folith est gratuit&nbsp;; votre fournisseur de modèle facture l'usage sur votre propre clé API. Connectez OpenAI, Gemini, DeepSeek et autres, ou reliez directement Ollama et LM Studio en local (ainsi que vLLM et tout serveur compatible OpenAI). <a href="guide/#languages">21 langues sélectionnables</a>.</p>
+      <p class="finale-note">L'application s'ouvre en chinois simplifié par défaut. Pour passer à l'interface française expérimentale, ouvrez <span lang="zh-Hans">设置</span> (Paramètres) → <span lang="zh-Hans">界面语言</span> (Langue de l'interface), choisissez <strong>Français</strong> et redémarrez.</p>
+
+      <div class="dl-cards">
+        <article class="dl-card">
+          <div class="dl-card-top">
+            <div class="dl-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.09-.52 2.72-1.3z"/></svg>
+            </div>
+            <div>
+              <h3>macOS</h3>
+              <div class="dl-spec">Apple Silicon (puce M) · macOS 15.8.2+</div>
+            </div>
+          </div>
+          <a class="btn btn-primary btn-lg" data-dl="mac" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.6.1/Folith-Qt-0.8.6.1-macos-arm64.dmg">Télécharger .dmg (<span data-size="mac">156 MB</span>)</a>
+          <div class="dl-alt">
+            <span>Mac Intel non pris en charge</span>
+            <a href="guide/#install">Premier lancement →</a>
+          </div>
+        </article>
+
+        <article class="dl-card">
+          <div class="dl-card-top">
+            <div class="dl-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.55 10.35 4.5v7.1H3V5.55zm0 12.9 7.35 1.05v-7.1H3v6.05zm8.25 1.18L21 21v-8.6h-9.75v7.23zm0-15.26v7.23H21V3l-9.75 1.37z"/></svg>
+            </div>
+            <div>
+              <h3>Windows</h3>
+              <div class="dl-spec">Windows 11 x64 · Installateur ou portable</div>
+            </div>
+          </div>
+          <a class="btn btn-primary btn-lg" data-dl="win-exe" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.6.1/Folith-Setup-0.8.6.1-windows-x64.exe">Installateur .exe (<span data-size="win-exe">135 MB</span>)</a>
+          <div class="dl-alt">
+            <a data-dl="win-zip" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.6.1/Folith-Qt-0.8.6.1-windows-x64.zip">Portable .zip (<span data-size="win-zip">220 MB</span>)</a>
+            <a href="guide/#install">Note SmartScreen →</a>
+          </div>
+        </article>
+      </div>
+
+      <details class="notes-disclosure">
+        <summary>Notes d'installation, SHA-256 &amp; ancienne version PyPI</summary>
+        <div class="notes-body">
+          <ul>
+            <li><strong>Premier lancement sur macOS 15+&nbsp;:</strong> cette version n'est ni signée ni notariée. Ouvrez Folith une première fois et fermez l'alerte, puis ouvrez <strong>Réglages Système → Confidentialité et sécurité</strong>, descendez à Sécurité, cliquez sur <strong>Ouvrir quand même</strong> et authentifiez-vous. Ne désactivez jamais Gatekeeper globalement. Tesseract (EN / ZH / AR) est inclus.</li>
+            <li><strong>Windows SmartScreen &amp; préservation des données&nbsp;:</strong> binaire non signé — après vérification du SHA-256, cliquez sur <strong>Informations complémentaires → Exécuter quand même</strong> si SmartScreen s'affiche. L'installateur par utilisateur ne demande aucun droit administrateur, et la désinstallation conserve vos données dans <code>%LOCALAPPDATA%\Folith</code>.</li>
+            <li><strong>Vérification d'intégrité&nbsp;:</strong> comparez votre téléchargement avec <a data-dl="sums" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.6.1/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a>, ou consultez le <a href="guide/">guide de démarrage rapide sur ce site</a>.</li>
+            <li><strong>Ancienne version PyPI (0.6.0)&nbsp;:</strong> l'ancienne interface web Streamlit sur PyPI n'est plus mise à jour — utilisez le client bureautique ci-dessus.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-left">
+      <img src="../assets/folith-mark.svg" alt="" width="20" height="20">
+      <span><strong>Folith&#8201;·&#8201;译页</strong> · par <a href="https://github.com/xueyang-dev">xueyang-dev</a> · MIT</span>
+    </div>
+
+    <div class="footer-links">
+      <a href="../" hreflang="en">English</a>
+      <a href="../zh/" hreflang="zh-Hans">简体中文</a>
+      <a href="../ar/" hreflang="ar">العربية</a>
+      <span class="footer-sep">|</span>
+      <a href="guide/">Démarrage rapide</a>
+      <a href="privacy/">Confidentialité</a>
+      <span class="footer-sep">|</span>
+      <a href="https://github.com/xueyang-dev/Folith">GitHub</a>
+      <a href="https://github.com/xueyang-dev/Folith/releases/latest">Versions</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Fenêtre modale vidéo 1 minute sur le site -->
+<div class="modal-backdrop" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle" aria-hidden="true">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <span id="videoModalTitle">Folith en une minute · Démonstration complète</span>
+      <button class="modal-close" id="videoClose" type="button" aria-label="Fermer la vidéo">×</button>
+    </div>
+    <video class="modal-video" id="demoVideo" controls playsinline preload="none" poster="../assets/demo-poster.webp">
+      <source src="../assets/demo.mp4" type="video/mp4">
+    </video>
+    <div class="modal-foot">Capture hors écran du client bureautique Folith sur un livre synthétique du domaine public (<em>Les Frères Karamazov</em>). Aucun fichier utilisateur réel.</div>
+  </div>
+</div>
+
+<!-- Visionneuse de captures d'écran sur le site -->
+<div class="modal-backdrop" id="imgModal" role="dialog" aria-modal="true" aria-labelledby="imgModalTitle" aria-hidden="true">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <span id="imgModalTitle">Aperçu de la capture</span>
+      <button class="modal-close" id="imgClose" type="button" aria-label="Fermer l'aperçu">×</button>
+    </div>
+    <img class="lightbox-img" id="imgModalEl" src="../assets/shots/en/workbench.webp" alt="">
+  </div>
+</div>
+
+<script src="../assets/site.js"></script>
+</body>
+</html>

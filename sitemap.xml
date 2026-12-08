@@ -4,6 +4,7 @@
     <loc>https://folith.de/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://folith.de/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://folith.de/zh/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://folith.de/fr/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://folith.de/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://folith.de/"/>
   </url>
@@ -11,6 +12,15 @@
     <loc>https://folith.de/zh/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://folith.de/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://folith.de/zh/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://folith.de/fr/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://folith.de/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://folith.de/"/>
+  </url>
+  <url>
+    <loc>https://folith.de/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://folith.de/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://folith.de/zh/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://folith.de/fr/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://folith.de/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://folith.de/"/>
   </url>
@@ -18,6 +28,7 @@
     <loc>https://folith.de/ar/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://folith.de/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://folith.de/zh/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://folith.de/fr/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://folith.de/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://folith.de/"/>
   </url>
@@ -25,6 +36,7 @@
     <loc>https://folith.de/guide/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://folith.de/guide/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://folith.de/zh/guide/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://folith.de/fr/guide/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://folith.de/ar/guide/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://folith.de/guide/"/>
   </url>
@@ -32,6 +44,15 @@
     <loc>https://folith.de/zh/guide/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://folith.de/guide/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://folith.de/zh/guide/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://folith.de/fr/guide/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://folith.de/ar/guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://folith.de/guide/"/>
+  </url>
+  <url>
+    <loc>https://folith.de/fr/guide/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://folith.de/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://folith.de/zh/guide/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://folith.de/fr/guide/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://folith.de/ar/guide/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://folith.de/guide/"/>
   </url>
@@ -39,6 +60,7 @@
     <loc>https://folith.de/ar/guide/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://folith.de/guide/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://folith.de/zh/guide/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://folith.de/fr/guide/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://folith.de/ar/guide/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://folith.de/guide/"/>
   </url>
@@ -46,6 +68,7 @@
     <loc>https://folith.de/privacy/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://folith.de/privacy/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://folith.de/zh/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://folith.de/fr/privacy/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://folith.de/ar/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://folith.de/privacy/"/>
   </url>
@@ -53,6 +76,15 @@
     <loc>https://folith.de/zh/privacy/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://folith.de/privacy/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://folith.de/zh/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://folith.de/fr/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://folith.de/ar/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://folith.de/privacy/"/>
+  </url>
+  <url>
+    <loc>https://folith.de/fr/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://folith.de/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://folith.de/zh/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://folith.de/fr/privacy/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://folith.de/ar/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://folith.de/privacy/"/>
   </url>
@@ -60,6 +92,7 @@
     <loc>https://folith.de/ar/privacy/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://folith.de/privacy/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://folith.de/zh/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://folith.de/fr/privacy/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://folith.de/ar/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://folith.de/privacy/"/>
   </url>

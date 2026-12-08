@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fr" dir="ltr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Démarrage rapide · Folith · 译页</title>
+<meta name="description" content="Installez Folith sur macOS ou Windows, connectez votre API ou Ollama/LM Studio en local, découvrez les 21 langues sélectionnables et lancez votre première traduction de livre.">
+<meta name="theme-color" content="#f5f5f7">
+<script>(function(){try{var t=localStorage.getItem('folith-site-theme');if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(_){}})();</script>
+
+<link rel="canonical" href="https://folith.de/fr/guide/">
+<link rel="alternate" hreflang="en" href="https://folith.de/guide/">
+<link rel="alternate" hreflang="zh-Hans" href="https://folith.de/zh/guide/">
+<link rel="alternate" hreflang="fr" href="https://folith.de/fr/guide/">
+<link rel="alternate" hreflang="ar" href="https://folith.de/ar/guide/">
+<link rel="alternate" hreflang="x-default" href="https://folith.de/guide/">
+
+<link rel="icon" type="image/svg+xml" href="../../assets/folith-mark.svg">
+<link rel="icon" type="image/png" href="../../assets/folith-mark.png">
+<link rel="apple-touch-icon" href="../../assets/folith-mark.png">
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Folith · 译页">
+<meta property="og:title" content="Démarrage rapide · Folith · 译页">
+<meta property="og:description" content="Installez Folith, configurez vos modèles, consultez les 21 langues sélectionnables et traduisez votre premier ouvrage en local.">
+<meta property="og:url" content="https://folith.de/fr/guide/">
+<meta property="og:image" content="https://folith.de/assets/og-fr.png">
+
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Aller au contenu</a>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../" aria-label="Accueil Folith">
+      <img src="../../assets/folith-mark.svg" alt="" width="24" height="24">
+      <span>Folith<span class="brand-sep">&#8201;·&#8201;</span>译页</span>
+    </a>
+
+    <nav class="nav-links" id="primaryNav" aria-label="Navigation principale">
+      <a href="../#features">Atouts</a>
+      <a href="./" aria-current="page">Démarrage rapide</a>
+      <a href="../privacy/">Confidentialité</a>
+      <a href="../#download">Télécharger</a>
+      <a href="https://github.com/xueyang-dev/Folith">GitHub</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn nav-menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="primaryNav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+
+      <div class="lang-wrap">
+        <button class="icon-btn" id="langBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Changer la langue du site">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 0 0 18M12 3a14.5 14.5 0 0 1 0 18"/></svg>
+          <span class="lang-label">FR</span>
+        </button>
+        <div class="lang-menu" id="langMenu" role="menu">
+          <div class="lang-menu-label">Langue</div>
+          <a role="menuitem" href="../../guide/" hreflang="en">English <span>EN</span></a>
+          <a role="menuitem" href="../../zh/guide/" hreflang="zh-Hans">简体中文 <span>ZH</span></a>
+          <a role="menuitem" class="current" href="./" hreflang="fr">Français <span>✓</span></a>
+          <a role="menuitem" href="../../ar/guide/" hreflang="ar">العربية <span>AR</span></a>
+        </div>
+      </div>
+
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Passer au mode nuit" data-label-day="Passer au mode jour" data-label-night="Passer au mode nuit" title="Jour / Nuit">
+        <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+
+      <a class="btn btn-primary btn-xs" href="../#download">Télécharger</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="doc-page">
+  <div class="doc-wrap">
+    <div class="doc-head">
+      <a class="eyebrow" href="../#download">
+        <span class="eyebrow-ver" data-ver>v0.8.6.1</span>
+        <span>Démarrage rapide · Client bureautique</span>
+      </a>
+      <h1>Guide de démarrage rapide</h1>
+      <p>Tout le nécessaire pour installer Folith, basculer la langue d'interface si besoin, connecter votre fournisseur de modèles et mener à bien votre première traduction de livre — sans quitter ce site.</p>
+    </div>
+
+    <section class="doc-card" id="steps">
+      <h2>Quatre étapes, du téléchargement à la livraison</h2>
+      <ol>
+        <li><strong>Ajouter une connexion de modèle et la tester&nbsp;:</strong> ouvrez les Paramètres, choisissez un fournisseur intégré, Ollama / LM Studio en local ou une passerelle personnalisée compatible OpenAI, saisissez votre clé API puis cliquez sur Tester la connexion. Folith est gratuit&nbsp;; la consommation est facturée directement par votre fournisseur.</li>
+        <li><strong>Importer un livre ou un document long&nbsp;:</strong> déposez un fichier PDF, DOCX, EPUB, TXT ou Markdown, associez-le à un projet puis sélectionnez la langue source et la langue cible.</li>
+        <li><strong>Préparer et estimer avant de lancer&nbsp;:</strong> vérifiez le découpage en paragraphes, le nombre estimé d'appels, les jetons et la durée approximative avant de consommer votre crédit.</li>
+        <li><strong>Traduire, réviser et figer la livraison&nbsp;:</strong> relisez côte à côte avec surlignage sur la page d'origine (PDF), recherche de concordance bilingue et base terminologique de projet&nbsp;; utilisez l'explication IA en lecture seule pendant la révision ou mettez à jour un fichier source modifié par incréments&nbsp;; puis figez un paquet de livraison v1 immuable et exportez d'autres formats quand vous voulez.</li>
+      </ol>
+      <p style="margin-top:14px"><strong>Langue de l'interface&nbsp;:</strong> Folith s'ouvre en chinois simplifié par défaut. Pour activer l'interface française expérimentale, ouvrez <span lang="zh-Hans">设置</span> (Paramètres) → <span lang="zh-Hans">界面语言</span> (Langue de l'interface), sélectionnez <strong>Français</strong> et redémarrez l'application.</p>
+    </section>
+
+    <section class="doc-card" id="languages">
+      <h2>21 langues sélectionnables</h2>
+      <p>Folith propose 21 langues en source et en cible, y compris les écritures de droite à gauche (RTL) avec gestion correcte de la direction des paragraphes et de l'export.</p>
+      <div class="chip-wall" aria-label="21 langues sélectionnables">
+        <span>English</span>
+        <span lang="zh-Hans">简体中文</span>
+        <span lang="zh-Hant">繁体中文</span>
+        <span lang="ja">日本語</span>
+        <span lang="ko">한국어</span>
+        <span lang="de">Deutsch</span>
+        <span lang="fr">Français</span>
+        <span lang="es">Español</span>
+        <span lang="it">Italiano</span>
+        <span lang="pt">Português</span>
+        <span lang="ru">Русский</span>
+        <span lang="nl">Nederlands</span>
+        <span lang="pl">Polski</span>
+        <span lang="uk">Українська</span>
+        <span lang="vi">Tiếng Việt</span>
+        <span lang="tr">Türkçe</span>
+        <span lang="ar" dir="rtl">العربية</span>
+        <span lang="fa" dir="rtl">فارسی</span>
+        <span lang="he" dir="rtl">עברית</span>
+        <span lang="ur" dir="rtl">اردو</span>
+        <span lang="ug" dir="rtl">ئۇيغۇرچە</span>
+      </div>
+      <p style="margin-top:14px"><strong>Note sur la qualité&nbsp;:</strong> les paires de langues récemment ajoutées n'ont pas encore toutes fait l'objet d'une validation complète sur modèles réels par des lecteurs natifs. Faites d'abord un essai sur un court chapitre avant de lancer un ouvrage entier.</p>
+    </section>
+
+    <section class="doc-card" id="models">
+      <h2>Fournisseurs pris en charge &amp; modèles locaux</h2>
+      <ul>
+        <li><strong>Fournisseurs intégrés&nbsp;:</strong> OpenAI, Gemini, DeepSeek, OpenRouter, SiliconFlow, Moonshot / Kimi, Zhipu / GLM, Qwen / DashScope et OpenCode Go.</li>
+        <li><strong>Modèles locaux &amp; mode confidentialité&nbsp;:</strong> connectez directement Ollama ou LM Studio en local sans URL de base à saisir, ou utilisez vLLM et tout serveur compatible OpenAI. Activez le mode confidentialité zéro sortie (macOS 15.8.2+ sur Mac) pour n'autoriser que les adresses en boucle locale et bloquer toutes les requêtes distantes.</li>
+        <li><strong>Répartition par rôle&nbsp;:</strong> assignez des modèles distincts à la traduction, à la révision et à la vision (pour les PDF numérisés et mises en page complexes). Tesseract OCR (avec packs de langues EN / ZH / AR inclus) est aussi disponible en moteur de reconnaissance alternatif.</li>
+      </ul>
+    </section>
+
+    <section class="doc-card" id="install">
+      <h2>Installation, premier lancement &amp; vérification</h2>
+      <ul>
+        <li><strong>macOS (Apple Silicon puce M · macOS 15.8.2+)&nbsp;:</strong> <a data-dl="mac" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.6.1/Folith-Qt-0.8.6.1-macos-arm64.dmg">Télécharger .dmg (<span data-size="mac">156 MB</span>)</a>. Les Mac Intel ne sont pas pris en charge. Comme cette version n'est ni signée ni notariée, ouvrez Folith une fois puis fermez l'avertissement macOS, ouvrez <strong>Réglages Système → Confidentialité et sécurité</strong>, descendez jusqu'à Sécurité, cliquez sur <strong>Ouvrir quand même</strong> et authentifiez-vous. Ne désactivez jamais Gatekeeper globalement.</li>
+        <li><strong>Windows 11 x64&nbsp;:</strong> <a data-dl="win-exe" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.6.1/Folith-Setup-0.8.6.1-windows-x64.exe">Installateur .exe (<span data-size="win-exe">135 MB</span>)</a> (par utilisateur, sans droits administrateur) ou <a data-dl="win-zip" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.6.1/Folith-Qt-0.8.6.1-windows-x64.zip">Version portable .zip (<span data-size="win-zip">220 MB</span>)</a>. Comme le binaire n'est pas signé, Windows SmartScreen peut afficher un avertissement — après vérification du SHA-256, cliquez sur <strong>Informations complémentaires → Exécuter quand même</strong>.</li>
+        <li><strong>Vérifier l'intégrité des fichiers&nbsp;:</strong> téléchargez <a data-dl="sums" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.6.1/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> et contrôlez l'empreinte avant l'exécution.</li>
+        <li><strong>Répertoires de données locales&nbsp;:</strong> tâches, bases terminologiques, mémoire de traduction et exports restent sur votre machine dans <code>~/Library/Application Support/Folith/data</code> (macOS) ou <code>%LOCALAPPDATA%\Folith\data</code> (Windows). La désinstallation n'efface pas ce dossier.</li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="footer-left">
+      <img src="../../assets/folith-mark.svg" alt="" width="20" height="20">
+      <span><strong>Folith&#8201;·&#8201;译页</strong> · par <a href="https://github.com/xueyang-dev">xueyang-dev</a> · MIT</span>
+    </div>
+
+    <div class="footer-links">
+      <a href="../">Accueil</a>
+      <a href="../../guide/" hreflang="en">English</a>
+      <a href="../../zh/guide/" hreflang="zh-Hans">简体中文</a>
+      <a href="../../ar/guide/" hreflang="ar">العربية</a>
+      <span class="footer-sep">|</span>
+      <a href="../privacy/">Confidentialité</a>
+      <a href="https://github.com/xueyang-dev/Folith">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/site.js"></script>
+</body>
+</html>

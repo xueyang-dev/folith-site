@@ -17,9 +17,11 @@ ROOT = Path(__file__).resolve().parent.parent
 TARGET_FILES = [
     ROOT / "index.html",
     ROOT / "zh/index.html",
+    ROOT / "fr/index.html",
     ROOT / "ar/index.html",
     ROOT / "guide/index.html",
     ROOT / "zh/guide/index.html",
+    ROOT / "fr/guide/index.html",
     ROOT / "ar/guide/index.html",
 ]
 
