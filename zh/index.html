@@ -92,7 +92,7 @@
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="wrap">
       <a class="eyebrow" href="#download">
-        <span class="eyebrow-ver" data-ver>v0.8.9</span>
+        <span class="eyebrow-ver" data-ver>v0.9.0</span>
         <span>开源桌面客户端 · Windows &amp; macOS</span>
       </a>
 
@@ -127,7 +127,7 @@
             <img class="app-shot" data-shot="prepare" src="../assets/shots/zh/prepare.webp" alt="Folith 译前准备" width="1840" height="1116" loading="lazy" aria-hidden="true">
             <img class="app-shot" data-shot="tasks" src="../assets/shots/zh/tasks.webp" alt="Folith 任务库" width="1840" height="1116" loading="lazy" aria-hidden="true">
             <img class="app-shot" data-shot="projects" src="../assets/shots/zh/projects.webp" alt="Folith 项目与术语库" width="1840" height="1116" loading="lazy" aria-hidden="true">
-            <img class="app-shot" data-shot="delivery" src="../assets/shots/zh/delivery.webp" alt="Folith 冻结交付" width="1840" height="1116" loading="lazy" aria-hidden="true">
+            <img class="app-shot" data-shot="delivery" src="../assets/shots/zh/delivery.webp" alt="Folith 生成交付" width="1840" height="1116" loading="lazy" aria-hidden="true">
           </div>
           <button class="zoom-badge" id="stageZoomBtn" type="button" aria-label="放大查看截图">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35M11 8v6M8 11h6"/></svg>
@@ -141,7 +141,7 @@
             <button class="stage-tab" id="tab-prepare" role="tab" type="button" aria-selected="false" aria-controls="stagePanel" tabindex="-1" data-shot="prepare" data-caption="开跑前预估调用次数、输入 token 与耗时。">译前准备</button>
             <button class="stage-tab" id="tab-tasks" role="tab" type="button" aria-selected="false" aria-controls="stagePanel" tabindex="-1" data-shot="tasks" data-caption="按项目归档书稿，首页缩略图与进度一目了然。">任务库</button>
             <button class="stage-tab" id="tab-projects" role="tab" type="button" aria-selected="false" aria-controls="stagePanel" tabindex="-1" data-shot="projects" data-caption="术语库与翻译记忆按项目隔离，支持 XLSX / TBX / TMX。">项目术语</button>
-            <button class="stage-tab" id="tab-delivery" role="tab" type="button" aria-selected="false" aria-controls="stagePanel" tabindex="-1" data-shot="delivery" data-caption="冻结不可变交付版本，后续无需重译即可补出多格式。">冻结交付</button>
+            <button class="stage-tab" id="tab-delivery" role="tab" type="button" aria-selected="false" aria-controls="stagePanel" tabindex="-1" data-shot="delivery" data-caption="生成不可变交付版本，后续无需重译即可补出多格式。">生成交付</button>
           </div>
           <div class="stage-caption" id="stageCaption">原文与译文逐段并列，审校、重译与术语一步到位。</div>
         </div>
@@ -218,7 +218,7 @@
             <div class="stage-row"><b>01</b>译前准备<span>通读建档与用量预估</span></div>
             <div class="stage-row"><b>02</b>带上下文翻译<span>锁定术语分批推进</span></div>
             <div class="stage-row"><b>03</b>人机审校<span>独立检查，逐段拍板</span></div>
-            <div class="stage-row"><b>04</b>冻结交付<span>不可变版本与完整清单</span></div>
+            <div class="stage-row"><b>04</b>生成交付<span>不可变版本与完整清单</span></div>
           </div>
         </article>
 
@@ -317,7 +317,7 @@
         <img src="../assets/folith-mark.svg" alt="" width="44" height="44">
       </div>
       <h2>开源免费，现在就开始。</h2>
-      <p class="finale-sub">Folith <span data-ver>v0.8.9</span> · 独立桌面安装包，无需配置 Python。</p>
+      <p class="finale-sub">Folith <span data-ver>v0.9.0</span> · 独立桌面安装包，无需配置 Python。</p>
       <p class="finale-note">软件免费；翻译费用由你自备的 API Key 向服务商结算。支持 OpenAI、Gemini、DeepSeek 等，也可直接连接本机 Ollama / LM Studio（或 vLLM 等 OpenAI 兼容接口）。<a href="guide/#languages">可选 21 种语言</a>。</p>
 
       <div class="dl-cards">
@@ -331,7 +331,7 @@
               <div class="dl-spec">仅 Apple 芯片（M 系列）· macOS 15.8.2+</div>
             </div>
           </div>
-          <a class="btn btn-primary btn-lg" data-dl="mac" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.9/Folith-Qt-0.8.9-macos-arm64.dmg">下载 .dmg（<span data-size="mac">158 MB</span>）</a>
+          <a class="btn btn-primary btn-lg" data-dl="mac" href="https://github.com/xueyang-dev/Folith/releases/download/v0.9.0/Folith-Qt-0.9.0-macos-arm64.dmg">下载 .dmg（<span data-size="mac">159 MB</span>）</a>
           <div class="dl-alt">
             <span>不支持 Intel Mac</span>
             <a href="guide/#install">首次打开步骤 →</a>
@@ -348,9 +348,9 @@
               <div class="dl-spec">Windows 11 x64 · 安装版或便携版</div>
             </div>
           </div>
-          <a class="btn btn-primary btn-lg" data-dl="win-exe" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.9/Folith-Setup-0.8.9-windows-x64.exe">下载安装版 .exe（<span data-size="win-exe">137 MB</span>）</a>
+          <a class="btn btn-primary btn-lg" data-dl="win-exe" href="https://github.com/xueyang-dev/Folith/releases/download/v0.9.0/Folith-Setup-0.9.0-windows-x64.exe">下载安装版 .exe（<span data-size="win-exe">138 MB</span>）</a>
           <div class="dl-alt">
-            <a data-dl="win-zip" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.9/Folith-Qt-0.8.9-windows-x64.zip">便携版 .zip（<span data-size="win-zip">221 MB</span>）</a>
+            <a data-dl="win-zip" href="https://github.com/xueyang-dev/Folith/releases/download/v0.9.0/Folith-Qt-0.9.0-windows-x64.zip">便携版 .zip（<span data-size="win-zip">223 MB</span>）</a>
             <a href="guide/#install">SmartScreen 说明 →</a>
           </div>
         </article>
@@ -362,7 +362,7 @@
           <ul>
             <li><strong>macOS 15+ 首次打开：</strong>安装包未签名、未公证。先打开一次 Folith 并关掉提示，再到<strong>「系统设置 → 隐私与安全性」</strong>，滚动到「安全性」，点<strong>「仍要打开」</strong>并输入登录密码（按钮约保留一小时；不要全局关闭 Gatekeeper）。已内置英/中/阿 Tesseract 语言包。</li>
             <li><strong>Windows SmartScreen 与数据：</strong>构建未签名，核对 SHA-256 后如弹出提示请选<strong>「更多信息 → 仍要运行」</strong>。安装版无需管理员权限；卸载仅移除应用，数据保留在 <code>%LOCALAPPDATA%\Folith</code>。</li>
-            <li><strong>完整性校验：</strong>下载 <a data-dl="sums" href="https://github.com/xueyang-dev/Folith/releases/download/v0.8.9/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> 核对文件，或查看<a href="guide/">站内快速上手指南</a>。</li>
+            <li><strong>完整性校验：</strong>下载 <a data-dl="sums" href="https://github.com/xueyang-dev/Folith/releases/download/v0.9.0/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a> 核对文件，或查看<a href="guide/">站内快速上手指南</a>。</li>
             <li><strong>旧版 PyPI（0.6.0）：</strong>PyPI 上的旧 Streamlit 网页端不再随 GitHub 更新，请使用上方桌面客户端。</li>
           </ul>
         </div>
